@@ -11,8 +11,6 @@ window.ASTRA = {
   "provincia": "TE",
   "piva": "00665240677",
   "cf": "00665240677",
-  "rea": "TE-87146",
-  "capitale": "€ 98.800,00 i.v.",
   "telefoni": [
    "0861 413103",
    "0861 212201"
@@ -27,10 +25,6 @@ window.ASTRA = {
    "UNI EN ISO 14001:2015",
    "UNI ISO 45001:2018",
    "UNI/PdR 125:2022"
-  ],
-  "daConfermare": [
-   "rea",
-   "capitale"
   ]
  },
  "laboratorio": {
