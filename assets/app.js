@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   const D = window.ASTRA, A = D.azienda;
+  /* edizioni: sono pubblicate soltanto quelle con data di inizio non anteriore a oggi, in ordine di data */
+  const OGGI = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+  const edFuture = () => D.edizioni.filter(e => e.data >= OGGI).sort((a, b) => a.data.localeCompare(b.data));
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const app = $('#app');
@@ -182,7 +185,7 @@
 
   /* ---------- Home ---------- */
   P.home = () => {
-    const prossime = D.edizioni.filter(e => e.posti > 0).slice(0, 4);
+    const prossime = edFuture().filter(e => e.posti > 0).slice(0, 4);
     const nCorsi = D.corsi.length;
     const anni = new Date().getFullYear() - 1981;
     const evid = ['PREP', 'DL', 'LAV-AGG', 'AI-2', 'CAMP-RIF', 'RENTRI', 'RSPP-AGG', 'CAR'].map(corso);
@@ -205,6 +208,7 @@
         </div>
         <aside class="hero-card" aria-labelledby="h-prox">
           <h2 id="h-prox"><span class="live" aria-hidden="true"></span>Prossime edizioni</h2>
+          ${prossime.length ? '' : '<p class="m" style="margin:6px 0 2px">Le nuove edizioni in aula e in videoconferenza sono in programmazione. I corsi in e-learning sono fruibili in qualsiasi momento.</p>'}
           <ol>${prossime.map(e => { const c = corso(e.corso), d = dataBreve(e.data); return `
             <li><a href="${urlCorso(c)}"><span class="data-box"><b>${d.g}</b><span>${d.m}</span></span>
               <span><span class="t">${esc(e.titolo || c.titolo)}</span><br><span class="m">${MOD[e.mod].breve} · ${esc(e.sede)} · ${c.ore} h</span></span></a></li>`; }).join('')}
@@ -399,7 +403,7 @@
     const c = corso(id);
     if (!c) return P.nonTrovata();
     const a = amb(c.ambito);
-    const ed = D.edizioni.filter(e => e.corso === c.id);
+    const ed = edFuture().filter(e => e.corso === c.id);
     const correlati = D.corsi.filter(x => x.ambito === c.ambito && x.id !== c.id).slice(0, 3);
     const primo = ['EL', 'VCS', 'P'].find(m => c.mod.includes(m));
     const edP = ed.filter(e => e.mod === 'P' && e.posti > 0), edV = ed.filter(e => e.mod === 'VCS' && e.posti > 0);
@@ -515,12 +519,13 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
   };
   P.calendario = () => {
     const per = {};
-    D.edizioni.forEach(e => { const d = dataBreve(e.data), k = `${d.mese} ${d.a}`; (per[k] = per[k] || []).push(e); });
+    edFuture().forEach(e => { const d = dataBreve(e.data), k = `${d.mese} ${d.a}`; (per[k] = per[k] || []).push(e); });
     return testa('Calendario corsi', 'Edizioni programmate in aula e in videoconferenza sincrona. I corsi in e-learning non hanno date: sono fruibili in qualsiasi momento a decorrere dall\'abilitazione dell\'accesso.', null, 'hero2') + `
     <div class="wrap" style="padding-top:28px;padding-bottom:96px">
       <h2 class="tit-attiva" style="font-size:22px">Condizioni di attivazione per modalità</h2>${attivazione()}
       <div class="avviso giallo" style="margin-top:12px">${I.info}<span>Date e disponibilità hanno carattere <b>indicativo</b> e sono confermate dalla segreteria all'atto dell'iscrizione.</span></div>
       <div class="legenda"><b>Legenda</b><span><i class="pt" style="background:#00B050"></i>posti disponibili</span><span><i class="pt" style="background:#FFC000"></i>ultimi posti (5 o meno)</span><span><i class="pt" style="background:#EE0000"></i>esaurito</span><span><span class="chip VCS">VCS</span>videoconferenza sincrona</span><span><span class="chip P">P</span>aula presso la sede ASTRA</span></div>
+      ${Object.keys(per).length ? '' : '<div class="avviso" style="margin-top:18px">' + I.info + '<span>Al momento non sono presenti edizioni in programma: le nuove date sono pubblicate in questa pagina non appena fissate. I corsi in e-learning sono fruibili in qualsiasi momento.</span></div>'}
       ${Object.entries(per).map(([m, l]) => `<div class="mese rivela"><h2>${m.charAt(0).toUpperCase() + m.slice(1)}</h2>${l.map(edizione).join('')}</div>`).join('')}
     </div>`;
   };
@@ -703,7 +708,7 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
         <div class="intest" style="margin-bottom:18px"><div><span class="k">Profilo</span><h2>${esc(A.ragioneSociale)}</h2></div></div>
         <p style="color:var(--testo-2);text-align:justify;font-size:17px">ASTRA S.r.l. è stata costituita a Teramo nel 1981 con l'obiettivo di offrire alle imprese un riferimento unitario in materia di salute e sicurezza sul lavoro, tutela dell'ambiente, energia e sistemi di gestione. Alla società di consulenza è affiancato ${esc(D.laboratorio.ragioneSociale)}, laboratorio di analisi attivo dal ${D.laboratorio.fondazione} e accreditato ACCREDIA, che esegue oltre ${D.laboratorio.analisiAnno.toLocaleString('it-IT')} analisi l'anno su acque, alimenti, aria, rifiuti e ambienti di lavoro.</p>
         <p style="color:var(--testo-2);text-align:justify;font-size:17px;margin-top:14px">Come <b>Centro di Formazione AiFOS</b>, ASTRA organizza ed eroga i corsi secondo i programmi e le procedure dell'associazione: gli attestati di salute e sicurezza sono rilasciati da AiFOS e registrati nel registro nazionale della formazione.</p>
-        <div style="display:flex;gap:18px;align-items:center;margin-top:28px;flex-wrap:wrap"><img src="loghi/astra_logo.svg" alt="ASTRA" style="height:64px"><img src="loghi/aifos_logo.svg" alt="AiFOS – Centro di Formazione" style="height:60px"></div>
+        <div style="display:flex;gap:18px;align-items:center;margin-top:28px;flex-wrap:wrap"><img src="loghi/astra_logo.svg" alt="ASTRA" style="height:64px"></div>
       </div>
       <div class="foto-tonda rivela ritardo-1">${foto('laboratorio', '', '(max-width:1024px) 100vw, 50vw')}<div class="flottante"><b>1981</b><span>anno di fondazione di ASTRA S.r.l. a Teramo</span></div></div>
     </div></section>
@@ -738,7 +743,7 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
           <tr><th scope="row">PEC</th><td><a href="mailto:${A.pec}">${A.pec}</a></td></tr>
           <tr><th scope="row">Corsi in aula presso il cliente</th><td>${esc(RPF.nome)} – ${esc(RPF.ruolo)} · <a href="tel:${telRPF}">${RPF.tel}</a></td></tr>
           <tr><th scope="row">Orari</th><td>${esc(A.orari)}</td></tr>
-          <tr><th scope="row">Dati societari</th><td>P.IVA e C.F. ${A.piva} · REA ${A.rea} · Capitale sociale ${A.capitale}</td></tr>
+          <tr><th scope="row">Dati societari</th><td>P.IVA e C.F. ${A.piva}${A.rea ? ' · REA ' + esc(A.rea) : ''}${A.capitale ? ' · Capitale sociale ' + esc(A.capitale) : ''}</td></tr>
         </tbody></table></div>
         <a class="btn btn-bordo" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(ind)}">${I.pin} Localizzazione della sede</a>
       </div>

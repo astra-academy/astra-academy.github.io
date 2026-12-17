@@ -28,7 +28,7 @@
 <meta name="apple-mobile-web-app-title" content="ASTRA">
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterTight-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=24">
+<link rel="stylesheet" href="assets/app.css?v=25">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"ASTRA S.r.l.","description":"Centro di Formazione AiFOS","address":{"@type":"PostalAddress","streetAddress":"Via Potito Randi, 6","postalCode":"64100","addressLocality":"Teramo","addressRegion":"TE","addressCountry":"IT"},"telephone":"+39 0861 413103","email":"info@astrastudio.it","vatID":"IT00665240677","foundingDate":"1981"}
 </script>
@@ -59,8 +59,6 @@
   <div class="wrap">
     <a class="logo" href="#/" aria-label="Formazione ASTRA – home">
       <img src="loghi/astra_logo.svg" alt="ASTRA" width="180" height="54">
-      <span class="sep" aria-hidden="true"></span>
-      <img class="aifos" src="loghi/aifos_logo.svg" alt="Centro di Formazione AiFOS" width="120" height="40">
     </a>
     <nav class="menu" aria-label="Menu principale">
       <button class="hamburger chiudi-menu" id="chiudi-menu" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -132,10 +130,7 @@
         <section class="box rivela vista" id="s-gra"><h2>Valutazione del gradimento</h2><p>Al termine del corso è richiesto ai partecipanti di esprimere una valutazione sulla qualità dell'intervento formativo, sui contenuti, sui docenti e sull'organizzazione, mediante un questionario anonimo. Gli esiti sono utilizzati nel processo di miglioramento continuo del sistema di gestione per la qualità UNI EN ISO 9001.</p></section>
         
         
-        <section class="box rivela vista" id="s-ed"><h2>Prossime edizioni</h2><div class="edizione"><span class="data-box"><b>4</b><span>dic</span></span>
-      <div><h3>Alimentaristi – Formazione Regione Abruzzo</h3><div class="m"><span class="chip P">P</span><span>4 dicembre 2026</span><span>14:00 – 19:00</span><span>ASTRA – Teramo</span><span>5 h</span></div></div>
-      <span class="posti"><i style="background:#00B050"></i>18 posti liberi</span>
-      <a class="btn btn-petrolio btn-s" href="#/corso/HACCP?mod=P&amp;ed=2026-12-04" data-mod="P" data-data="2026-12-04">Iscrizione</a></div></section>
+        <section class="box rivela vista" id="s-ed"><h2>Prossime edizioni</h2><p>Non sono presenti edizioni a calendario. <a href="#/contatti?corso=HACCP">È possibile richiedere la prossima data</a> presso la sede ASTRA, oppure un'edizione presso la sede del cliente previo accordo preventivo (tel. +39 389 5644048).</p></section>
       </div>
       <aside>
         <form class="box acquisto" id="acquisto" data-id="HACCP">
@@ -147,7 +142,7 @@
                 
                 <label class="scelta"><input type="radio" name="mod" value="P" checked="">
                   <span><span class="t">In aula presso ASTRA</span><span class="d">Sede ASTRA di Teramo, nelle date a calendario</span></span></label>
-                <div class="date-aula" id="date-aula"><label class="campo">Data dell'edizione<select name="ed"><option value="2026-12-04">4 dicembre 2026 · 14:00 – 19:00</option><option value="">Altra data, da concordare</option></select></label></div>
+                <div class="date-aula" id="date-aula"><p>Nessuna edizione in aula a calendario: la segreteria ti propone la prima data utile.</p><input type="hidden" name="ed" value=""></div>
                 <label class="scelta"><input type="radio" name="mod" value="PC">
                   <span><span class="t">In aula presso la sede del cliente</span><span class="d">Previo accordo preventivo su date, sede e partecipanti</span></span></label>
               </div></fieldset>
@@ -202,14 +197,13 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="loghi"><img src="loghi/astra_logo.svg" alt="ASTRA" width="150" height="44"><img src="loghi/aifos_logo.svg" alt="AiFOS" width="110" height="44"></div>
+        <div class="loghi"><img src="loghi/astra_logo.svg" alt="ASTRA" width="150" height="44"></div>
         <address>
           <b style="color:#fff">ASTRA S.r.l.</b> – Centro di Formazione AiFOS<br>
           Via Potito Randi, 6 – 64100 Teramo (TE)<br>
           Tel. <a href="tel:0861413103">0861 413103</a> · <a href="tel:0861212201">0861 212201</a><br>
           <a href="mailto:info@astrastudio.it">info@astrastudio.it</a> · PEC <a href="mailto:astra@mypec.eu">astra@mypec.eu</a><br>
-          P.IVA e C.F. 00665240677<br>
-          REA TE-87146 · Capitale sociale € 98.800,00 i.v.
+          P.IVA e C.F. 00665240677
         </address>
       </div>
       <div>
@@ -287,10 +281,10 @@
 <button class="su" id="su" aria-label="Torna su"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
 
 <script>window.ASTRA_ROTTA = "corso/HACCP";</script>
-<script src="assets/data.js?v=23"></script>
+<script src="assets/data.js?v=25"></script>
 <script src="assets/listino.js?v=23"></script>
 <script src="assets/foto.js?v=23"></script>
-<script src="assets/app.js?v=24"></script>
+<script src="assets/app.js?v=25"></script>
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
