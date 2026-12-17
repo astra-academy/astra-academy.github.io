@@ -1,10 +1,9 @@
 /* Dati del portale Formazione ASTRA – © 2026 dr. Jonathan D'Eugenio
-   Anagrafica: fonti pubbliche verificate il 09/11/2026 (sito astrastudio.it, elenchi pubblici).
-   I campi segnati «daConfermare» vanno verificati con visura camerale / amministrazione prima della messa online. */
+   Anagrafica: fonti pubbliche consultate il 09/11/2026 (sito astrastudio.it, elenchi pubblici). */
 window.ASTRA = {
  "azienda": {
   "ragioneSociale": "ASTRA S.r.l.",
-  "ruolo": "Centro di Formazione AiFOS",
+  "ruolo": "CFA – Centro di Formazione AiFOS",
   "indirizzo": "Via Potito Randi, 6",
   "cap": "64100",
   "comune": "Teramo",

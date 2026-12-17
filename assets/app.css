@@ -58,6 +58,13 @@ header.testata.scesa{box-shadow:0 6px 30px rgba(7,29,36,.10);border-color:var(--
 .logo{display:flex;align-items:center;gap:16px;flex:none}
 .logo img{height:54px;width:auto;transition:height .3s}
 .testata.scesa .logo img{height:44px}
+.logo .sep{width:1px;height:44px;background:var(--linea)}
+.logo .cfa{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.logo .cfa .aifos{height:28px;width:auto}
+.testata.scesa .logo .cfa .aifos{height:24px}
+.logo .cfa-t{font-family:var(--fb);font-size:12px;line-height:1.2;font-weight:600;color:var(--testo-2);white-space:nowrap}
+@media (max-width:1299px){.logo .cfa,.logo .sep{display:none}}
+@media (max-width:640px){.hero .occhiello .citta{display:none}}
 nav.menu{flex:1;display:flex;justify-content:center}
 nav.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
 nav.menu a{display:block;padding:10px 14px;border-radius:10px;font-family:var(--fb);font-size:15px;color:var(--petrolio);position:relative}
