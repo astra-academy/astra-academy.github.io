@@ -3,11 +3,16 @@
    verifiche intermedie e test finale. Tracciamento su LMS (SCORM 1.2) o in locale. */
 (function () {
   'use strict';
+  function lettore() {
   const C = window.CORSO, ICO = window.ICONE || {}, ISO = window.ISO7010 || {};
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ico = (n, cl = '') => (ICO[n] || '').replace('<svg', `<svg aria-hidden="true" class="${cl}"`);
   const L = i => String.fromCharCode(97 + i);
+  const SVG = d => `<svg aria-hidden="true" viewBox="0 0 24 24">${d}</svg>`;
+  const ICO_PAUSA = SVG('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'), ICO_PLAY = SVG('<path d="M7 4l13 8-13 8z"/>'),
+    ICO_VIDEO = SVG('<path d="M3 5h13a2 2 0 0 1 2 2v2.6l4-2.6v10l-4-2.6V17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm5 4v6l5-3z"/>');
+  const hms = s => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
   /* ───────── SCORM 1.2 ───────── */
   const SC = (() => {
@@ -15,12 +20,14 @@
     for (let w = window, n = 0; w && n < 12; n++) { try { if (w.API) { api = w.API; break; } } catch (e) {} if (w === w.parent) break; w = w.parent; }
     if (!api) try { if (window.opener && window.opener.API) api = window.opener.API; } catch (e) {}
     const ok = !!api && api.LMSInitialize('') + '' === 'true';
+    let chiusa = false, guasto = false; // chiusa: sessione terminata; guasto: ultimo salvataggio respinto dalla piattaforma
     return {
       lms: ok,
-      get: k => ok ? api.LMSGetValue(k) : null,
-      set: (k, v) => ok && api.LMSSetValue(k, String(v)),
-      commit: () => ok && api.LMSCommit(''),
-      fine: () => ok && api.LMSFinish('')
+      get guasto() { return guasto; },
+      get: k => ok && !chiusa ? api.LMSGetValue(k) : null,
+      set: (k, v) => ok && !chiusa && api.LMSSetValue(k, String(v)),
+      commit: () => { if (!ok || chiusa) return false; guasto = String(api.LMSCommit('')) === 'false'; return !guasto; },
+      fine: () => { if (!ok || chiusa) return false; chiusa = true; return api.LMSFinish(''); }
     };
   })();
   const qs = new URLSearchParams(location.search);
@@ -87,6 +94,7 @@
   /* ───────── stato ───────── */
   const K = 'astra-el-' + C.id;
   let st = { t: S.map(() => 0), d: S.map(() => 0), c: 0, tf: { n: 0, best: 0, ok: 0 } };
+  const SESS = { a: Math.floor(Date.now() / 1000), e: 0, p: 0, np: 0, t0p: 0 };
   const carica = () => {
     let raw = SC.lms ? SC.get('cmi.suspend_data') : (() => { try { return localStorage.getItem(K); } catch (e) { return null; } })();
     if (!raw) return;
@@ -94,11 +102,16 @@
       const o = JSON.parse(raw);
       if (o.t && o.t.length) { o.t.forEach((v, i) => { if (i < S.length) st.t[i] = parseInt(v, 36) || 0; }); }
       if (o.d) [...o.d].forEach((v, i) => { if (i < S.length) st.d[i] = +v; });
-      st.c = Math.min(o.c || 0, S.length - 1); if (o.tf) st.tf = o.tf;
+      st.c = Math.min(o.c || 0, S.length - 1); if (o.tf) st.tf = o.tf; if (Array.isArray(o.mv)) st.mv = [o.mv[0] | 0, o.mv[1] | 0]; if (o.v && typeof o.v === 'object') st.v = o.v; if (Array.isArray(o.s)) st.s = o.s;
     } catch (e) {}
   };
   const salva = (commit) => {
-    const raw = JSON.stringify({ t: st.t.map(v => Math.floor(v).toString(36)), d: st.d.join(''), c: st.c, tf: st.tf });
+    const o = { t: st.t.map(v => Math.floor(v).toString(36)), d: st.d.join(''), c: st.c, tf: st.tf };
+    if (st.mv) o.mv = st.mv; if (st.v && Object.keys(st.v).length) o.v = st.v;
+    // registro delle sessioni: [accesso (epoca, base 36), secondi effettivi, secondi complessivi, secondi di pausa, numero di pause]
+    let ss = (st.s || []).concat([[SESS.a.toString(36), Math.round(SESS.e), Math.round(Date.now() / 1000 - SESS.a), Math.round(SESS.p), SESS.np]]).slice(-10);
+    o.s = ss; let raw = JSON.stringify(o);
+    while (raw.length > 4000 && ss.length > 1) { ss = ss.slice(1); o.s = ss; raw = JSON.stringify(o); } // limite SCORM 1.2: 4096 caratteri
     if (SC.lms) { SC.set('cmi.suspend_data', raw); SC.set('cmi.core.lesson_location', st.c); if (commit) SC.commit(); }
     else try { localStorage.setItem(K, raw); } catch (e) {}
   };
@@ -118,6 +131,8 @@
         <button class="ico-btn on" id="b-sott" title="Sottotitoli" aria-label="Sottotitoli">${ico('FaClosedCaptioning')}</button>
         <button class="ico-btn" id="b-tr" title="Trascrizione del commento" aria-label="Trascrizione">${ico('FaAlignLeft')}</button>
         <button class="ico-btn on" id="b-aud" title="Narrazione attiva" aria-label="Narrazione">${ico('FaVolumeHigh')}</button>
+        <button class="ico-btn" id="b-pausa" title="Pausa della narrazione" aria-label="Pausa della narrazione">${ICO_PAUSA}</button>
+        <button class="ico-btn" id="b-riasc" title="Riascolta la narrazione dall'inizio" aria-label="Riascolta la narrazione dall'inizio">${ico('FaRotate')}</button>
       </div>
     </header>
     <div class="avanz"><i id="avz"></i></div>
@@ -146,7 +161,7 @@
      in assenza dei file audio si usa la migliore voce neurale disponibile nel sistema ───────── */
   const tts = window.speechSynthesis, AUD = window.AUDIO || null, player = new Audio();
   player.preload = 'auto';
-  let audio = true, voce = null, narFine = true, narInizio = 0, narDur = 1, narGen = 0, sott = true;
+  let audio = true, voce = null, narFine = true, narInizio = 0, narDur = 1, narGen = 0, sott = true, narPausa = false, narAuto = false, narModo = 'altro';
   try { const a = localStorage.getItem('astra-el-audio'); if (a === '0') audio = false; if (localStorage.getItem('astra-el-sott') === '0') sott = false; } catch (e) {}
   const scegliVoce = () => {
     if (!tts) return;
@@ -158,20 +173,20 @@
   const chiave = s => s.mod.id === 'TF' ? 'TF-0' : `${s.mod.id}-${s.si}`;
   const sottotitolo = t => { const el = $('#sott'); el.textContent = t || ''; el.classList.toggle('vuoto', !t); };
   const parla = (testo, onSegno) => {
-    const gen = ++narGen; zitto(gen);
+    const gen = ++narGen; zitto(gen); narPausa = false; narAuto = false;
     const tracce = AUD && AUD.schermate[chiave(S[st.c])];
     const frasi = tracce ? (Array.isArray(tracce) ? tracce.map(x => x.t) : tracce.frasi.map(x => x.t)) : (testo.match(/[^.!?;]+[.!?;]*/g) || [testo]).map(f => f.trim());
-    narDur = tracce ? (Array.isArray(tracce) ? tracce.reduce((a, x) => a + x.d, 0) : tracce.d) : durata(testo); narInizio = Date.now(); narFine = false;
+    narDur = tracce ? (Array.isArray(tracce) ? tracce.reduce((a, x) => a + x.d, 0) : tracce.d) : durata(testo); narInizio = Date.now(); narFine = false; narModo = (tracce && !Array.isArray(tracce) && audio) ? 'file' : 'altro'; statoNar();
     player.ontimeupdate = null;
     $('#tr').innerHTML = frasi.map((f, i) => `<p data-i="${i}">${esc(f)}</p>`).join('');
     const evid = i => { $$('#tr p').forEach(p => p.classList.toggle('att', +p.dataset.i === i)); sottotitolo(frasi[i]); };
-    const fine = () => { if (gen !== narGen) return; narFine = true; sottotitolo(''); aggiorna(); };
+    const fine = () => { if (gen !== narGen) return; narFine = true; narPausa = false; sottotitolo(''); statoNar(); aggiorna(); };
     if (!audio) { sottotitolo(''); const tm = setTimeout(fine, ANTEPRIMA ? 300 : narDur * 1000 * 0.6); timersSch.push(tm); return; }
     let i = 0;
     // traccia audio non disponibile: si mostrano i sottotitoli con i tempi di lettura, come in assenza di voce
     let sostituito = false;
     const soloSottotitoli = () => {
-      if (gen !== narGen || sostituito) return; sostituito = true; player.ontimeupdate = null; player.onended = null; player.onerror = null; i = 0;
+      if (gen !== narGen || sostituito) return; sostituito = true; narModo = 'altro'; player.ontimeupdate = null; player.onended = null; player.onerror = null; i = 0;
       const via = () => {
         if (gen !== narGen) return;
         if (i >= frasi.length) return fine();
@@ -211,10 +226,49 @@
     via();
   };
   function zitto(gen) { if (gen === undefined) narGen++; if (tts) tts.cancel(); try { player.pause(); } catch (e) {} }
+  /* pausa, ripresa e riascolto della narrazione (revisione 17/12/2026) */
+  function inRiproduzione() { return narModo === 'file' ? (!player.paused && !player.ended) : !narFine; }
+  function statoNar() {
+    const bp = $('#b-pausa'), br = $('#b-riasc'); if (!bp) return;
+    const haNar = !!(S[st.c] && S[st.c].nar);
+    bp.disabled = !(audio && haNar && (narPausa || inRiproduzione()));
+    bp.classList.toggle('on', narPausa); bp.innerHTML = narPausa ? ICO_PLAY : ICO_PAUSA;
+    const et = narPausa ? 'Riprendi la narrazione' : 'Pausa della narrazione'; bp.title = et; bp.setAttribute('aria-label', et);
+    if (br) br.disabled = !audio || !haNar;
+  }
+  function pausaNar(auto) {
+    if (!audio || narPausa || !inRiproduzione()) return;
+    narPausa = true; narAuto = !!auto;
+    if (narModo === 'file') { try { player.pause(); } catch (e) {} } else zitto();
+    statoNar(); aggiorna();
+  }
+  function riprendiNar() {
+    if (!narPausa) return; narPausa = false; narAuto = false;
+    if (audio) {
+      if (narModo === 'file' && player.src && !player.ended) player.play().catch(() => { narPausa = true; statoNar(); aggiorna(); });
+      else if (S[st.c].nar && !narFine) parla(S[st.c].nar, completo(st.c) ? null : progRivela);
+    }
+    statoNar(); aggiorna();
+  }
+  function riascolta() { if (!audio || !S[st.c] || !S[st.c].nar) return; parla(S[st.c].nar, completo(st.c) ? null : progRivela); statoNar(); aggiorna(); }
+  ['play', 'pause', 'ended'].forEach(e => player.addEventListener(e, () => statoNar()));
+  $('#b-pausa').onclick = () => (narPausa ? riprendiNar() : pausaNar(false));
+  $('#b-riasc').onclick = riascolta;
+  /* registro degli eventi sul sistema di gestione dell’apprendimento (SCORM 1.2, cmi.interactions) */
+  const evento = (id, risposta, esito, durataSec) => {
+    if (!SC.lms) return;
+    const n = +SC.get('cmi.interactions._count') || 0, d = new Date();
+    SC.set(`cmi.interactions.${n}.id`, String(id).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 250)); SC.set(`cmi.interactions.${n}.type`, 'performance');
+    SC.set(`cmi.interactions.${n}.time`, hms(d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()));
+    if (risposta !== undefined) SC.set(`cmi.interactions.${n}.student_response`, String(risposta).slice(0, 255));
+    SC.set(`cmi.interactions.${n}.result`, esito || 'neutral');
+    if (durataSec !== undefined) SC.set(`cmi.interactions.${n}.latency`, '00' + hms(Math.max(0, durataSec)));
+    SC.commit();
+  };
   $('#b-aud').onclick = () => {
     audio = !audio; $('#b-aud').classList.toggle('on', audio);
     try { localStorage.setItem('astra-el-audio', audio ? '1' : '0'); } catch (e) {}
-    if (!audio) { zitto(); narFine = true; aggiorna(); } else parla(S[st.c].nar || '', progRivela);
+    if (!audio) { zitto(); narFine = true; narPausa = false; statoNar(); aggiorna(); } else parla(S[st.c].nar || '', progRivela);
   };
   $('#b-aud').classList.toggle('on', audio);
   const pann = id => { const p = $(id), ap = !p.classList.contains('aperto'); $$('.pannello').forEach(x => x.classList.remove('aperto')); p.classList.toggle('aperto', ap); };
@@ -269,9 +323,11 @@
     if (!completo(i) && s.t !== 'testfinale') {
       if (MV.pend) r = (Date.now() - MV.pend.t > 30000) ? 'Conteggio del tempo sospeso: svolgere l’esercitazione' : 'Svolgere l’esercitazione in corso';
       else if (obbligo && !obbligo.fatto()) r = obbligo.testo;
+      else if (narPausa && !narFine && audio && !VD.aperto) r = 'Narrazione in pausa: premere Riprendi (il tempo non decorre)';
       else if (rest > 0) r = 'Tempo minimo di permanenza in corso';
       else if (!narFine && audio) r = 'Attendi la fine della narrazione';
     }
+    if (SC.guasto) r = 'Salvataggio non riuscito: controllare la connessione a Internet';
     req.textContent = r;
     const fatti = S.slice(0, -1).reduce((a, x, k) => a + (completo(k) ? x.sec : Math.min(st.t[k], x.sec)), 0);
     $('#avz').style.width = (100 * fatti / TOT_SEC).toFixed(2) + '%';
@@ -284,6 +340,7 @@
      (completamento di un dato normativo o tecnico, oppure riconoscimento di un contenuto).
      Se la verifica resta senza risposta per più di 30 s, il conteggio del tempo si sospende. */
   const MV = { prossima: 0, pend: null, fatte: 0, giuste: 0, ultimoClic: 0 };
+  if (st.mv) { MV.fatte = st.mv[0] | 0; MV.giuste = st.mv[1] | 0; }
   ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { MV.ultimoClic = Date.now(); }, { passive: true }));
   const UNITA = 'ore|giorni|mesi|anni|minuti|secondi|kWh|kWp|kW|MWh|MW|mg\\/Nm³|µg\\/m³|mg\\/m³|mg\\/kg|g\\/h|kg\\/h|kg\\/m²|kg|tonnellate|t|m²|m³|m|cm|mm|€\\/MWh|euro|€|°C|dB\\(A\\)|dB|lavoratori|quote|%';
   const RE_TOK = [
@@ -418,13 +475,83 @@
     return true;
   };
 
+
+  /* ───────── video di approfondimento (revisione 17/12/2026) ─────────
+     Risorsa facoltativa collegata alla schermata: non condiziona l’avanzamento.
+     modo «file»: filmato incluso nel pacchetto (solo materiale proprio o con autorizzazione scritta), con misura dei secondi visti;
+     modo «link»: filmato consultabile sul sito del titolare, aperto in una nuova scheda, con registrazione dell’apertura e della durata dell’assenza.
+     Stato per video: [aperture, secondi visti, completato, secondi di consultazione esterna]. */
+  const VIDEO = window.VIDEO_CORSO || {};
+  const VD = { aperto: false, v: null, lista: [], el: null, visti: null, ultimo: null, attesa: null, t0: 0 };
+  document.querySelector('#app').insertAdjacentHTML('beforeend', `<div class="ov-video" id="ov-video" role="dialog" aria-modal="true" aria-labelledby="vd-tit"><div class="vd-box">
+    <button class="vd-chiudi" id="vd-chiudi" aria-label="Chiudi il video e torna alla lezione">${ico('FaXmark')}</button>
+    <div class="vd-tabs" id="vd-tabs"></div><h3 id="vd-tit"></h3><p class="vd-meta" id="vd-meta"></p>
+    <div class="vd-palco" id="vd-palco"></div><div class="vd-scene" id="vd-scene"></div>
+    <p class="vd-desc" id="vd-desc"></p><p class="vd-stato" id="vd-stato" aria-live="polite"></p><p class="vd-cred" id="vd-cred"></p></div></div>`);
+  const recVideo = v => { st.v = st.v || {}; return (st.v[v.id] = st.v[v.id] || [0, 0, 0, 0]); };
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const statoVideo = () => {
+    const v = VD.v; if (!v) return; const r = recVideo(v);
+    $('#vd-stato').textContent = v.modo === 'file'
+      ? `Visione registrata: ${mmss(r[1])}${v.durata ? ' su ' + mmss(v.durata) : ''}${r[2] ? ' · visione completata' : ''}`
+      : `Aperture registrate: ${r[0]}${r[3] ? ' · consultazione esterna: ' + mmss(r[3]) : ''}`;
+  };
+  function apriVideo(lista, k) {
+    VD.lista = lista; VD.aperto = true; VD.t0 = Date.now(); pausaNar(true); chiudiMicro();
+    $('#vd-tabs').innerHTML = lista.length > 1 ? lista.map((x, i) => `<button class="vd-tab${i === k ? ' on' : ''}" data-i="${i}">${esc(x.titolo)}</button>`).join('') : '';
+    $$('#vd-tabs .vd-tab').forEach(b => b.onclick = () => { fermaVideo(); mostraVideo(+b.dataset.i); $$('#vd-tabs .vd-tab').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#ov-video').classList.add('on'); mostraVideo(k); $('#vd-chiudi').focus();
+  }
+  function mostraVideo(k) {
+    const v = VD.v = VD.lista[k], r = recVideo(v); VD.el = null; VD.ultimo = null; VD.attesa = null;
+    $('#vd-tit').textContent = v.titolo;
+    $('#vd-meta').textContent = [v.fonte, v.durata ? 'durata ' + mmss(v.durata) : '', v.lingua].filter(Boolean).join(' · ');
+    $('#vd-desc').textContent = v.descrizione || '';
+    $('#vd-cred').textContent = [v.crediti, v.licenza].filter(Boolean).join(' — ');
+    const sc = $('#vd-scene'); sc.innerHTML = '';
+    if (v.modo === 'file') {
+      r[0]++; VD.visti = new Uint8Array(Math.ceil((v.durata || 0) + 2));
+      $('#vd-palco').innerHTML = `<video id="vd-el" controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ''}><source src="${esc(v.src)}" type="video/mp4">${v.sottotitoli ? `<track kind="captions" srclang="it" label="Italiano" src="${esc(v.sottotitoli)}" default>` : ''}Il dispositivo non riproduce il filmato.</video>`;
+      const el = VD.el = $('#vd-el');
+      el.addEventListener('loadedmetadata', () => { if (!v.durata && isFinite(el.duration)) { v.durata = el.duration; VD.visti = new Uint8Array(Math.ceil(el.duration + 2)); } statoVideo(); });
+      el.addEventListener('timeupdate', () => {
+        const t = el.currentTime, s = Math.floor(t);
+        if (!el.seeking && VD.ultimo !== null && t - VD.ultimo > 0 && t - VD.ultimo < 1.5) { // riproduzione continua: si registra ogni secondo interamente visto
+          const sp = Math.floor(VD.ultimo); if (s > sp && sp < VD.visti.length && !VD.visti[sp]) { VD.visti[sp] = 1; r[1] = Math.min((v.durata || 1e9), r[1] + 1); }
+        }
+        VD.ultimo = t;
+        if (!r[2] && v.durata && r[1] >= 0.9 * v.durata) { r[2] = 1; evento('video_' + v.id + '_completato', Math.round(r[1]) + ' s', 'correct', r[1]); salva(true); }
+        statoVideo();
+      });
+      el.addEventListener('seeking', () => { VD.ultimo = null; });
+      el.addEventListener('error', () => { $('#vd-stato').textContent = 'Il filmato non è disponibile: la lezione prosegue normalmente.'; });
+      (v.scene || []).forEach(x => { const b = document.createElement('button'); b.className = 'vd-sc'; b.textContent = `${mmss(x.t)} · ${x.titolo}`; b.onclick = () => { el.currentTime = x.t; el.play().catch(() => {}); }; sc.appendChild(b); });
+      evento('video_' + v.id + '_aperto', 'file', 'neutral');
+    } else {
+      $('#vd-palco').innerHTML = `<div class="vd-link"><p>Il filmato è pubblicato dal titolare dei diritti sul proprio sito e si apre in una nuova scheda. La lezione resta in pausa e riprende al rientro.</p><a class="btn prim" id="vd-apri" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Apri il filmato sul sito del titolare</a>${v.cerca ? `<p class="vd-cerca">Titolo da selezionare nel sito: <b>${esc(v.cerca)}</b></p>` : ''}</div>`;
+      $('#vd-apri').addEventListener('click', () => { r[0]++; VD.attesa = v; evento('video_' + v.id + '_aperto', 'link', 'neutral'); salva(true); statoVideo(); });
+      (v.scene || []).forEach(x => { const b = document.createElement('span'); b.className = 'vd-sc statica'; b.textContent = `${mmss(x.t)} · ${x.titolo}`; sc.appendChild(b); });
+    }
+    statoVideo(); salva(false);
+  }
+  function cicloVideo(dt) { // il tempo della schermata decorre solo mentre il filmato incluso è in riproduzione
+    const el = VD.el; if (el && !el.paused && !el.ended && !completo(st.c)) { st.t[st.c] = Math.min(st.t[st.c] + dt, 99999); SESS.e += dt; }
+  }
+  function pausaVideo() { try { if (VD.el && !VD.el.paused) VD.el.pause(); } catch (e) {} }
+  function rientroVideo(sec) { const v = VD.attesa; if (!v) return; const r = recVideo(v); r[3] = Math.round(r[3] + sec); VD.attesa = null; evento('video_' + v.id + '_rientro', Math.round(sec) + ' s', 'neutral', sec); salva(true); statoVideo(); }
+  function fermaVideo() { const v = VD.v; if (!v) return; pausaVideo(); const r = recVideo(v); if (v.modo === 'file') evento('video_' + v.id + '_chiuso', Math.round(r[1]) + ' s visti', r[2] ? 'correct' : 'neutral', r[1]); $('#vd-palco').innerHTML = ''; VD.el = null; }
+  function chiudiVideo() { if (!VD.aperto) return; fermaVideo(); VD.aperto = false; VD.v = null; $('#ov-video').classList.remove('on'); salva(true); if (narPausa && narAuto) riprendiNar(); aggiorna(); }
+  $('#vd-chiudi').onclick = chiudiVideo;
+  $('#ov-video').addEventListener('click', e => { if (e.target.id === 'ov-video') chiudiVideo(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && VD.aperto) chiudiVideo(); });
+
   /* ───────── conteggio del tempo e presenza ───────── */
-  let ultimoInput = Date.now(), inPausa = false, prossimaPres = Date.now() + rnd(9, 14) * 60000, presTimer = null;
+  let presT0 = 0, ultimoInput = Date.now(), inPausa = false, prossimaPres = Date.now() + rnd(9, 14) * 60000, presTimer = null;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'mousemove'].forEach(e => addEventListener(e, () => { ultimoInput = Date.now(); }, { passive: true }));
   const presenza = () => {
     if (ANTEPRIMA || inPausa) return;
-    inPausa = true; zitto();
+    inPausa = true; pausaNar(true); presT0 = Date.now();
     const cod = String(Math.floor(rnd(10, 99))), alt = new Set([cod]); while (alt.size < 4) alt.add(String(Math.floor(rnd(10, 99))));
     $('#pres-cod').textContent = cod;
     $('#pres-bt').innerHTML = [...alt].sort(() => Math.random() - .5).map(c => `<button class="btn ${c === cod ? '' : ''}" data-c="${c}">${c}</button>`).join('');
@@ -436,21 +563,27 @@
       clearInterval(presTimer); $('#ov-pres').classList.remove('on'); inPausa = false; ultimoInput = Date.now();
       prossimaPres = Date.now() + rnd(9, 14) * 60000;
       if (SC.lms) { SC.set('cmi.comments', 'Presenza confermata ' + new Date().toISOString()); SC.commit(); }
-      if (S[st.c].nar && audio && !narFine) parla(S[st.c].nar, progRivela);
+      const att = (Date.now() - presT0) / 1000; SESS.p += att; SESS.np++; evento('presenza_' + (st.c + 1) + '_' + Date.now().toString(36), 'confermata', 'correct', att);
+      if (narPausa && narAuto) riprendiNar(); else if (S[st.c].nar && audio && !narFine && !narPausa && !inRiproduzione()) parla(S[st.c].nar, progRivela);
     });
   };
   let tick = Date.now();
   setInterval(() => {
     const now = Date.now(), dt = Math.min(2, (now - tick) / 1000); tick = now;
     if (document.visibilityState !== 'visible' || inPausa) return;
+    if (VD.aperto) { cicloVideo(dt); aggiorna(); return; } // video di approfondimento aperto
+    if (narPausa && !narFine) { aggiorna(); return; } // narrazione in pausa: il tempo non decorre
     if (now - ultimoInput > 5 * 60000 && !ANTEPRIMA) { presenza(); return; }
     if (now > prossimaPres && !completo(st.c)) { presenza(); return; }
     const contaTempo = cicloMicro();
-    if (!completo(st.c) && contaTempo) st.t[st.c] = Math.min(st.t[st.c] + dt, 99999);
+    if (!completo(st.c) && contaTempo) { st.t[st.c] = Math.min(st.t[st.c] + dt, 99999); SESS.e += dt; }
     aggiorna();
   }, 1000);
   setInterval(() => salva(true), 30000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { salva(true); zitto(); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { SESS.t0p = Date.now(); if (!narPausa) pausaNar(true); if (VD.aperto) pausaVideo(); salva(true); }
+    else { if (SESS.t0p) { SESS.p += (Date.now() - SESS.t0p) / 1000; SESS.np++; if (VD.attesa) rientroVideo((Date.now() - SESS.t0p) / 1000); SESS.t0p = 0; } if (narPausa && narAuto && !VD.aperto) riprendiNar(); }
+  });
 
   /* ───────── indice ───────── */
   const indice = () => {
@@ -467,7 +600,9 @@
   /* ───────── rendering ───────── */
   const testa = (s, extra = '') => `<div class="sch-testa an" data-subito><div><div class="mod">${esc(s.mod.id === 'M0' ? 'Introduzione' : s.mod.id === 'TF' ? (PROVA ? 'Prova gratuita' : 'Verifica finale') : (/^(Modulo|Unità|UD)/.test(s.mod.titolo) ? s.mod.titolo : 'Modulo ' + s.mod.id.slice(1) + ' · ' + s.mod.titolo))}</div><h2>${esc(s.tit)}</h2>${s.sott ? `<div class="sott">${esc(s.sott)}</div>` : ''}</div>${s.rif ? `<div class="rif">${esc(s.rif)}</div>` : ''}${extra}</div>`;
   const foto = n => `img/${n}.jpg`;
-  const fondo = n => (!n || n === '-') ? '<div class="foto nofoto"></div>' : `<div class="foto${/^inf_/.test(n) ? ' inf' : ''}" style="background-image:url(${foto(n)})"></div>`;
+  const CREDITI = window.FOTO_CREDITI || {}; // nome dell'immagine → [titolarità e licenza, testo alternativo, inquadratura orizzontale %]
+  const credito = (n, tag) => CREDITI[n] ? `<${tag} class="cred">${esc(CREDITI[n][0])}</${tag}>` : '';
+  const fondo = n => (!n || n === '-') ? '<div class="foto nofoto"></div>' : `<div class="foto${/^inf_/.test(n) ? ' inf' : ''}" style="background-image:url(${foto(n)})${(CREDITI[n] || [])[2] >= 0 ? `;background-position:${CREDITI[n][2]}% 50%` : ''}"></div>${credito(n, 'span')}`;
   const FOTO = (window.FOTO_CORSO && window.FOTO_CORSO.length) ? window.FOTO_CORSO : ['sicurezza', 'sicurezza2', 'sicurezza3', 'hero1', 'chi', 'aziende'];
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const svgISO = c => ISO[c] || '';
@@ -535,7 +670,7 @@
   };
 
   const obiettivoMod = s => { const t = String(s.nar || '').replace(/^(Modulo|Unità|Parte)[^.]*\.\s*/, '').trim(); const f = (t.match(/^[^.]+\./) || [''])[0]; return f.length > 30 && !f.toLowerCase().includes(String(s.sott || '').toLowerCase()) ? f : ''; };
-  const rifMod = s => { const c = {}; s.mod.schermate.forEach(x => String(x.rif || '').split('·').map(r => r.trim().replace(/,\s*(artt?\.|Allegat|Titolo|Capo|Parte|c\.).*$/, '')).filter(r => r.length > 4 && r.length < 60).forEach(r => c[r] = (c[r] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' · '); };
+  const rifMod = s => { const c = {}; s.mod.schermate.forEach(x => String(x.rif || '').split('·').map(r => r.trim().replace(/,\s*(artt?\.|Allegat|Titolo|Capo|Parte|c\.).*$/, '')).filter(r => r.length > 4 && r.length < 60).forEach(r => c[r] = (c[r] || 0) + 1)); return Object.entries(c).filter(([k]) => !Object.keys(c).some(x => x !== k && x.startsWith(k + ':'))).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' · '); };
   const R = {
     grafico: s => `<div class="schermata">${testa(s)}<div class="corpo gr">${s.lead ? `<p class="lead an" data-subito>${esc(s.lead)}</p>` : ''}${GR[s.grafico.tipo](s)}</div></div>`,
     copertina: s => `<div class="schermata full">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
@@ -547,7 +682,7 @@
     guida: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="guida">${s.voci.map(v => `<div class="g an"><div class="cerchio">${ico(v[0])}</div><b>${esc(v[1])}</b><p>${esc(v[2])}</p></div>`).join('')}</div></div></div>`,
     obiettivi: s => `<div class="schermata">${testa(s)}<div class="corpo"><ul class="check">${s.voci.map(v => `<li class="an">${ico('FaCircleCheck')}<span>${esc(v)}</span></li>`).join('')}</ul></div></div>`,
     sintesi: s => `<div class="schermata">${testa(s)}<div class="corpo sintesi-wrap"><ul class="check">${s.voci.map(v => `<li class="an">${ico('FaCircleCheck')}<span>${esc(v)}</span></li>`).join('')}</ul><div class="badge an-s"><div><div><b>${esc(s.mod.id.slice(1))}</b><span>modulo<br>completato</span></div></div></div></div></div>`,
-    testo: s => { const nf = (window.FOTO_SCH && window.FOTO_SCH[`${s.mod.id}-${s.si}`]) || FOTO[(s.mi * 7 + s.si) % FOTO.length]; return `<div class="schermata">${testa(s)}<div class="corpo ${nf === '-' ? 'testo-solo' : 'testo-foto'}">${nf === '-' ? '' : `<figure class="foto-sl an${/^inf_/.test(nf) ? ' inf' : ''}" data-subito><img src="img/${nf}.jpg" alt=""></figure>`}<div class="scroll">${s.lead ? `<p class="lead an">${esc(s.lead)}</p>` : ''}<ul class="punti">${s.punti.map((p, i) => `<li class="an"><span class="n">${i + 1}</span><span>${esc(p)}</span></li>`).join('')}</ul></div></div></div>`; },
+    testo: s => { const nf = (window.FOTO_SCH && window.FOTO_SCH[`${s.mod.id}-${s.si}`]) || FOTO[(s.mi * 7 + s.si) % FOTO.length]; return `<div class="schermata">${testa(s)}<div class="corpo ${nf === '-' ? 'testo-solo' : 'testo-foto'}">${nf === '-' ? '' : `<figure class="foto-sl an${/^inf_/.test(nf) ? ' inf' : ''}" data-subito><img src="img/${nf}.jpg" alt="${esc((CREDITI[nf] || [])[1] || '')}"${(CREDITI[nf] || [])[2] >= 0 ? ` style="object-position:${CREDITI[nf][2]}% 50%"` : ''}>${credito(nf, 'figcaption')}</figure>`}<div class="scroll">${s.lead ? `<p class="lead an">${esc(s.lead)}</p>` : ''}<ul class="punti">${s.punti.map((p, i) => `<li class="an"><span class="n">${i + 1}</span><span>${esc(p)}</span></li>`).join('')}</ul></div></div></div>`; },
     definizioni: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="def-griglia" style="grid-template-columns:repeat(${s.voci.length > 4 ? 3 : 2},1fr)">${s.voci.map((v, i) => `<div class="def an-s" data-i="${i}" role="button" tabindex="0" aria-label="${esc(v[1])}"><div class="in"><div class="fr"><span class="lett">${/^[a-z]{1,2}$/.test(v[0]) ? 'Art. 2 · lett. ' + esc(v[0]) + ')' : esc(v[0])}</span><span class="ter">${esc(v[1])}</span><span class="clic">${ico('FaHandPointer')} Consulta</span></div><div class="re"><div class="ter">${esc(v[1])}</div><p>${esc(v[2])}</p></div></div></div>`).join('')}</div></div></div>`,
     articolo: s => `<div class="schermata">${testa(Object.assign({}, s, { rif: '' }))}<div class="corpo art"><div class="targa an" data-subito><div><div class="num">${esc(s.art)}</div>${s.sott ? `<div class="sott">${esc(s.sott)}</div>` : ''}</div>${s.nota ? `<div class="nota">${esc(s.nota)}</div>` : ''}</div><div class="scroll"><ul class="commi">${s.commi.map(c => `<li class="an"><span class="l">${esc(c[0])}${/^[a-z]/.test(c[0]) && c[0].length < 7 && !/^c\./.test(c[0]) ? ')' : ''}</span><span>${esc(c[1])}</span></li>`).join('')}</ul></div></div></div>`,
     figure: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="fig-griglia ${s.voci.length % 3 === 0 && s.voci.length < 8 ? 'tre' : ''}">${s.voci.map((v, i) => `<button class="fig an-s" data-i="${i}"><span class="cerchio">${ico(v[0])}</span><b>${esc(v[1])}</b></button>`).join('')}</div><div class="dettaglio an" id="det">${ico('FaHandPointer')}<div><b>Selezionare una scheda</b>Per proseguire è necessario consultare tutte le schede.</div></div></div></div>`,
@@ -776,7 +911,7 @@
     const pannelloInfo = extra => `<div class="info"><div class="big">${T.domande}</div><p>domande estratte casualmente da una banca di ${T.banca.length} quesiti, con risposte in ordine casuale.</p><p>Soglia di superamento: <b style="color:#fff">${T.soglia}%</b> (almeno ${Math.ceil(T.domande * T.soglia / 100)} risposte corrette).</p><p>Tentativi disponibili: <b style="color:#fff">${Math.max(0, T.tentativi - st.tf.n)}</b> di ${T.tentativi}.</p>${extra || ''}</div>`;
     if (st.tf.ok) return fine(box);
     if (!tuttoFatto && !ANTEPRIMA) { box.innerHTML = pannelloInfo() + `<div class="dom"><p class="q">Il test finale si sblocca al completamento di tutte le schermate del corso.</p><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">L'indice consente di individuare le schermate non ancora completate.</p></div>`; return; }
-    if (st.tf.n >= T.tentativi) { box.innerHTML = pannelloInfo() + `<div class="dom"><p class="q">I tentativi disponibili sono stati esauriti.</p><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">Per concordare la ripetizione del percorso.</p></div>`; return; }
+    if (st.tf.n >= T.tentativi) { box.innerHTML = pannelloInfo() + `<div class="dom"><p class="q">I tentativi disponibili sono stati esauriti.</p><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">Per concordare la ripetizione del percorso contattare la segreteria del soggetto formatore.</p></div>`; return; }
     box.innerHTML = pannelloInfo() + `<div class="dom"><p class="q">Il test, una volta avviato, richiede la risposta a tutte le domande in sequenza.</p><div><button class="btn prim" id="tf-go">Avvia il test finale</button></div></div>`;
     $('#tf-go', el).onclick = () => {
       st.tf.n++; salva(true);
@@ -785,7 +920,8 @@
       const mostraQ = () => {
         const d = dom[i];
         box.innerHTML = pannelloInfo(`<p style="margin-top:auto">Domanda <b style="color:#fff">${i + 1}</b> di ${dom.length}</p>`) + `<div class="dom"><div class="prog"><i style="width:${100 * i / dom.length}%"></i></div><p class="q">${i + 1}. ${esc(d.q)}</p><div class="opz">${d.o.map((o, j) => `<button data-j="${j}"><span class="lt">${L(j).toUpperCase()}</span><span>${esc(o[0])}</span></button>`).join('')}</div></div>`;
-        $$('.opz button', box).forEach(b => b.onclick = () => { risp[i] = +b.dataset.j; i++; i < dom.length ? mostraQ() : esito(); });
+        const vista = Date.now(); // un clic nei primi 400 ms appartiene alla domanda precedente
+        $$('.opz button', box).forEach(b => b.onclick = () => { if (Date.now() - vista < 400) return; risp[i] = +b.dataset.j; i++; i < dom.length ? mostraQ() : esito(); });
       };
       const esito = () => {
         const g = dom.reduce((a, d, k) => a + (risp[k] === d.k), 0), perc = Math.round(100 * g / dom.length), ok = perc >= T.soglia;
@@ -797,17 +933,18 @@
         }
         salva(true); indice(); aggiorna();
         if (ok) return fine(box, perc);
-        box.innerHTML = pannelloInfo() + `<div class="dom"><div class="esito-box ko"><b>${g}/${dom.length} · ${perc}%</b> Test non superato.</div><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">${st.tf.n < T.tentativi ? 'Occorre ripassare i contenuti mediante l\'indice e ripetere il test.' : 'I tentativi disponibili sono stati esauriti: è necessario rivolgersi al responsabile del progetto formativo.'}</p>${st.tf.n < T.tentativi ? '<div><button class="btn prim" id="tf-rip">Ripeti il test</button></div>' : ''}</div>`;
+        box.innerHTML = pannelloInfo() + `<div class="dom"><div class="esito-box ko"><b>${g}/${dom.length} · ${perc}%</b> Test non superato.</div><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">${st.tf.n < T.tentativi ? 'Occorre ripassare i contenuti mediante l\'indice e ripetere il test.' : 'I tentativi disponibili sono stati esauriti: è necessario rivolgersi al Responsabile del Progetto Formativo (RPF).'}</p>${st.tf.n < T.tentativi ? '<div><button class="btn prim" id="tf-rip">Ripeti il test</button></div>' : ''}</div>`;
         const r = $('#tf-rip', box); if (r) r.onclick = () => testFinale(el);
       };
       mostraQ();
     };
   };
+  const CHIUSURA = C.chiusuraCorso || (C.id === 'LAV-GEN' ? 'La formazione generale costituisce credito formativo permanente. Il percorso prosegue con la formazione specifica sui rischi della mansione.' : '');
   const fine = (box, perc) => {
     box.parentNode.classList.remove('tf');
     box.className = 'corpo fine';
-    box.innerHTML = `<div><h2 class="an vis">Corso completato</h2><p class="an vis">Il test finale è stato superato${perc ? ` con il <b>${perc}%</b> di risposte corrette` : ''}. La piattaforma registra l'esito e genera l'attestato di frequenza con verifica dell'apprendimento, dotato di codice univoco e QR di verifica, archiviato nell'area riservata.</p><p class="an vis">La formazione generale costituisce credito formativo permanente. Il percorso prosegue con la formazione specifica sui rischi della mansione.</p></div>
-      <div class="att an-s vis"><b style="color:var(--petrolio);font-size:calc(2.4*var(--u))">${esc(C.titolo)}</b><span style="color:var(--testo-3);font-size:calc(1.9*var(--u))">${C.ore} ore · ${esc(C.rif)}</span><span style="font-size:calc(1.9*var(--u));color:var(--testo-2)">Responsabile del progetto formativo<br><b>dr. Jonathan D'Eugenio</b></span><img class="timbro" onerror="this.remove()" src="img/timbro.png" alt="Timbro e firma del responsabile del progetto formativo"></div>`;
+    box.innerHTML = `<div><h2 class="an vis">Corso completato</h2><p class="an vis">Il test finale è stato superato${perc ? ` con il <b>${perc}%</b> di risposte corrette` : ''}. ${SC.lms ? "L'esito è registrato dalla piattaforma. L'attestato è rilasciato dal soggetto formatore a conclusione dei controlli su frequenza e verifica finale." : 'Il corso è stato svolto fuori dalla piattaforma: frequenza ed esito non sono registrati.'}</p>${CHIUSURA ? `<p class="an vis">${esc(CHIUSURA)}</p>` : ''}</div>
+      <div class="att an-s vis"><b style="color:var(--petrolio);font-size:calc(2.4*var(--u))">${esc(C.titolo)}</b><span style="color:var(--testo-3);font-size:calc(1.9*var(--u))">${C.ore} ore · ${esc(C.rif)}</span><span style="font-size:calc(1.9*var(--u));color:var(--testo-2)">Responsabile del Progetto Formativo (RPF)<br><b>dr. Jonathan D'Eugenio</b></span></div>`;
     if (SC.lms) { SC.set('cmi.core.lesson_status', 'passed'); SC.commit(); }
   };
 
@@ -821,16 +958,20 @@
     st.c = i; salva(false); disegna();
   };
   const disegna = () => {
-    timersSch.forEach(clearTimeout); timersSch = []; zitto(); obbligo = null; narFine = !audio; chiudiMicro();
-    const s = S[st.c], vecchia = $('.schermata', palco);
+    timersSch.forEach(clearTimeout); timersSch = []; zitto(); obbligo = null; narFine = !audio; narPausa = false; chiudiMicro(); if (VD.aperto) chiudiVideo();
+    const s = S[st.c], vecchia = $('.schermata:not(.esce)', palco);
     const html = (R[s.t] || R.testo)(s);
     const tmp = document.createElement('div'); tmp.innerHTML = html; const nuova = tmp.firstElementChild;
     nuova.classList.add('entra'); if (dir < 0) nuova.classList.add('indietro');
     if (!nuova.classList.contains('full')) nuova.insertAdjacentHTML('beforeend', `<div class="piede-sl"><span>${esc(C.id)} · ${esc(C.titolo)}</span><span>© 2026 dr. Jonathan D'Eugenio</span><span>${st.c + 1} / ${S.length}</span></div><img class="logo-sl" src="loghi/astra.svg" alt="">`);
-    if (s.appro) nuova.insertAdjacentHTML('beforeend', `<button class="appro-btn" id="b-appro">${ico('FaBookOpen')} Approfondimento normativo</button><div class="appro" id="appro"><button class="chiudi" aria-label="Chiudi">${ico('FaXmark')}</button><h3>Approfondimento</h3><p>${esc(s.appro)}</p></div>`);
+    const vv = VIDEO[chiave(s)] || [];
+    if (s.appro || vv.length) nuova.insertAdjacentHTML('beforeend', `<div class="risorse">${vv.length ? `<button class="video-btn" id="b-video">${ICO_VIDEO} Video di approfondimento${vv.length > 1 ? ' (' + vv.length + ')' : ''}</button>` : ''}${s.appro ? `<button class="appro-btn" id="b-appro">${ico('FaBookOpen')} Approfondimento normativo</button>` : ''}</div>`);
+    if (vv.length) $('#b-video', nuova).onclick = () => apriVideo(vv, 0);
+    if (s.appro) nuova.insertAdjacentHTML('beforeend', `<div class="appro" id="appro"><button class="chiudi" aria-label="Chiudi">${ico('FaXmark')}</button><h3>Approfondimento</h3><p>${esc(s.appro)}</p></div>`);
     $$('.schermata.esce', palco).forEach(x => x.remove());
     if (vecchia) { vecchia.classList.add('esce'); setTimeout(() => vecchia.remove(), 300); }
     palco.appendChild(nuova);
+    { const rs = $('.risorse', nuova); if (rs) { const fb = rs.querySelector('button'), u = fb ? parseFloat(getComputedStyle(fb).fontSize) / 1.9 : 0; nuova.classList.add('con-risorse'); if (u > 0) nuova.style.setProperty('--ris', 'calc(' + (rs.offsetWidth / u).toFixed(2) + ' * var(--u))'); } } // fascia del piè di slide riservata ai pulsanti delle risorse
     if (s.appro) { $('#b-appro', nuova).onclick = () => $('#appro', nuova).classList.add('aperto'); $('.appro .chiudi', nuova).onclick = () => $('#appro', nuova).classList.remove('aperto'); }
     if (B[s.t]) B[s.t](s, nuova);
     if (s.nar) parla(s.nar, completo(st.c) ? null : progRivela); else { narFine = true; sottotitolo(''); }
@@ -838,15 +979,15 @@
     if (completo(st.c) && audio) narFine = true;
     $('#h-tit').textContent = s.mod.id === 'TF' ? C.titolo : s.mod.titolo;
     window.scrollTo(0, 0);
-    aggiorna(); indice();
+    statoNar(); aggiorna(); indice();
   };
   bAv.onclick = () => { if (completo(st.c)) vai(st.c + 1, 1); };
   bInd.onclick = () => vai(st.c - 1, -1);
-  addEventListener('keydown', e => { if (e.target.closest('select,input')) return; if (e.key === 'ArrowRight' && !bAv.disabled) bAv.click(); if (e.key === 'ArrowLeft' && !bInd.disabled) bInd.click(); });
+  addEventListener('keydown', e => { if (VD.aperto || e.target.closest('select,input,textarea,video')) return; if (e.key === 'ArrowRight' && !bAv.disabled) bAv.click(); if (e.key === 'ArrowLeft' && !bInd.disabled) bInd.click(); });
 
   /* avvio: la narrazione richiede un gesto dell'utente */
   const avvio = document.createElement('div'); avvio.className = 'ov on';
-  avvio.innerHTML = `<div class="box"><h3>${st.c > 0 ? 'Bentornati' : 'Benvenuti'}</h3><p>${st.c > 0 ? 'Il corso riprende dal punto in cui è stato interrotto.' : 'Il corso è accompagnato da una voce narrante, disattivabile in qualsiasi momento mediante il pulsante audio.'}</p><button class="btn prim" id="go">${st.c > 0 ? 'Riprendi il corso' : 'Inizia il corso'}</button></div>`;
+  avvio.innerHTML = `<div class="box"><h3>${st.c > 0 ? 'Bentornati' : 'Benvenuti'}</h3><p>${st.c > 0 ? 'Il corso riprende dal punto in cui è stato interrotto.' : 'Il corso è accompagnato da una voce narrante, disattivabile in qualsiasi momento mediante il pulsante audio.'}</p>${SC.lms || ANTEPRIMA ? '' : '<p><b>Corso aperto fuori dalla piattaforma di apprendimento:</b> accessi, tempi ed esito del test non vengono registrati. Per ottenere l’attestato il corso va seguito dalla piattaforma.</p>'}<button class="btn prim" id="go">${st.c > 0 ? 'Riprendi il corso' : 'Inizia il corso'}</button></div>`;
   document.body.appendChild(avvio);
   $('#go').onclick = () => { avvio.remove(); ultimoInput = Date.now(); disegna(); };
 
@@ -857,5 +998,21 @@
     if (SC.lms) { const s = Math.round((Date.now() - t0) / 1000); SC.set('cmi.core.session_time', `${String(Math.floor(s / 3600)).padStart(4, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`); SC.set('cmi.core.exit', st.tf.ok ? '' : 'suspend'); SC.commit(); SC.fine(); }
   };
   addEventListener('pagehide', chiudi); addEventListener('beforeunload', chiudi);
-  window.ASTRA_EL = { S, st, TOT_SEC, vai, anteprima: ANTEPRIMA };
+  window.ASTRA_EL = ANTEPRIMA ? { S, st, TOT_SEC, vai, anteprima: true } : { anteprima: false, versione: 'rev. 22/12/2026' };
+  }
+
+  /* un corso può essere seguito in una sola finestra per volta: due finestre aperte insieme registrerebbero
+     due accessi contemporanei e la seconda sovrascriverebbe l'avanzamento della prima */
+  let partito = false;
+  const parti = () => { if (partito) return; partito = true; lettore(); };
+  const giaAperto = () => {
+    document.body.insertAdjacentHTML('beforeend', '<div class="ov on" role="alertdialog" aria-labelledby="doppio-t"><div class="box"><h3 id="doppio-t">Corso già aperto in un’altra finestra</h3><p>Per l’esattezza dei tempi registrati il corso si segue in una sola finestra per volta. Chiudere l’altra finestra, poi premere Riprova.</p><button class="btn prim" id="doppio-r">Riprova</button></div></div>');
+    document.getElementById('doppio-r').onclick = () => location.reload();
+  };
+  if (!window.CORSO || window.CORSO.prova || !navigator.locks || /[?&]anteprima/.test(location.search)) return parti();
+  const chiedi = n => navigator.locks.request('astra-el-' + window.CORSO.id, { ifAvailable: true }, b => {
+    if (b) { try { parti(); } catch (e) { setTimeout(() => { throw e; }); } return new Promise(() => {}); } // il blocco resta attivo fino alla chiusura della pagina
+    if (n > 0) setTimeout(() => chiedi(n - 1), 250); else giaAperto();
+  }).catch(parti);
+  chiedi(6);
 })();

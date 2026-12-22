@@ -3509,7 +3509,7 @@ window.CORSO = {
       "Obiettivi misurabili, assegnati e riesaminati nella riunione periodica"
      ],
      "appro": "Un numero crescente di segnalazioni di quasi incidenti è spesso il segno di una cultura della sicurezza che migliora, non di un peggioramento.",
-     "rif": "UNI 7249:2007 · UNI ISO 45001:2023, §§ 6.2 e 9.1 · D.lgs. 81/2008, art. 35",
+     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023+A1:2024, §§ 6.2 e 9.1 · D.lgs. 81/2008, art. 35",
      "nar": "I dati infortunistici sono indispensabili, ma descrivono ciò che è già accaduto. Gli indicatori reattivi comprendono il numero di infortuni, le giornate perse, le malattie professionali denunciate e gli indici della norma UNI settemiladuecentoquarantanove: l’indice di frequenza, pari al numero di infortuni moltiplicato per un milione e diviso per le ore lavorate, e l’indice di gravità, pari alle giornate perse moltiplicate per mille e divise per le ore lavorate. Nelle piccole realtà questi numeri sono troppo bassi per indicare tendenze affidabili. Per questo chi dirige affianca indicatori proattivi, che misurano le attività di prevenzione: il numero di segnalazioni di quasi incidenti e di condizioni pericolose, i sopralluoghi svolti dai preposti, la percentuale di azioni correttive chiuse nei tempi stabiliti, la formazione erogata rispetto al piano, gli esiti delle verifiche periodiche e degli audit. La norma ISO quarantacinquemilauno chiede di fissare obiettivi misurabili, assegnare responsabilità e risorse e monitorarne il raggiungimento. Un aumento delle segnalazioni di quasi incidenti, in genere, non indica un peggioramento: segnala che i lavoratori hanno fiducia nel sistema. La riunione periodica è il momento naturale per discutere questi indicatori e riesaminare gli obiettivi.",
      "est": true,
      "ancora": "Il quadro infortunistico 2025 per chi decide"
@@ -3619,7 +3619,7 @@ window.CORSO = {
       "Gli indicatori reattivi misurano il passato; quelli proattivi misurano la salute del sistema di prevenzione"
      ],
      "appro": "La UNI 7249:2007 definisce i criteri di calcolo degli indici infortunistici. Con numeri piccoli (poche decine di lavoratori) gli indici annuali oscillano molto: è preferibile osservare medie mobili su più anni e affiancare indicatori proattivi. La UNI EN ISO 45001 (punto 9.1) richiede di stabilire che cosa monitorare e misurare e con quali metodi.",
-     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023, punto 9.1",
+     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023+A1:2024, punto 9.1",
      "nar": "Per misurare l’andamento infortunistico si usano due indici. L’indice di frequenza è il numero di infortuni per un milione di ore lavorate; l’indice di gravità è il numero di giornate perse per mille ore lavorate. Con tre infortuni, centoventi giornate perse e quattrocentomila ore, l’indice di frequenza vale sette virgola cinque e quello di gravità zero virgola trenta. Accanto a questi indicatori del passato servono indicatori proattivi, come i quasi incidenti segnalati e le azioni chiuse nei tempi.",
      "p": 1.6
     },
@@ -4290,7 +4290,7 @@ window.CORSO = {
       "Trattamento, monitoraggio e riesame, comunicazione e consultazione lungo tutto il processo"
      ],
      "appro": "L’art. 28, c. 2, lett. a) richiede che il DVR specifichi i criteri adottati per la valutazione, che devono essere semplici, brevi e comprensibili. Esplicitare i criteri (scale di probabilità e di danno, soglie di accettabilità, tempi di intervento per classe) rende la valutazione ripetibile, verificabile e confrontabile nel tempo. La UNI EN ISO 45001 (punto 6.1.2) richiede metodi proattivi di identificazione dei pericoli e di valutazione dei rischi.",
-     "rif": "Art. 28 D.lgs. 81/2008 · UNI ISO 31000:2018 · IEC 31010:2019 · UNI EN ISO 45001:2023",
+     "rif": "Art. 28 D.lgs. 81/2008 · UNI ISO 31000:2018 · IEC 31010:2019 · UNI EN ISO 45001:2023+A1:2024",
      "nar": "La valutazione dei rischi si inserisce nel processo di gestione del rischio descritto dalla norma UNI ISO 31000: si definiscono il contesto e i criteri, si identificano i pericoli, si analizzano cause, conseguenze e probabilità, si ponderano i risultati per stabilire le priorità, si trattano i rischi e si monitora. Il DVR deve rendere espliciti i criteri adottati: è ciò che rende la valutazione ripetibile e verificabile.",
      "p": 1.6
     },
@@ -4307,7 +4307,7 @@ window.CORSO = {
       "Verifica dopo l’avvio e registrazione delle decisioni"
      ],
      "appro": "La gestione del cambiamento è un requisito esplicito della ISO 45001 (§ 8.1.3) e un obbligo implicito dell’art. 29 c. 3 del D.lgs. 81/2008.",
-     "rif": "UNI ISO 45001:2023, § 8.1.3 · D.lgs. 81/2008, art. 29 c. 3 · UNI ISO 31000",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, § 8.1.3 · D.lgs. 81/2008, art. 29 c. 3 · UNI ISO 31000",
      "nar": "Molti infortuni gravi avvengono subito dopo un cambiamento: una macchina modificata, un nuovo prodotto chimico, un turno riorganizzato, un lavoratore spostato su una mansione nuova, un appalto affidato a un’impresa sconosciuta. La gestione del cambiamento è il processo con cui ogni modifica viene valutata prima di essere attuata. Riguarda cambiamenti tecnici, come l’installazione o la modifica di macchine e impianti e l’introduzione di nuove sostanze, e cambiamenti organizzativi, come la variazione dei turni, la riduzione dell’organico o l’esternalizzazione di attività. La procedura prevede una richiesta formale, la valutazione dei rischi introdotti con il contributo del responsabile del servizio di prevenzione, del medico competente e la consultazione del rappresentante dei lavoratori, la definizione delle misure, l’aggiornamento dei documenti, delle procedure, della formazione e della segnaletica prima dell’avvio, e una verifica dopo l’avvio. Le decisioni vengono registrate. La norma ISO quarantacinquemilauno la richiede esplicitamente al punto otto uno tre, e il testo unico la impone di fatto all’articolo ventinove, che prevede la rielaborazione della valutazione in occasione di modifiche significative del processo o dell’organizzazione del lavoro.",
      "est": true,
      "ancora": "Il processo di gestione del rischio (UNI ISO 31000)"
@@ -4527,7 +4527,7 @@ window.CORSO = {
       "NC su requisito a bassa importanza: MEDIO BASSA; DM su requisito a bassa importanza e conformità: BASSA"
      ],
      "appro": "Il criterio rende confrontabili audit diversi e consente di pianificare risorse e tempi delle azioni correttive in modo trasparente per la direzione.",
-     "rif": "UNI EN ISO 19011 · UNI ISO 45001:2023, § 10.2",
+     "rif": "UNI CEI EN ISO 19011 · UNI EN ISO 45001:2023+A1:2024, § 10.2",
      "nar": "Un audit produce un elenco di rilievi, ma la direzione ha bisogno di sapere da dove cominciare. Un criterio trasparente combina due elementi: l’esito della verifica e l’importanza del requisito. Gli esiti sono quattro: conforme, deviazione minore, quando il requisito è sostanzialmente rispettato con carenze puntuali, non conformità, quando il requisito non è rispettato, e non applicabile. L’importanza del requisito si gradua in alta, ad esempio un obbligo di legge presidiato da sanzione penale come la valutazione dei rischi o la formazione, media e bassa. Incrociando i due elementi si ottiene la priorità dell’azione. Una non conformità su un requisito ad alta importanza ha priorità alta e richiede un intervento immediato. Una non conformità su un requisito di media importanza, o una deviazione minore su un requisito ad alta importanza, ha priorità medio alta. Una non conformità su un requisito a bassa importanza ha priorità medio bassa. Una deviazione minore su un requisito a bassa importanza, come pure la conformità, ha priorità bassa, da gestire come opportunità di miglioramento. Questo criterio rende confrontabili audit diversi nel tempo e tra siti, e consente di pianificare le azioni correttive con responsabili, tempi e risorse coerenti con la gravità.",
      "est": true,
      "ancora": "Il processo di gestione del rischio (UNI ISO 31000)"
@@ -4585,7 +4585,7 @@ window.CORSO = {
       }
      ],
      "nar": "Nel laboratorio trasformi quattro rilievi di audit in un piano d’azione: classificazione, priorità con responsabili e scadenze, chiusura e verifica. Confronta ogni risposta con la soluzione di riferimento.",
-     "rif": "UNI EN ISO 19011 · UNI EN ISO 45001, punto 10.2",
+     "rif": "UNI CEI EN ISO 19011 · UNI EN ISO 45001, punto 10.2",
      "est": true,
      "ancora": "Esempio applicativo: dalla non conformità alla priorità dell’azione"
     },
@@ -4676,7 +4676,7 @@ window.CORSO = {
      ],
      "chiusura": "Il cambiamento climatico entra nell’analisi del contesto: per la sicurezza significa soprattutto calore ed eventi estremi, da trasformare in rischi, misure ed evidenze.",
      "nar": "Un auditor chiede del cambiamento climatico. Rispondi con evidenze.",
-     "rif": "UNI EN ISO 45001:2023 + A1:2024",
+     "rif": "UNI EN ISO 45001:2023+A1:2024",
      "est": true,
      "ancora": "L’emendamento 2024 sul cambiamento climatico"
     },
@@ -5775,7 +5775,7 @@ window.CORSO = {
       }
      ],
      "nar": "Nel laboratorio scegli l’otoprotettore per un addetto alla molatura con il metodo SNR: calcoli il livello all’orecchio, scegli il dispositivo e completi le condizioni d’uso. Confronta ogni risposta con la soluzione di riferimento.",
-     "rif": "UNI EN 458:2016 · art. 193 D.lgs. 81/2008",
+     "rif": "UNI EN 458:2026 · art. 193 D.lgs. 81/2008",
      "est": true,
      "ancora": "Esempio applicativo: scegliere guanti e otoprotettori"
     },
@@ -6977,7 +6977,7 @@ window.CORSO = {
       "Dare riscontro ai lavoratori su ciò che è stato fatto"
      ],
      "appro": "Il valore del sopralluogo dipende dal seguito: osservazioni senza azioni né riscontro riducono la fiducia nel sistema.",
-     "rif": "UNI ISO 45001:2023, § 5.1 e § 5.4 · D.lgs. 81/2008, art. 18",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, § 5.1 e § 5.4 · D.lgs. 81/2008, art. 18",
      "nar": "La cultura della sicurezza non si costruisce con le sole procedure: i lavoratori osservano ciò che la direzione fa, più di ciò che dice. Uno strumento semplice ed efficace è il sopralluogo della direzione nei reparti, spesso chiamato safety walk. Funziona se è programmato, breve e regolare, e non avviene solo dopo un infortunio. Durante il sopralluogo il dirigente osserva le condizioni di lavoro e i comportamenti, ma soprattutto ascolta: chiede ai lavoratori quali rischi percepiscono, quali difficoltà incontrano nell’applicare le procedure, quali proposte hanno. È importante riconoscere i comportamenti corretti, non solo correggere quelli errati, perché il riconoscimento rinforza le buone pratiche. Le osservazioni vanno registrate e trasformate in azioni con un responsabile e una scadenza, e ai lavoratori va dato riscontro su ciò che è stato fatto. La norma ISO quarantacinquemilauno chiede all’alta direzione di dimostrare leadership e impegno, assumendosi la responsabilità complessiva della prevenzione e promuovendo la consultazione e la partecipazione dei lavoratori. Il valore del sopralluogo dipende interamente dal seguito: osservazioni che non producono azioni né riscontri riducono la fiducia nel sistema e scoraggiano le segnalazioni.",
      "est": true,
      "ancora": "Consultazione e partecipazione"
@@ -7050,7 +7050,7 @@ window.CORSO = {
       "Registrazione sintetica: data, tema, partecipanti, eventuali segnalazioni"
      ],
      "appro": "La breve riunione non sostituisce la formazione prevista dall’Accordo, ma ne rafforza gli effetti e documenta l’attività di vigilanza del preposto.",
-     "rif": "D.lgs. 81/2008, artt. 19 e 36 · UNI ISO 45001:2023, §§ 7.4 e 5.4",
+     "rif": "D.lgs. 81/2008, artt. 19 e 36 · UNI EN ISO 45001:2023+A1:2024, §§ 7.4 e 5.4",
      "nar": "Tra gli strumenti di comunicazione del rischio, uno dei più efficaci è la breve riunione di sicurezza in reparto, spesso chiamata toolbox talk. Si tratta di un incontro di cinque-quindici minuti, all’inizio del turno o prima di un lavoro particolare, guidato dal preposto o dal capo squadra. Funziona se affronta un solo tema concreto: un quasi incidente avvenuto la settimana precedente, l’arrivo di una nuova attrezzatura, un rischio stagionale come il caldo, una procedura spesso disattesa. È importante che sia partecipativa: il preposto pone domande, chiede ai lavoratori come svolgono effettivamente l’operazione, raccoglie difficoltà e proposte, usa esempi tratti dal reparto e non casi generici. L’incontro si chiude con un messaggio chiave, facile da ricordare, e, se necessario, con un’azione concreta da verificare nei giorni successivi. Una registrazione sintetica con data, tema, partecipanti ed eventuali segnalazioni rende l’attività tracciabile. La breve riunione non sostituisce la formazione prevista dall’Accordo Stato Regioni, ma ne rafforza gli effetti nel tempo e costituisce anche una prova dell’attività di vigilanza e di informazione svolta dal preposto.",
      "est": true,
      "ancora": "Consultazione e partecipazione"

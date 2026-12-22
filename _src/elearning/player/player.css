@@ -350,7 +350,6 @@ button:disabled{cursor:not-allowed}
 .fine h2{font-family:var(--ft);font-weight:400;font-size:calc(6.4*var(--u));color:var(--petrolio);margin:0 0 calc(2*var(--u));line-height:1.05}
 .fine p{font-size:calc(2.3*var(--u));line-height:1.5;color:var(--testo-2);margin:0 0 calc(1.6*var(--u))}
 .fine .att{border:1.5px solid var(--linea);border-radius:calc(1.1*var(--u));padding:calc(3*var(--u));background:#fff;display:flex;flex-direction:column;gap:calc(1.4*var(--u))}
-.fine .att img.timbro{width:calc(22*var(--u));align-self:flex-end;margin-top:-2cqh}
 
 /* mobile: stessa struttura dell'app, palco a scorrimento verticale */
 @media (max-width:820px),(max-aspect-ratio:1/1){
@@ -575,3 +574,54 @@ button:disabled{cursor:not-allowed}
 .lb-rev{margin-top:calc(1*var(--u));background:#fff;border:1px solid var(--linea);border-radius:calc(1*var(--u));padding:calc(1*var(--u)) calc(1.4*var(--u));font-size:calc(2.1*var(--u))}
 .lb-rev summary{cursor:pointer;color:var(--petrolio)}
 .lb-tuo{white-space:pre-wrap;color:var(--testo-2)}
+
+/* ───────── revisione 17/12/2026: comandi della narrazione, video di approfondimento, correzioni per tablet e telefono ───────── */
+.ico-btn:disabled{opacity:.36;cursor:default}
+.risorse{position:absolute;right:calc(4.4*var(--v));bottom:calc(6.6*var(--u));z-index:3;display:flex;gap:calc(1.2*var(--u));align-items:center}
+.risorse .appro-btn,.risorse .video-btn{position:static}
+.video-btn{display:flex;align-items:center;gap:calc(1*var(--u));background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:calc(1*var(--u)) calc(2*var(--u));font-family:var(--fb);font-size:calc(1.85*var(--u));box-shadow:0 10px 24px rgba(15,60,71,.28);cursor:pointer}
+.video-btn svg{width:calc(2.4*var(--u));height:calc(2.4*var(--u));fill:currentColor}
+.video-btn:focus-visible,.vd-chiudi:focus-visible,.vd-sc:focus-visible,.vd-tab:focus-visible{outline:3px solid #7FD3E6;outline-offset:2px}
+.ov-video{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(7,29,36,.88);padding:16px}
+.ov-video.on{display:grid}
+.vd-box{position:relative;width:min(940px,100%);max-height:100%;overflow:auto;background:#fff;color:var(--testo,#1B2B30);border-radius:14px;padding:22px 24px 18px;display:flex;flex-direction:column;gap:10px}
+.vd-box h3{margin:0 44px 0 0;font-family:var(--ft);font-weight:400;font-size:clamp(19px,2.2vw,26px);color:var(--petrolio)}
+.vd-meta{margin:0;font-family:var(--fm);font-size:13.5px;color:#4B6167}
+.vd-chiudi{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ghiaccio,#E9F2F4);display:grid;place-items:center;cursor:pointer}
+.vd-chiudi svg{width:16px;fill:var(--petrolio)}
+.vd-palco video{display:block;width:100%;max-height:62vh;background:#000;border-radius:10px}
+.vd-link{background:var(--ghiaccio,#E9F2F4);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.vd-link p{margin:0;font-size:15px;line-height:1.5}
+.vd-link .btn{text-decoration:none}
+.vd-scene{display:flex;flex-wrap:wrap;gap:6px}
+.vd-sc{border:1px solid #C9D9DD;background:#fff;border-radius:999px;padding:6px 12px;font-family:var(--fm);font-size:13px;color:var(--petrolio);cursor:pointer}
+.vd-sc.statica{cursor:default;background:#F5F9FA}
+.vd-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-right:48px}
+.vd-tab{border:0;border-radius:8px;padding:7px 12px;background:#EEF4F5;font-family:var(--fm);font-size:13px;color:var(--petrolio);cursor:pointer}
+.vd-tab.on{background:var(--petrolio);color:#fff}
+.vd-desc{margin:0;font-size:14.5px;line-height:1.5}
+.vd-stato{margin:0;font-family:var(--fb);font-size:13.5px;color:var(--petrolio)}
+.vd-cred{margin:0;font-size:12px;line-height:1.45;color:#4B6167;border-top:1px solid #DCE7EA;padding-top:8px}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .risorse{position:static;order:90;margin-top:16px;flex-wrap:wrap;align-self:stretch}
+  .risorse .appro-btn,.risorse .video-btn{position:static;font-size:14px;padding:10px 16px;min-height:44px}
+  .risorse .appro-btn svg,.risorse .video-btn svg{width:17px;height:17px}
+  .badge-ant{position:static;transform:none;margin:0 auto 4px;width:max-content;max-width:94%}
+  .testata .azioni{gap:6px}.ico-btn{width:40px;height:40px}
+  .vd-box{padding:18px 16px 14px}
+}
+@media (max-width:480px){.palco{--u:6px}}
+
+/* rev. 17/12/2026-b: su schermi larghi i pulsanti delle risorse stanno nella fascia del piè di slide, senza sovrapporsi al contenuto */
+@media (min-width:821px) and (min-aspect-ratio:1001/1000){
+  .risorse{right:calc(4*var(--v));bottom:calc(.7*var(--u))}
+  .risorse .appro-btn,.risorse .video-btn{padding:calc(1*var(--u)) calc(2*var(--u));font-size:calc(1.9*var(--u));box-shadow:0 6px 16px rgba(15,60,71,.2)}
+  .schermata.con-risorse .piede-sl{right:calc(4*var(--v) + var(--ris,0px) + 2*var(--u))}
+  .schermata.con-risorse .piede-sl span:last-child{display:none}
+  .schermata.con-risorse .piede-sl span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:calc(2*var(--u))}
+  .schermata.con-risorse .piede-sl span:nth-child(2){white-space:nowrap}
+}
+/* titolarità e licenza delle immagini */
+.full .cred{position:absolute;right:calc(1.2*var(--u));bottom:calc(1*var(--u));z-index:2;max-width:60%;padding:2px 8px;border-radius:4px;background:rgba(7,29,36,.72);color:#fff;font:500 max(10px,calc(1.25*var(--u)))/1.35 var(--fm);text-align:right}
+.foto-sl figcaption.cred{z-index:1;font-size:max(9.5px,calc(1.15*var(--u)))}
+@media (max-width:760px){.full .cred{max-width:calc(100% - 20px);right:10px;bottom:8px}}

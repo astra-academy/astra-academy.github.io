@@ -22,7 +22,7 @@ window.CORSO = {
      "t": "copertina",
      "tit": "Formazione generale dei lavoratori",
      "sott": "Corso e-learning · 4 ore · Accordo Stato-Regioni 17 aprile 2025",
-     "nar": "Benvenuti al corso di formazione generale dei lavoratori. Nelle quattro ore del percorso sono trattati i contenuti previsti dall'articolo 37 del decreto legislativo 81 del 2008 e dall'Accordo Stato-Regioni del 17 aprile 2025. Il corso è erogato da ASTRA, centro di formazione AiFOS, e costituisce credito formativo permanente, valido in tutti i settori di attività.",
+     "nar": "Benvenuti al corso di formazione generale dei lavoratori. Nelle quattro ore del percorso sono trattati i contenuti previsti dall'articolo 37 del decreto legislativo 81 del 2008 e dall'Accordo Stato-Regioni del 17 aprile 2025. Il corso è erogato da ASTRA, Centro di Formazione AiFOS, e costituisce credito formativo permanente, valido in tutti i settori di attività.",
      "p": 1
     },
     {

@@ -1401,7 +1401,7 @@ window.CORSO = {
       "Obiettivi misurabili, assegnati e riesaminati nella riunione periodica"
      ],
      "appro": "Un numero crescente di segnalazioni di quasi incidenti è spesso il segno di una cultura della sicurezza che migliora, non di un peggioramento.",
-     "rif": "UNI 7249:2007 · UNI ISO 45001:2023, §§ 6.2 e 9.1 · D.lgs. 81/2008, art. 35",
+     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023+A1:2024, §§ 6.2 e 9.1 · D.lgs. 81/2008, art. 35",
      "nar": "I dati infortunistici sono indispensabili, ma descrivono ciò che è già accaduto. Gli indicatori reattivi comprendono il numero di infortuni, le giornate perse, le malattie professionali denunciate e gli indici della norma UNI settemiladuecentoquarantanove: l’indice di frequenza, pari al numero di infortuni moltiplicato per un milione e diviso per le ore lavorate, e l’indice di gravità, pari alle giornate perse moltiplicate per mille e divise per le ore lavorate. Nelle piccole realtà questi numeri sono troppo bassi per indicare tendenze affidabili. Per questo chi dirige affianca indicatori proattivi, che misurano le attività di prevenzione: il numero di segnalazioni di quasi incidenti e di condizioni pericolose, i sopralluoghi svolti dai preposti, la percentuale di azioni correttive chiuse nei tempi stabiliti, la formazione erogata rispetto al piano, gli esiti delle verifiche periodiche e degli audit. La norma ISO quarantacinquemilauno chiede di fissare obiettivi misurabili, assegnare responsabilità e risorse e monitorarne il raggiungimento. Un aumento delle segnalazioni di quasi incidenti, in genere, non indica un peggioramento: segnala che i lavoratori hanno fiducia nel sistema. La riunione periodica è il momento naturale per discutere questi indicatori e riesaminare gli obiettivi.",
      "est": true,
      "ancora": "Il quadro infortunistico 2025 per chi decide"
@@ -2492,7 +2492,7 @@ window.CORSO = {
      "foto": false,
      "t": "grafico",
      "tit": "Simulazione · Concentrazione media ponderata su 8 ore",
-     "rif": "D.lgs. 81/2008, Allegato XXXVIII · UNI EN 689:2018",
+     "rif": "D.lgs. 81/2008, Allegato XXXVIII · UNI EN 689:2019",
      "lead": "Modificare concentrazioni e durate di due fasi di lavoro con toluene: il calcolo restituisce la media ponderata sulle 8 ore confrontata con il VLEP di 192 mg/m³.",
      "grafico": {
       "tipo": "calcolo",
@@ -2998,7 +2998,7 @@ window.CORSO = {
     {
      "t": "testo",
      "tit": "La UNI EN 689: strategia di misura",
-     "rif": "UNI EN 689:2018 · art. 225 D.lgs. 81/2008",
+     "rif": "UNI EN 689:2019 · art. 225 D.lgs. 81/2008",
      "lead": "La norma definisce come dimostrare la conformità ai valori limite.",
      "punti": [
       "Caratterizzazione di base e gruppi di esposizione similare (SEG)",
@@ -3129,7 +3129,7 @@ window.CORSO = {
      "foto": false,
      "t": "grafico",
      "tit": "Grafico interattivo · Test preliminare della UNI EN 689",
-     "rif": "UNI EN 689:2018, punto 5.5.2 e Allegato F",
+     "rif": "UNI EN 689:2019, punto 5.5.2 e Allegato F",
      "lead": "Spostare il cursore sull’indice di esposizione I = C / VLEP del campione più elevato, nel caso di tre misure.",
      "grafico": {
       "tipo": "soglie",
@@ -3222,7 +3222,7 @@ window.CORSO = {
      "t": "testo",
      "tit": "Esempio applicativo: il test preliminare della UNI EN 689",
      "foto": false,
-     "lead": "La UNI EN 689:2018 definisce la strategia per verificare la conformità ai valori limite per inalazione: si costituiscono gruppi di esposizione similare e si eseguono misure personali rappresentative.",
+     "lead": "La UNI EN 689:2019 definisce la strategia per verificare la conformità ai valori limite per inalazione: si costituiscono gruppi di esposizione similare e si eseguono misure personali rappresentative.",
      "punti": [
       "Gruppo di esposizione similare: lavoratori con profilo di esposizione analogo per compiti, durata, processi e misure",
       "Test preliminare con 3 misure: se tutte inferiori al 10% del valore limite, conformità",
@@ -3231,7 +3231,7 @@ window.CORSO = {
       "Negli altri casi si passa al test statistico (almeno 6 misure): conformità se la probabilità di superamento è inferiore al 5% con confidenza del 70%"
      ],
      "appro": "Esempio: per un solvente con valore limite di 50 mg/m³, tre misure di 2,1, 3,4 e 4,0 mg/m³ sono tutte inferiori a 5 mg/m³ (10% del limite): il gruppo è conforme. Se la terza fosse stata 7,0 mg/m³, il test preliminare non sarebbe concluso e occorrerebbe passare al test statistico. La norma richiede anche la rivalutazione periodica, con intervallo stabilito in funzione dell’esito del confronto.",
-     "rif": "Art. 225 D.lgs. 81/2008 · UNI EN 689:2018",
+     "rif": "Art. 225 D.lgs. 81/2008 · UNI EN 689:2019",
      "nar": "La norma UNI EN 689 indica come verificare il rispetto dei valori limite. Si costituiscono gruppi di lavoratori con esposizione simile e si eseguono misure personali. Nel test preliminare, con tre misure tutte sotto il dieci per cento del limite, il gruppo è conforme; con quattro misure la soglia è il quindici per cento, con cinque il venti per cento. Se una misura supera il limite c’è non conformità; negli altri casi si passa al test statistico con almeno sei misure.",
      "p": 1.6
     },
@@ -4031,10 +4031,10 @@ window.CORSO = {
       "Tnw: temperatura di bulbo umido a ventilazione naturale; Tg: temperatura di globotermometro",
       "Valori di riferimento in funzione del metabolismo e dell’acclimatamento",
       "Superamento: analisi di dettaglio con il metodo PHS (UNI EN ISO 7933)",
-      "Strumenti conformi alla UNI EN ISO 7726, nuova edizione 2025"
+      "Strumenti conformi alla UNI EN ISO 7726:2026, che recepisce la EN ISO 7726:2025"
      ],
      "appro": "Le ondate di calore rendono severi anche ambienti normalmente moderati: piani di gestione del caldo con pause, idratazione, turni e sorveglianza dei lavoratori più sensibili.",
-     "rif": "UNI EN ISO 7243:2017 · UNI EN ISO 7933 · UNI EN ISO 7726:2025 · D.lgs. 81/2008, art. 180",
+     "rif": "UNI EN ISO 7243:2017 · UNI EN ISO 7933 · UNI EN ISO 7726:2026 · D.lgs. 81/2008, art. 180",
      "nar": "Quando l’ambiente è caldo, ad esempio in fonderie, cucine industriali, serre o cantieri estivi, il comfort non è più l’obiettivo: occorre valutare lo stress termico. La norma UNI EN ISO settemiladuecentoquarantatré propone come primo livello l’indice WBGT, la temperatura di bulbo umido e globotermometro. Negli ambienti interni, o all’esterno senza irraggiamento solare, si calcola come zero virgola sette volte la temperatura di bulbo umido a ventilazione naturale più zero virgola tre volte la temperatura del globotermometro. Il bulbo umido naturale rappresenta l’effetto combinato di temperatura, umidità e movimento dell’aria; il globotermometro quello della radiazione termica. Il valore ottenuto si confronta con valori di riferimento che dipendono dal metabolismo dell’attività e dall’acclimatamento dei lavoratori. Se i valori sono superati, si passa all’analisi di dettaglio con il metodo della sollecitazione termica prevedibile della norma UNI EN ISO settemilanovecentotrentatré, che stima la temperatura rettale e la perdita di acqua e indica i tempi massimi di esposizione. Gli strumenti devono rispettare la norma UNI EN ISO settemilasettecentoventisei, aggiornata nel duemilaventicinque. Le ondate di calore rendono severi anche ambienti normalmente moderati: servono piani di gestione del caldo con pause, idratazione, rotazioni e attenzione ai lavoratori più sensibili.",
      "est": true,
      "ancora": "Microclima: comfort e stress termico"
@@ -4264,7 +4264,7 @@ window.CORSO = {
         "50%"
        ],
        2,
-       "UNI EN 689:2018."
+       "UNI EN 689:2019."
       ],
       [
        "Il livello di riferimento per il radon nei luoghi di lavoro è:",
@@ -6017,7 +6017,7 @@ window.CORSO = {
     {
      "t": "testo",
      "tit": "Sistemi di gestione: novità",
-     "rif": "UNI EN ISO 45001:2023 + Amd 1:2024 · art. 30 D.lgs. 81/2008 (D.L. 159/2025)",
+     "rif": "UNI EN ISO 45001:2023+A1:2024 · art. 30 D.lgs. 81/2008 (D.L. 159/2025)",
      "lead": "L'emendamento del 2024 ha introdotto il cambiamento climatico tra le questioni di contesto.",
      "punti": [
       "Contesto: rilevanza dei cambiamenti climatici (Amd 1:2024)",
@@ -6098,7 +6098,7 @@ window.CORSO = {
       ]
      ],
      "nar": "Sei requisiti del sistema di gestione. Collocali nel punto della UNI EN ISO 45001.",
-     "rif": "UNI EN ISO 45001:2023",
+     "rif": "UNI EN ISO 45001:2023+A1:2024",
      "est": true,
      "ancora": "Sistemi di gestione: novità"
     },
@@ -6171,7 +6171,7 @@ window.CORSO = {
      ],
      "chiusura": "Il cambiamento climatico entra nell’analisi del contesto: per la sicurezza significa soprattutto calore ed eventi estremi, da trasformare in rischi, misure ed evidenze.",
      "nar": "Un auditor chiede del cambiamento climatico. Rispondi con evidenze.",
-     "rif": "UNI EN ISO 45001:2023 + A1:2024",
+     "rif": "UNI EN ISO 45001:2023+A1:2024",
      "est": true,
      "ancora": "L’emendamento 2024 sul cambiamento climatico"
     },
@@ -6188,7 +6188,7 @@ window.CORSO = {
       "Punto 5.4: consultazione e partecipazione dei lavoratori non dirigenti, con rimozione degli ostacoli (lingua, timore di ritorsioni, costi)"
      ],
      "appro": "La norma distingue la consultazione (ricerca del parere prima delle decisioni) dalla partecipazione (coinvolgimento nei processi decisionali), ed elenca i temi su cui la partecipazione è richiesta: identificazione dei pericoli e valutazione dei rischi, azioni per eliminarli, determinazione dei bisogni di competenza, indagine sugli incidenti. In Italia questo si integra con le prerogative dell’RLS dell’art. 50.",
-     "rif": "UNI EN ISO 45001:2023, punti 4 e 5 · art. 50 D.lgs. 81/2008",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, punti 4 e 5 · art. 50 D.lgs. 81/2008",
      "nar": "La norma inizia con il contesto: fattori interni ed esterni, aspettative dei lavoratori e delle parti interessate. Poi la leadership: l’alta direzione è responsabile della prevenzione, definisce la politica, assegna ruoli e autorità. Un punto centrale è la consultazione e la partecipazione dei lavoratori, rimuovendo gli ostacoli come la lingua o il timore di ritorsioni. In Italia si integra con il ruolo dell’RLS.",
      "p": 1.6
     },
@@ -6205,7 +6205,7 @@ window.CORSO = {
       "Punto 8.2: preparazione e risposta alle emergenze, con prove periodiche"
      ],
      "appro": "La valutazione degli obblighi di conformità legale (punto 9.1.2) richiede un registro delle prescrizioni applicabili e la verifica periodica del loro rispetto: è il ponte tra il sistema volontario e gli obblighi del D.lgs. 81/2008. La gerarchia dei controlli corrisponde alle misure generali di tutela dell’art. 15.",
-     "rif": "UNI EN ISO 45001:2023, punti 6, 8 e 9.1.2 · art. 15 D.lgs. 81/2008",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, punti 6, 8 e 9.1.2 · art. 15 D.lgs. 81/2008",
      "nar": "La pianificazione comprende l’identificazione dei pericoli, la valutazione dei rischi e delle opportunità e gli obblighi di legge, con obiettivi misurabili. Il controllo operativo segue la gerarchia: eliminazione, sostituzione, controlli tecnici, amministrativi e infine DPI. La norma chiede di gestire il cambiamento, gli appaltatori e le emergenze. La verifica degli obblighi di legge è il ponte con il decreto 81.",
      "p": 1.6
     },
@@ -6222,7 +6222,7 @@ window.CORSO = {
       "Punto 10.3: miglioramento continuo della cultura e delle prestazioni"
      ],
      "appro": "La UNI ISO 45004:2024 fornisce linee guida per scegliere gli indicatori. Un errore frequente è misurare solo gli infortuni: con numeri piccoli l’indicatore è instabile e non dice nulla sulle barriere. Gli indicatori proattivi (quasi incidenti segnalati, osservazioni, azioni chiuse nei tempi, formazione efficace) descrivono la salute del sistema.",
-     "rif": "UNI EN ISO 45001:2023, punti 9 e 10 · UNI ISO 45004:2024",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, punti 9 e 10 · UNI ISO 45004:2024",
      "nar": "Il sistema si governa misurando e correggendo. Si monitorano le prestazioni con indicatori reattivi e proattivi, si pianificano audit interni imparziali, la direzione riesamina il sistema e decide. Incidenti e non conformità si gestiscono con l’analisi delle cause e azioni correttive. Misurare solo gli infortuni non basta: servono indicatori che descrivano lo stato delle barriere.",
      "p": 1.6
     },
@@ -6239,7 +6239,7 @@ window.CORSO = {
       "Trattamento, monitoraggio e riesame, comunicazione e consultazione lungo tutto il processo"
      ],
      "appro": "L’art. 28, c. 2, lett. a) richiede che il DVR specifichi i criteri adottati per la valutazione, che devono essere semplici, brevi e comprensibili. Esplicitare i criteri (scale di probabilità e di danno, soglie di accettabilità, tempi di intervento per classe) rende la valutazione ripetibile, verificabile e confrontabile nel tempo. La UNI EN ISO 45001 (punto 6.1.2) richiede metodi proattivi di identificazione dei pericoli e di valutazione dei rischi.",
-     "rif": "Art. 28 D.lgs. 81/2008 · UNI ISO 31000:2018 · IEC 31010:2019 · UNI EN ISO 45001:2023",
+     "rif": "Art. 28 D.lgs. 81/2008 · UNI ISO 31000:2018 · IEC 31010:2019 · UNI EN ISO 45001:2023+A1:2024",
      "nar": "La valutazione dei rischi si inserisce nel processo di gestione del rischio descritto dalla norma UNI ISO 31000: si definiscono il contesto e i criteri, si identificano i pericoli, si analizzano cause, conseguenze e probabilità, si ponderano i risultati per stabilire le priorità, si trattano i rischi e si monitora. Il DVR deve rendere espliciti i criteri adottati: è ciò che rende la valutazione ripetibile e verificabile.",
      "p": 1.6
     },
@@ -6256,7 +6256,7 @@ window.CORSO = {
       "Verifica dopo l’avvio e registrazione delle decisioni"
      ],
      "appro": "La gestione del cambiamento è un requisito esplicito della ISO 45001 (§ 8.1.3) e un obbligo implicito dell’art. 29 c. 3 del D.lgs. 81/2008.",
-     "rif": "UNI ISO 45001:2023, § 8.1.3 · D.lgs. 81/2008, art. 29 c. 3 · UNI ISO 31000",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, § 8.1.3 · D.lgs. 81/2008, art. 29 c. 3 · UNI ISO 31000",
      "nar": "Molti infortuni gravi avvengono subito dopo un cambiamento: una macchina modificata, un nuovo prodotto chimico, un turno riorganizzato, un lavoratore spostato su una mansione nuova, un appalto affidato a un’impresa sconosciuta. La gestione del cambiamento è il processo con cui ogni modifica viene valutata prima di essere attuata. Riguarda cambiamenti tecnici, come l’installazione o la modifica di macchine e impianti e l’introduzione di nuove sostanze, e cambiamenti organizzativi, come la variazione dei turni, la riduzione dell’organico o l’esternalizzazione di attività. La procedura prevede una richiesta formale, la valutazione dei rischi introdotti con il contributo del responsabile del servizio di prevenzione, del medico competente e la consultazione del rappresentante dei lavoratori, la definizione delle misure, l’aggiornamento dei documenti, delle procedure, della formazione e della segnaletica prima dell’avvio, e una verifica dopo l’avvio. Le decisioni vengono registrate. La norma ISO quarantacinquemilauno la richiede esplicitamente al punto otto uno tre, e il testo unico la impone di fatto all’articolo ventinove, che prevede la rielaborazione della valutazione in occasione di modifiche significative del processo o dell’organizzazione del lavoro.",
      "est": true,
      "ancora": "Il processo di gestione del rischio (UNI ISO 31000)"
@@ -6706,7 +6706,7 @@ window.CORSO = {
       "Gli indicatori reattivi misurano il passato; quelli proattivi misurano la salute del sistema di prevenzione"
      ],
      "appro": "La UNI 7249:2007 definisce i criteri di calcolo degli indici infortunistici. Con numeri piccoli (poche decine di lavoratori) gli indici annuali oscillano molto: è preferibile osservare medie mobili su più anni e affiancare indicatori proattivi. La UNI EN ISO 45001 (punto 9.1) richiede di stabilire che cosa monitorare e misurare e con quali metodi.",
-     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023, punto 9.1",
+     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023+A1:2024, punto 9.1",
      "nar": "Per misurare l’andamento infortunistico si usano due indici. L’indice di frequenza è il numero di infortuni per un milione di ore lavorate; l’indice di gravità è il numero di giornate perse per mille ore lavorate. Con tre infortuni, centoventi giornate perse e quattrocentomila ore, l’indice di frequenza vale sette virgola cinque e quello di gravità zero virgola trenta. Accanto a questi indicatori del passato servono indicatori proattivi, come i quasi incidenti segnalati e le azioni chiuse nei tempi.",
      "p": 1.6
     },
@@ -6777,7 +6777,7 @@ window.CORSO = {
       "Asseverazione dell’adozione e dell’efficace attuazione da parte degli organismi paritetici (art. 51, c. 3-bis), di cui gli organi di vigilanza possono tenere conto nella programmazione delle attività"
      ],
      "appro": "Il modello non è un documento ma un sistema in funzione: l’efficace attuazione si dimostra con registrazioni, audit, riesami e provvedimenti disciplinari applicati. La presunzione di conformità riguarda l’idoneità del modello, non la sua efficace attuazione, che va dimostrata in concreto: la certificazione UNI EN ISO 45001 non coincide con l’esimente della 231, ma ne costituisce una base solida se integrata con i requisiti dell’art. 30 e con il sistema disciplinare.",
-     "rif": "Art. 30, cc. 1-5-bis e art. 51, c. 3-bis D.lgs. 81/2008 · D.M. 13 febbraio 2014 · UNI EN ISO 45001:2023",
+     "rif": "Art. 30, cc. 1-5-bis e art. 51, c. 3-bis D.lgs. 81/2008 · D.M. 13 febbraio 2014 · UNI EN ISO 45001:2023+A1:2024",
      "nar": "Per le piccole e medie imprese il decreto del 13 febbraio 2014 ha previsto procedure semplificate per l'adozione del modello organizzativo. I modelli definiti secondo le linee guida UNI-INAIL o secondo la norma UNI EN ISO 45001 si presumono conformi per le parti corrispondenti: il decreto-legge 159 del 2025 ha sostituito con tale norma il precedente riferimento allo standard britannico OHSAS 18001. Gli organismi paritetici possono asseverare l’adozione e l’efficace attuazione del modello. Si sottolinea che il modello è un sistema in funzione, non un documento.",
      "p": 1.6
     },
@@ -6947,7 +6947,7 @@ window.CORSO = {
     },
     {
      "t": "testo",
-     "tit": "Condurre un audit: la UNI EN ISO 19011",
+     "tit": "Condurre un audit: la UNI CEI EN ISO 19011",
      "foto": false,
      "lead": "L’audit è un processo sistematico, indipendente e documentato per ottenere evidenze oggettive e valutarle con obiettività rispetto a criteri definiti.",
      "punti": [
@@ -6958,7 +6958,7 @@ window.CORSO = {
       "Seguito: azioni correttive con analisi delle cause e verifica dell’efficacia"
      ],
      "appro": "La UNI ISO 45004:2024 fornisce linee guida per la valutazione delle prestazioni del sistema di gestione della salute e sicurezza, inclusi la scelta degli indicatori reattivi e proattivi e le modalità di monitoraggio. Un audit efficace osserva il lavoro reale (lavoro «come svolto») e non solo quello descritto nelle procedure (lavoro «come prescritto»).",
-     "rif": "UNI EN ISO 19011:2018 · UNI EN ISO 45001:2023, punto 9.2 · UNI ISO 45004:2024",
+     "rif": "UNI CEI EN ISO 19011:2026 · UNI EN ISO 45001:2023+A1:2024, punto 9.2 · UNI ISO 45004:2024",
      "nar": "L’audit è un processo sistematico e documentato che raccoglie evidenze oggettive e le confronta con criteri definiti. La norma UNI EN ISO 19011 ne indica principi e fasi: programma, piano, riunione di apertura, raccolta delle evidenze con interviste, osservazioni e documenti, constatazioni, riunione di chiusura e rapporto. Un audit efficace osserva il lavoro come viene svolto davvero, non solo come è scritto nelle procedure.",
      "p": 1.6
     },
@@ -6975,10 +6975,10 @@ window.CORSO = {
       "NC su requisito a bassa importanza: MEDIO BASSA; DM su requisito a bassa importanza e conformità: BASSA"
      ],
      "appro": "Il criterio rende confrontabili audit diversi e consente di pianificare risorse e tempi delle azioni correttive in modo trasparente per la direzione.",
-     "rif": "UNI EN ISO 19011 · UNI ISO 45001:2023, § 10.2",
+     "rif": "UNI CEI EN ISO 19011 · UNI EN ISO 45001:2023+A1:2024, § 10.2",
      "nar": "Un audit produce un elenco di rilievi, ma la direzione ha bisogno di sapere da dove cominciare. Un criterio trasparente combina due elementi: l’esito della verifica e l’importanza del requisito. Gli esiti sono quattro: conforme, deviazione minore, quando il requisito è sostanzialmente rispettato con carenze puntuali, non conformità, quando il requisito non è rispettato, e non applicabile. L’importanza del requisito si gradua in alta, ad esempio un obbligo di legge presidiato da sanzione penale come la valutazione dei rischi o la formazione, media e bassa. Incrociando i due elementi si ottiene la priorità dell’azione. Una non conformità su un requisito ad alta importanza ha priorità alta e richiede un intervento immediato. Una non conformità su un requisito di media importanza, o una deviazione minore su un requisito ad alta importanza, ha priorità medio alta. Una non conformità su un requisito a bassa importanza ha priorità medio bassa. Una deviazione minore su un requisito a bassa importanza, come pure la conformità, ha priorità bassa, da gestire come opportunità di miglioramento. Questo criterio rende confrontabili audit diversi nel tempo e tra siti, e consente di pianificare le azioni correttive con responsabili, tempi e risorse coerenti con la gravità.",
      "est": true,
-     "ancora": "Condurre un audit: la UNI EN ISO 19011"
+     "ancora": "Condurre un audit: la UNI CEI EN ISO 19011"
     },
     {
      "foto": false,
@@ -7038,9 +7038,9 @@ window.CORSO = {
       }
      ],
      "nar": "Nel laboratorio pianifichi e conduci un audit interno secondo la UNI EN ISO 19011: programma, evidenze sugli appalti, formulazione delle non conformità e imparzialità. Confronta ogni risposta con la soluzione di riferimento.",
-     "rif": "UNI EN ISO 19011 · UNI EN ISO 45001",
+     "rif": "UNI CEI EN ISO 19011 · UNI EN ISO 45001",
      "est": true,
-     "ancora": "Condurre un audit: la UNI EN ISO 19011"
+     "ancora": "Condurre un audit: la UNI CEI EN ISO 19011"
     },
     {
      "foto": false,
@@ -7095,7 +7095,7 @@ window.CORSO = {
       }
      ],
      "nar": "Nel laboratorio trasformi quattro rilievi di audit in un piano d’azione: classificazione, priorità con responsabili e scadenze, chiusura e verifica. Confronta ogni risposta con la soluzione di riferimento.",
-     "rif": "UNI EN ISO 19011 · UNI EN ISO 45001, punto 10.2",
+     "rif": "UNI CEI EN ISO 19011 · UNI EN ISO 45001, punto 10.2",
      "est": true,
      "ancora": "Esempio applicativo: dalla non conformità alla priorità dell’azione"
     },
@@ -7447,15 +7447,15 @@ window.CORSO = {
      "tit": "Profili di qualificazione e distanze di sicurezza",
      "lead": "I lavori elettrici richiedono personale qualificato secondo la norma CEI 11-27; i lavori non elettrici vicino a linee in tensione rispettano le distanze dell’Allegato IX.",
      "punti": [
-      "PES: persona esperta; PAV: persona avvertita; PEC: persona comune (CEI 11-27, ed. 2021)",
+      "PES: persona esperta; PAV: persona avvertita; PEC: persona comune (CEI 11-27:2025)",
       "Qualifica attribuita per iscritto dal datore di lavoro, sulla base di formazione ed esperienza",
       "Lavori sotto tensione in bassa tensione solo con procedure e personale idoneo (art. 82)",
       "Allegato IX: 3 m fino a 1 kV; 3,5 m fino a 30 kV; 5 m fino a 132 kV; 7 m oltre",
       "Gru, piattaforme e ponteggi vicino a linee aeree: valutazione specifica e misure organizzative"
      ],
      "appro": "Le distanze dell’Allegato IX si misurano dalla parte attiva più vicina considerando anche gli sbandamenti dei carichi e le oscillazioni dei conduttori.",
-     "rif": "D.lgs. 81/2008, artt. 82, 83 e 117, Allegato IX · Norma CEI 11-27:2021 · CEI EN 50110-1",
-     "nar": "Il rischio elettrico nei lavori riguarda due situazioni diverse. La prima sono i lavori elettrici veri e propri, cioè interventi su impianti elettrici, fuori tensione, in prossimità o sotto tensione. La norma CEI undici ventisette, nella quinta edizione del duemilaventuno, definisce i profili del personale: la persona esperta, con istruzione, conoscenza ed esperienza tali da analizzare i rischi e evitare i pericoli dell’elettricità; la persona avvertita, adeguatamente informata da persone esperte; la persona comune, che non possiede questi requisiti. Il profilo è attribuito per iscritto dal datore di lavoro sulla base della formazione e dell’esperienza. L’articolo ottantadue consente i lavori sotto tensione in bassa tensione solo con procedure conformi alle norme tecniche e personale riconosciuto idoneo. La seconda situazione sono i lavori non elettrici in prossimità di linee elettriche, ad esempio con gru, piattaforme di lavoro elevabili o ponteggi. L’articolo ottantatré vieta di eseguire lavori a distanze inferiori a quelle della tabella dell’Allegato nove: tre metri fino a un chilovolt, tre metri e mezzo fino a trenta chilovolt, cinque metri fino a centotrentadue, sette metri oltre. Le distanze vanno valutate considerando anche gli sbandamenti dei carichi e le oscillazioni dei conduttori.",
+     "rif": "D.lgs. 81/2008, artt. 82, 83 e 117, Allegato IX · Norma CEI 11-27:2025 · CEI EN 50110-1",
+     "nar": "Il rischio elettrico nei lavori riguarda due situazioni diverse. La prima sono i lavori elettrici veri e propri, cioè interventi su impianti elettrici, fuori tensione, in prossimità o sotto tensione. La norma CEI undici ventisette definisce i profili del personale: la persona esperta, con istruzione, conoscenza ed esperienza tali da analizzare i rischi e evitare i pericoli dell’elettricità; la persona avvertita, adeguatamente informata da persone esperte; la persona comune, che non possiede questi requisiti. Il profilo è attribuito per iscritto dal datore di lavoro sulla base della formazione e dell’esperienza. L’articolo ottantadue consente i lavori sotto tensione in bassa tensione solo con procedure conformi alle norme tecniche e personale riconosciuto idoneo. La seconda situazione sono i lavori non elettrici in prossimità di linee elettriche, ad esempio con gru, piattaforme di lavoro elevabili o ponteggi. L’articolo ottantatré vieta di eseguire lavori a distanze inferiori a quelle della tabella dell’Allegato nove: tre metri fino a un chilovolt, tre metri e mezzo fino a trenta chilovolt, cinque metri fino a centotrentadue, sette metri oltre. Le distanze vanno valutate considerando anche gli sbandamenti dei carichi e le oscillazioni dei conduttori.",
      "est": true,
      "ancora": "Lavori elettrici e lavori in prossimità di linee elettriche"
     },
@@ -7731,13 +7731,13 @@ window.CORSO = {
       [
        "Le linee guida per gli audit sono nella norma:",
        [
-        "UNI EN ISO 19011",
+        "UNI CEI EN ISO 19011",
         "UNI EN 689",
         "UNI 7249",
         "UNI EN 795"
        ],
        0,
-       "UNI EN ISO 19011:2018."
+       "UNI CEI EN ISO 19011:2026."
       ],
       [
        "La gerarchia dei controlli nella UNI EN ISO 45001 è al punto:",
@@ -9293,7 +9293,7 @@ window.CORSO = {
       "Registrazione sintetica: data, tema, partecipanti, eventuali segnalazioni"
      ],
      "appro": "La breve riunione non sostituisce la formazione prevista dall’Accordo, ma ne rafforza gli effetti e documenta l’attività di vigilanza del preposto.",
-     "rif": "D.lgs. 81/2008, artt. 19 e 36 · UNI ISO 45001:2023, §§ 7.4 e 5.4",
+     "rif": "D.lgs. 81/2008, artt. 19 e 36 · UNI EN ISO 45001:2023+A1:2024, §§ 7.4 e 5.4",
      "nar": "Tra gli strumenti di comunicazione del rischio, uno dei più efficaci è la breve riunione di sicurezza in reparto, spesso chiamata toolbox talk. Si tratta di un incontro di cinque-quindici minuti, all’inizio del turno o prima di un lavoro particolare, guidato dal preposto o dal capo squadra. Funziona se affronta un solo tema concreto: un quasi incidente avvenuto la settimana precedente, l’arrivo di una nuova attrezzatura, un rischio stagionale come il caldo, una procedura spesso disattesa. È importante che sia partecipativa: il preposto pone domande, chiede ai lavoratori come svolgono effettivamente l’operazione, raccoglie difficoltà e proposte, usa esempi tratti dal reparto e non casi generici. L’incontro si chiude con un messaggio chiave, facile da ricordare, e, se necessario, con un’azione concreta da verificare nei giorni successivi. Una registrazione sintetica con data, tema, partecipanti ed eventuali segnalazioni rende l’attività tracciabile. La breve riunione non sostituisce la formazione prevista dall’Accordo Stato Regioni, ma ne rafforza gli effetti nel tempo e costituisce anche una prova dell’attività di vigilanza e di informazione svolta dal preposto.",
      "est": true,
      "ancora": "Comunicazione del rischio"
@@ -9417,7 +9417,7 @@ window.CORSO = {
       "Conseguenza: comunicare i rischi cronici con esempi concreti, storie, dati locali e rendere visibili le conseguenze differite"
      ],
      "appro": "La normalizzazione della devianza è stata descritta da Diane Vaughan nell’analisi del disastro del Challenger e si ritrova in molti infortuni sul lavoro: prassi scorrette tollerate a lungo diventano «il modo in cui si lavora». Il RSPP la contrasta con osservazioni sul campo, analisi dei quasi incidenti e coinvolgimento dei preposti.",
-     "rif": "UNI EN ISO 45001:2023, punto 7.4",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, punto 7.4",
      "nar": "Le persone non percepiscono i rischi in modo razionale. Sono temuti di più i rischi involontari, catastrofici e poco conosciuti; sono sottovalutati quelli abituali e con effetti differiti, come il rumore o la movimentazione dei carichi. C’è poi la normalizzazione della devianza: una scorciatoia che non provoca danni diventa la regola. Per i rischi cronici servono esempi concreti, storie e dati che rendano visibili le conseguenze.",
      "p": 1.6
     },
@@ -9817,7 +9817,7 @@ window.CORSO = {
     [
      "UNI ISO 45003",
      "UNI EN ISO 14001",
-     "UNI EN ISO 19011",
+     "UNI CEI EN ISO 19011",
      "UNI EN 131"
     ],
     0

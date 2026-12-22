@@ -205,7 +205,7 @@ window.CORSO = {
       "Obiettivi misurabili, assegnati e riesaminati nella riunione periodica"
      ],
      "appro": "Un numero crescente di segnalazioni di quasi incidenti è spesso il segno di una cultura della sicurezza che migliora, non di un peggioramento.",
-     "rif": "UNI 7249:2007 · UNI ISO 45001:2023, §§ 6.2 e 9.1 · D.lgs. 81/2008, art. 35",
+     "rif": "UNI 7249:2007 · UNI EN ISO 45001:2023+A1:2024, §§ 6.2 e 9.1 · D.lgs. 81/2008, art. 35",
      "nar": "I dati infortunistici sono indispensabili, ma descrivono ciò che è già accaduto. Gli indicatori reattivi comprendono il numero di infortuni, le giornate perse, le malattie professionali denunciate e gli indici della norma UNI settemiladuecentoquarantanove: l’indice di frequenza, pari al numero di infortuni moltiplicato per un milione e diviso per le ore lavorate, e l’indice di gravità, pari alle giornate perse moltiplicate per mille e divise per le ore lavorate. Nelle piccole realtà questi numeri sono troppo bassi per indicare tendenze affidabili. Per questo chi dirige affianca indicatori proattivi, che misurano le attività di prevenzione: il numero di segnalazioni di quasi incidenti e di condizioni pericolose, i sopralluoghi svolti dai preposti, la percentuale di azioni correttive chiuse nei tempi stabiliti, la formazione erogata rispetto al piano, gli esiti delle verifiche periodiche e degli audit. La norma ISO quarantacinquemilauno chiede di fissare obiettivi misurabili, assegnare responsabilità e risorse e monitorarne il raggiungimento. Un aumento delle segnalazioni di quasi incidenti, in genere, non indica un peggioramento: segnala che i lavoratori hanno fiducia nel sistema. La riunione periodica è il momento naturale per discutere questi indicatori e riesaminare gli obiettivi.",
      "est": true,
      "ancora": "Il quadro infortunistico 2025 per chi decide"
@@ -2788,7 +2788,7 @@ window.CORSO = {
       "Verifica dopo l’avvio e registrazione delle decisioni"
      ],
      "appro": "La gestione del cambiamento è un requisito esplicito della ISO 45001 (§ 8.1.3) e un obbligo implicito dell’art. 29 c. 3 del D.lgs. 81/2008.",
-     "rif": "UNI ISO 45001:2023, § 8.1.3 · D.lgs. 81/2008, art. 29 c. 3 · UNI ISO 31000",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, § 8.1.3 · D.lgs. 81/2008, art. 29 c. 3 · UNI ISO 31000",
      "nar": "Molti infortuni gravi avvengono subito dopo un cambiamento: una macchina modificata, un nuovo prodotto chimico, un turno riorganizzato, un lavoratore spostato su una mansione nuova, un appalto affidato a un’impresa sconosciuta. La gestione del cambiamento è il processo con cui ogni modifica viene valutata prima di essere attuata. Riguarda cambiamenti tecnici, come l’installazione o la modifica di macchine e impianti e l’introduzione di nuove sostanze, e cambiamenti organizzativi, come la variazione dei turni, la riduzione dell’organico o l’esternalizzazione di attività. La procedura prevede una richiesta formale, la valutazione dei rischi introdotti con il contributo del responsabile del servizio di prevenzione, del medico competente e la consultazione del rappresentante dei lavoratori, la definizione delle misure, l’aggiornamento dei documenti, delle procedure, della formazione e della segnaletica prima dell’avvio, e una verifica dopo l’avvio. Le decisioni vengono registrate. La norma ISO quarantacinquemilauno la richiede esplicitamente al punto otto uno tre, e il testo unico la impone di fatto all’articolo ventinove, che prevede la rielaborazione della valutazione in occasione di modifiche significative del processo o dell’organizzazione del lavoro.",
      "est": true,
      "ancora": "Il processo di valutazione dei rischi"
@@ -3272,10 +3272,10 @@ window.CORSO = {
       "Tnw: temperatura di bulbo umido a ventilazione naturale; Tg: temperatura di globotermometro",
       "Valori di riferimento in funzione del metabolismo e dell’acclimatamento",
       "Superamento: analisi di dettaglio con il metodo PHS (UNI EN ISO 7933)",
-      "Strumenti conformi alla UNI EN ISO 7726, nuova edizione 2025"
+      "Strumenti conformi alla UNI EN ISO 7726:2026, che recepisce la EN ISO 7726:2025"
      ],
      "appro": "Le ondate di calore rendono severi anche ambienti normalmente moderati: piani di gestione del caldo con pause, idratazione, turni e sorveglianza dei lavoratori più sensibili.",
-     "rif": "UNI EN ISO 7243:2017 · UNI EN ISO 7933 · UNI EN ISO 7726:2025 · D.lgs. 81/2008, art. 180",
+     "rif": "UNI EN ISO 7243:2017 · UNI EN ISO 7933 · UNI EN ISO 7726:2026 · D.lgs. 81/2008, art. 180",
      "nar": "Quando l’ambiente è caldo, ad esempio in fonderie, cucine industriali, serre o cantieri estivi, il comfort non è più l’obiettivo: occorre valutare lo stress termico. La norma UNI EN ISO settemiladuecentoquarantatré propone come primo livello l’indice WBGT, la temperatura di bulbo umido e globotermometro. Negli ambienti interni, o all’esterno senza irraggiamento solare, si calcola come zero virgola sette volte la temperatura di bulbo umido a ventilazione naturale più zero virgola tre volte la temperatura del globotermometro. Il bulbo umido naturale rappresenta l’effetto combinato di temperatura, umidità e movimento dell’aria; il globotermometro quello della radiazione termica. Il valore ottenuto si confronta con valori di riferimento che dipendono dal metabolismo dell’attività e dall’acclimatamento dei lavoratori. Se i valori sono superati, si passa all’analisi di dettaglio con il metodo della sollecitazione termica prevedibile della norma UNI EN ISO settemilanovecentotrentatré, che stima la temperatura rettale e la perdita di acqua e indica i tempi massimi di esposizione. Gli strumenti devono rispettare la norma UNI EN ISO settemilasettecentoventisei, aggiornata nel duemilaventicinque. Le ondate di calore rendono severi anche ambienti normalmente moderati: servono piani di gestione del caldo con pause, idratazione, rotazioni e attenzione ai lavoratori più sensibili.",
      "est": true,
      "ancora": "I rischi specifici: un quadro d'insieme"
@@ -4509,7 +4509,7 @@ window.CORSO = {
       "Dare riscontro ai lavoratori su ciò che è stato fatto"
      ],
      "appro": "Il valore del sopralluogo dipende dal seguito: osservazioni senza azioni né riscontro riducono la fiducia nel sistema.",
-     "rif": "UNI ISO 45001:2023, § 5.1 e § 5.4 · D.lgs. 81/2008, art. 18",
+     "rif": "UNI EN ISO 45001:2023+A1:2024, § 5.1 e § 5.4 · D.lgs. 81/2008, art. 18",
      "nar": "La cultura della sicurezza non si costruisce con le sole procedure: i lavoratori osservano ciò che la direzione fa, più di ciò che dice. Uno strumento semplice ed efficace è il sopralluogo della direzione nei reparti, spesso chiamato safety walk. Funziona se è programmato, breve e regolare, e non avviene solo dopo un infortunio. Durante il sopralluogo il dirigente osserva le condizioni di lavoro e i comportamenti, ma soprattutto ascolta: chiede ai lavoratori quali rischi percepiscono, quali difficoltà incontrano nell’applicare le procedure, quali proposte hanno. È importante riconoscere i comportamenti corretti, non solo correggere quelli errati, perché il riconoscimento rinforza le buone pratiche. Le osservazioni vanno registrate e trasformate in azioni con un responsabile e una scadenza, e ai lavoratori va dato riscontro su ciò che è stato fatto. La norma ISO quarantacinquemilauno chiede all’alta direzione di dimostrare leadership e impegno, assumendosi la responsabilità complessiva della prevenzione e promuovendo la consultazione e la partecipazione dei lavoratori. Il valore del sopralluogo dipende interamente dal seguito: osservazioni che non producono azioni né riscontri riducono la fiducia nel sistema e scoraggiano le segnalazioni.",
      "est": true,
      "ancora": "Comunicare la sicurezza: il ruolo del dirigente"

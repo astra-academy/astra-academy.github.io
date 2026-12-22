@@ -1340,7 +1340,7 @@ window.CORSO = {
      "foto": false,
      "t": "grafico",
      "tit": "Simulazione · Concentrazione media ponderata su 8 ore",
-     "rif": "D.lgs. 81/2008, Allegato XXXVIII · UNI EN 689:2018",
+     "rif": "D.lgs. 81/2008, Allegato XXXVIII · UNI EN 689:2019",
      "lead": "Modificare concentrazioni e durate di due fasi di lavoro con toluene: il calcolo restituisce la media ponderata sulle 8 ore confrontata con il VLEP di 192 mg/m³.",
      "grafico": {
       "tipo": "calcolo",
@@ -1390,7 +1390,7 @@ window.CORSO = {
     {
      "t": "testo",
      "tit": "La UNI EN 689: strategia di misura",
-     "rif": "UNI EN 689:2018 · art. 225 D.lgs. 81/2008",
+     "rif": "UNI EN 689:2019 · art. 225 D.lgs. 81/2008",
      "lead": "La norma definisce come dimostrare la conformità ai valori limite.",
      "punti": [
       "Caratterizzazione di base e gruppi di esposizione similare (SEG)",
@@ -1521,7 +1521,7 @@ window.CORSO = {
      "foto": false,
      "t": "grafico",
      "tit": "Grafico interattivo · Test preliminare della UNI EN 689",
-     "rif": "UNI EN 689:2018, punto 5.5.2 e Allegato F",
+     "rif": "UNI EN 689:2019, punto 5.5.2 e Allegato F",
      "lead": "Spostare il cursore sull’indice di esposizione I = C / VLEP del campione più elevato, nel caso di tre misure.",
      "grafico": {
       "tipo": "soglie",
@@ -1614,7 +1614,7 @@ window.CORSO = {
      "t": "testo",
      "tit": "Esempio applicativo: il test preliminare della UNI EN 689",
      "foto": false,
-     "lead": "La UNI EN 689:2018 definisce la strategia per verificare la conformità ai valori limite per inalazione: si costituiscono gruppi di esposizione similare e si eseguono misure personali rappresentative.",
+     "lead": "La UNI EN 689:2019 definisce la strategia per verificare la conformità ai valori limite per inalazione: si costituiscono gruppi di esposizione similare e si eseguono misure personali rappresentative.",
      "punti": [
       "Gruppo di esposizione similare: lavoratori con profilo di esposizione analogo per compiti, durata, processi e misure",
       "Test preliminare con 3 misure: se tutte inferiori al 10% del valore limite, conformità",
@@ -1623,7 +1623,7 @@ window.CORSO = {
       "Negli altri casi si passa al test statistico (almeno 6 misure): conformità se la probabilità di superamento è inferiore al 5% con confidenza del 70%"
      ],
      "appro": "Esempio: per un solvente con valore limite di 50 mg/m³, tre misure di 2,1, 3,4 e 4,0 mg/m³ sono tutte inferiori a 5 mg/m³ (10% del limite): il gruppo è conforme. Se la terza fosse stata 7,0 mg/m³, il test preliminare non sarebbe concluso e occorrerebbe passare al test statistico. La norma richiede anche la rivalutazione periodica, con intervallo stabilito in funzione dell’esito del confronto.",
-     "rif": "Art. 225 D.lgs. 81/2008 · UNI EN 689:2018",
+     "rif": "Art. 225 D.lgs. 81/2008 · UNI EN 689:2019",
      "nar": "La norma UNI EN 689 indica come verificare il rispetto dei valori limite. Si costituiscono gruppi di lavoratori con esposizione simile e si eseguono misure personali. Nel test preliminare, con tre misure tutte sotto il dieci per cento del limite, il gruppo è conforme; con quattro misure la soglia è il quindici per cento, con cinque il venti per cento. Se una misura supera il limite c’è non conformità; negli altri casi si passa al test statistico con almeno sei misure.",
      "p": 1.6
     },

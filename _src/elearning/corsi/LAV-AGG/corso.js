@@ -1563,10 +1563,10 @@ window.CORSO = {
       "PPD: percentuale di persone insoddisfatte; anche a PMV = 0 resta il 5%",
       "Variabili: temperatura dell’aria e media radiante, velocità e umidità dell’aria",
       "Variabili personali: attività metabolica (met) e isolamento del vestiario (clo)",
-      "Categoria B (uffici): PMV tra −0,5 e +0,5, PPD inferiore al 10%"
+      "Categoria II (uffici, già classe B): PMV tra −0,5 e +0,5, PPD inferiore al 10%"
      ],
      "appro": "Correnti d’aria, differenze verticali di temperatura e superfici troppo calde o fredde generano discomfort locale anche con PMV accettabile.",
-     "rif": "D.lgs. 81/2008, Allegato IV, punto 1.9 · UNI EN ISO 7730:2006 · UNI EN ISO 7726",
+     "rif": "D.lgs. 81/2008, Allegato IV, punto 1.9 · UNI EN ISO 7730:2026 · UNI EN ISO 7726",
      "nar": "Negli uffici e nei negozi il microclima è definito moderato: non comporta rischi per la salute, ma incide sul benessere e sull’attenzione. L’Allegato quattro del testo unico chiede una temperatura adeguata all’organismo umano, tenuto conto dei metodi di lavoro e degli sforzi fisici. Per valutarla in modo oggettivo si usa la norma UNI EN ISO settemilasettecentotrenta, che introduce due indici. Il voto medio previsto, detto PMV, esprime la sensazione termica media su una scala che va da meno tre, molto freddo, a più tre, molto caldo; lo zero corrisponde alla neutralità termica. La percentuale prevista di insoddisfatti, detta PPD, indica quante persone giudicherebbero l’ambiente non confortevole: anche nella condizione ideale resta un cinque per cento di insoddisfatti, perché le persone sono diverse. Gli indici dipendono da quattro grandezze ambientali, cioè temperatura dell’aria, temperatura media radiante, velocità e umidità dell’aria, e da due grandezze personali, l’attività metabolica espressa in met e l’isolamento del vestiario espresso in clo. Per gli uffici si assume di norma la categoria B, con PMV compreso tra meno zero virgola cinque e più zero virgola cinque e meno del dieci per cento di insoddisfatti. Contano anche le correnti d’aria e le superfici troppo calde o troppo fredde, che causano discomfort locale.",
      "est": true,
      "ancora": "Clima e lavoro: caldo estremo"

@@ -1273,7 +1273,7 @@ window.CORSO = {
       }
      ],
      "nar": "Nel laboratorio valuti cinque rilievi raccolti durante una valutazione di conformità. Classificali, indica correzioni e azioni correttive e scrivi una breve sintesi per la direzione, poi confronta ogni risposta con la soluzione di riferimento.",
-     "rif": "UNI EN ISO 14001:2015, punti 9.1.2 e 10.2",
+     "rif": "UNI EN ISO 14001:2026, punti 9.1.2 e 10.2",
      "est": true,
      "ancora": "La valutazione periodica della conformità"
     },
@@ -1356,7 +1356,7 @@ window.CORSO = {
       }
      ],
      "nar": "Il laboratorio ti chiede di costruire le prime righe di un registro delle prescrizioni per uno stabilimento reale. Compila le righe per emissioni e scarico, poi per gas fluorurati e rifiuti, e indica quando aggiornare il registro. Confronta ogni risposta con la soluzione di riferimento.",
-     "rif": "UNI EN ISO 14001:2015, punti 6.1.3 e 9.1.2",
+     "rif": "UNI EN ISO 14001:2026, punti 6.1.3 e 9.1.2",
      "est": true,
      "ancora": "Il registro delle prescrizioni legali e autorizzative"
     },
