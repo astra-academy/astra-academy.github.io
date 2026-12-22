@@ -810,3 +810,14 @@ html,body{overflow-x:clip}
 @media (max-width:1024px){.dettaglio>aside .acquisto,.acquisto{position:static;max-height:none;overflow:visible}.dettaglio>aside{position:relative;z-index:1}}
 /* rev. 17/12/2026: bersagli tattili di almeno 44 px su telefono e tablet */
 @media (max-width:820px){.btn,.btn-s{min-height:44px}.azioni .btn-app{height:44px}}
+
+/* Velo chiaro delle testate (22/12/2026). Tinta: --linea-scura #2E5A66 (token del progetto), in moltiplicazione.
+   --velo-as = zona del testo piccolo (4,5:1), --velo-at = zona del solo titolo (3:1), --velo-al = zona senza testo. */
+.testa-pagina.con-foto{--velo-as:.90;--velo-at:.72;--velo-atm:.72;--velo-al:.14}
+.testa-pagina.con-foto img.sfondo{opacity:1;object-position:var(--pos,50% 50%)}
+.testa-pagina.con-foto::before{mix-blend-mode:multiply;background:linear-gradient(100deg,rgba(46,90,102,var(--velo-as)) 0%,rgba(46,90,102,var(--velo-as)) var(--velo-p,100%),rgba(46,90,102,var(--velo-at)) calc(var(--velo-p,100%) + 9%),rgba(46,90,102,var(--velo-at)) var(--velo-t,100%),rgba(46,90,102,var(--velo-al)) calc(var(--velo-t,100%) + 16%))}
+@media (max-width:768px){.testa-pagina.con-foto img.sfondo{object-position:var(--posm,var(--pos,50% 50%))}
+.testa-pagina.con-foto::before{background:linear-gradient(180deg,rgba(46,90,102,var(--velo-atm)) 0%,rgba(46,90,102,var(--velo-atm)) calc(var(--velo-y,0%) - 12%),rgba(46,90,102,var(--velo-as)) var(--velo-y,0%),rgba(46,90,102,var(--velo-as)) 100%)}}
+/* riga dei crediti dell'immagine di testata */
+.testa-pagina .credito-foto{position:absolute;right:0;bottom:0;z-index:2;max-width:82%;padding:3px 10px;font:400 11px/1.35 Inter,system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(14,42,50,.84);border-top-left-radius:6px;text-align:right}
+@media (max-width:768px){.testa-pagina .credito-foto{position:relative;display:block;max-width:none;padding:4px 16px;border-radius:0;text-align:left}}
