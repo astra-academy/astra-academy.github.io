@@ -161,14 +161,14 @@
     </a>`;
   };
   /* immagine della pagina corso: alterna le varianti dell'area, diverse da quella della home */
-  const fotoArea = c => { const v = [c.ambito + '2', c.ambito + '3'].filter(k => D.foto[k]); if (!v.length) return c.ambito;
+  const fotoArea = c => { if (c.foto && D.foto[c.foto]) return c.foto; const v = [c.ambito + '2', c.ambito + '3'].filter(k => D.foto[k]); if (!v.length) return c.ambito;
     const i = D.corsi.filter(x => x.ambito === c.ambito).indexOf(c); return v[i % v.length]; };
-  const testa = (titolo, sotto, briciola, slot) => `
-    <section class="testa-pagina">${slot ? foto(slot, 'sfondo', '100vw', true) : ''}
+  const testa = (titolo, sotto, briciola, slot, stile) => `
+    <section class="testa-pagina${slot ? ' con-foto' : ''}"${stile ? ` style="${stile}"` : ''}>${slot ? foto(slot, 'sfondo', '100vw', true) : ''}
       <div class="wrap">
         <nav class="briciole" aria-label="Percorso"><a href="#/">Home</a><span aria-hidden="true">›</span>${briciola || `<b>${esc(titolo)}</b>`}</nav>
         <h1>${esc(titolo)}</h1>${sotto ? `<p>${sotto}</p>` : ''}
-      </div>
+      </div>${slot && D.foto[slot] && D.foto[slot].credito ? `<span class="credito-foto">${esc(D.foto[slot].credito)}</span>` : ''}
     </section>`;
   const legendaMod = `<div class="legenda" aria-label="Legenda"><b>Legenda:</b>
     <span><span class="chip EL">EL</span> e-learning</span>
@@ -408,7 +408,7 @@
     const primo = ['EL', 'VCS', 'P'].find(m => c.mod.includes(m));
     const edP = ed.filter(e => e.mod === 'P' && e.posti > 0), edV = ed.filter(e => e.mod === 'VCS' && e.posti > 0);
     return testa(c.titolo, `${esc(a.nome)} · ${c.ore} ore · ${esc(c.tipo)} · codice ${c.id}`,
-      `<a href="#/catalogo">Catalogo</a><span aria-hidden="true">›</span><a href="#/catalogo?ambito=${c.ambito}">${esc(a.nome)}</a><span aria-hidden="true">›</span><b>${esc(c.titolo)}</b>`, fotoArea(c)) + `
+      `<a href="#/catalogo">Catalogo</a><span aria-hidden="true">›</span><a href="#/catalogo?ambito=${c.ambito}">${esc(a.nome)}</a><span aria-hidden="true">›</span><b>${esc(c.titolo)}</b>`, fotoArea(c), c.fotoStile) + `
     <div class="wrap dettaglio">
       <div class="scheda">
         <nav class="indice-scheda" aria-label="Indice della scheda">${SEZ(c).map(([k, t]) => `<button type="button" data-sez="${k}">${t}</button>`).join('')}</nav>
@@ -520,7 +520,7 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
   P.calendario = () => {
     const per = {};
     edFuture().forEach(e => { const d = dataBreve(e.data), k = `${d.mese} ${d.a}`; (per[k] = per[k] || []).push(e); });
-    return testa('Calendario corsi', 'Edizioni programmate in aula e in videoconferenza sincrona. I corsi in e-learning non hanno date: sono fruibili in qualsiasi momento a decorrere dall\'abilitazione dell\'accesso.', null, 'hero2') + `
+    return testa('Calendario corsi', 'Edizioni programmate in aula e in videoconferenza sincrona. I corsi in e-learning non hanno date: sono fruibili in qualsiasi momento a decorrere dall\'abilitazione dell\'accesso.', null, 'hero3', '--pos:45% 58%;--posm:38% 55%') + `
     <div class="wrap" style="padding-top:28px;padding-bottom:96px">
       <h2 class="tit-attiva" style="font-size:22px">Condizioni di attivazione per modalità</h2>${attivazione()}
       <div class="avviso giallo" style="margin-top:12px">${I.info}<span>Date e disponibilità hanno carattere <b>indicativo</b> e sono confermate dalla segreteria all'atto dell'iscrizione.</span></div>
@@ -872,7 +872,7 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
     const par = Object.fromEntries(new URLSearchParams(qs || ''));
     const fn = P[pag] || P.nonTrovata;
     clearInterval(heroT);
-    app.innerHTML = fn(par, arg && decodeURIComponent(arg));
+    app.innerHTML = fn(par, arg && decodeURIComponent(arg)); fineTestata();
     app.style.animation = 'none'; void app.offsetWidth; app.style.animation = '';
     document.title = pag === 'corso' && corso(arg) ? `${corso(arg).titolo} – Corso ${corso(arg).ore} ore – Formazione ASTRA Teramo` : (pag === 'home' ? TITOLI.home : `${TITOLI[pag] || 'Pagina non trovata'} – Formazione ASTRA`);
     $$('nav.menu a').forEach(a => { if (a.getAttribute('href').slice(2).split('?')[0] === pag) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -950,6 +950,19 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
     else if (DIR[ult]) window.ASTRA_ROTTA = DIR[ult];
   }
   if (!location.hash && window.ASTRA_ROTTA) history.replaceState(null, '', location.pathname + location.search + '#/' + window.ASTRA_ROTTA);
+  /* velo della testata: scuro quanto serve al testo che gli sta sopra, e solo dove il testo c'è */
+  function fineTestata() {
+    const t = document.querySelector('.testa-pagina.con-foto'); if (!t) return;
+    const r0 = t.getBoundingClientRect(); if (!r0.width || !r0.height) return;
+    const v = (D.velo || {})[location.hash.replace(/^#\/?/, '').split('?')[0]]; if (v) for (const k in v) t.style.setProperty(k, v[k]);
+    const mis = sel => { let x = 0, y = Infinity; t.querySelectorAll(sel).forEach(e => { const g = document.createRange(); g.selectNodeContents(e); for (const r of g.getClientRects()) if (r.width > 1 && r.height > 1) { x = Math.max(x, r.right - r0.left); y = Math.min(y, r.top - r0.top); } }); return [x, y]; };
+    const [xp, yp] = mis('.briciole, .wrap > p'), [xt] = mis('h1');
+    const pc = v => Math.min(100, Math.ceil(v / r0.width * 100) + 5) + '%';
+    t.style.setProperty('--velo-p', pc(xp)); t.style.setProperty('--velo-t', pc(Math.max(xp, xt)));
+    t.style.setProperty('--velo-y', isFinite(yp) ? Math.max(0, Math.floor(yp / r0.height * 100) - 3) + '%' : '100%');
+  }
+  addEventListener('resize', () => requestAnimationFrame(fineTestata));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fineTestata);
   addEventListener('hashchange', route);
   route();
 })();
