@@ -61,12 +61,15 @@
 
   /* ---------- Carrello (memoria del browser, solo comodità) ---------- */
   const CK = 'astra-carrello-v1';
+  /* corsi non acquistabili dal sito: la scheda riporta i soli contatti */
+  const acquistabile = id => !['PONT'].includes(id);
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(CK) || '[]') || []; } catch (e) { cart = []; }
-  cart = cart.filter(r => r && D.corsi.some(c => c.id === r.id));
+  cart = cart.filter(r => r && acquistabile(r.id) && D.corsi.some(c => c.id === r.id));
   if (D.avviso) { const av = document.createElement('div'); av.className = 'avviso-sito'; av.setAttribute('role', 'status'); av.textContent = D.avviso; app.parentNode.insertBefore(av, app); }
   const salva = () => { try { localStorage.setItem(CK, JSON.stringify(cart)); } catch (e) { } aggiornaBadge(); };
   function aggiungi(id, mod, qta, ed = null) {
+    if (!acquistabile(id)) return;
     const r = cart.find(x => x.id === id && x.mod === mod && (x.ed || null) === (ed || null));
     if (r) r.qta += qta; else cart.push({ id, mod, qta, ed: ed || null });
     salva();
@@ -119,8 +122,9 @@
     `<span class="chip ${m}" title="${MOD[m].nome}">${m}</span>`).join('') + (mods.length === 1 && mods[0] === 'P' ? '<span class="chip aula-sola">Solo in aula</span>' : '');
   const RPF = D.rpf, telRPF = RPF.tel.replace(/\s/g, '');
   const nonAmmesse = c => ['EL', 'VCS'].filter(m => !c.mod.includes(m));
+  const perNorma = c => (c.ambito === 'sicurezza' || c.id.startsWith('HACCP')) && !['ISO45', 'AUD45'].includes(c.id);
   const testoNonAmmesse = c => { const n = nonAmmesse(c); if (!n.length) return '';
-    const norma = c.ambito === 'sicurezza' || c.id.startsWith('HACCP');
+    const norma = perNorma(c);
     return (n.length === 2 ? `E-learning e videoconferenza non sono ${norma ? 'ammessi dalla normativa' : 'previsti'}` : `${MOD[n[0]].nome} non è ${norma ? 'ammess' + (n[0] === 'EL' ? 'o' : 'a') + ' dalla normativa' : 'previst' + (n[0] === 'EL' ? 'o' : 'a') + ', in ragione delle esercitazioni pratiche'}`) +
       ' per questo corso. L\'erogazione avviene ' + (c.mod.includes('VCS') ? 'in videoconferenza sincrona oppure in aula' : 'in aula') +
       ', presso la sede ASTRA nelle date a calendario o presso la sede del cliente, previo accordo.'; };
@@ -150,6 +154,11 @@
       <span>Date, sede e numero di partecipanti si definiscono con un accordo preventivo. Contatta:</span>
       <b>${esc(RPF.nome)}</b><span class="r">Responsabile del Progetto Formativo (RPF)</span>
       <a class="btn btn-petrolio" href="tel:${telRPF}">${I.tel} ${RPF.tel}</a></div>`;
+  const boxContatti = c => `<div class="box-rpf"><span class="k">Richiesta di informazioni</span>
+      <span>Date, sede e numero di partecipanti si definiscono con un accordo preventivo. Contatta:</span>
+      <b>${esc(RPF.nome)}</b><span class="r">Responsabile del Progetto Formativo (RPF)</span>
+      <a class="btn btn-petrolio" href="tel:${telRPF}">${I.tel} ${RPF.tel}</a>
+      <a class="btn btn-bordo" href="#/contatti?corso=${c.id}">${I.mail} Richiedi informazioni</a></div>`;
   const cardCorso = (c, i = 0) => {
     const a = amb(c.ambito);
     return `<a class="corso rivela ritardo-${i % 4}" href="${urlCorso(c)}">
@@ -431,7 +440,7 @@
             <tr><th scope="row">Tipologia</th><td>${esc(c.tipo)}</td></tr>
             <tr><th scope="row">Durata</th><td>${c.ore} ore</td></tr>
             <tr><th scope="row">Modalità ammesse</th><td><div class="chips" style="display:flex;gap:6px;flex-wrap:wrap">${chips(c.mod)}</div></td></tr>
-            ${nonAmmesse(c).length ? `<tr><th scope="row">${c.ambito === 'sicurezza' || c.id.startsWith('HACCP') ? 'Modalità non ammesse' : 'Modalità non previste'}</th><td>${nonAmmesse(c).map(m => MOD[m].nome).join(' e ')}</td></tr>` : ''}
+            ${nonAmmesse(c).length ? `<tr><th scope="row">${perNorma(c) ? 'Modalità non ammesse' : 'Modalità non previste'}</th><td>${nonAmmesse(c).map(m => MOD[m].nome).join(' e ')}</td></tr>` : ''}
             ${c.mod.includes('P') ? `<tr><th scope="row">Sede dell'aula</th><td>Sede ASTRA di Teramo nelle date a calendario, oppure presso la sede del cliente previo accordo preventivo (${esc(RPF.nome)}, ${esc(RPF.ruolo)}, tel. ${RPF.tel})</td></tr>` : ''}
             <tr><th scope="row">Aggiornamento</th><td>${c.agg === '—' ? 'Non previsto dalla normativa' : esc(c.agg)}</td></tr>
             <tr><th scope="row">Riferimenti normativi</th><td>${esc(c.rif)}</td></tr>
@@ -452,7 +461,7 @@
         <form class="box acquisto" id="acquisto" data-id="${c.id}">
           <div class="top"><span class="prezzo" id="prezzo-mod">${euro(PM(c, primo))}<small>per partecipante · IVA esclusa · prezzo indicativo</small></span>${unPrezzo(c) ? '' : tabellaPrezzi(c)}</div>
           <div class="corpo">
-            <fieldset style="border:0;margin:0;padding:0"><legend class="b" style="color:var(--petrolio);margin-bottom:10px">Modalità</legend>
+            ${!acquistabile(c.id) ? boxContatti(c) : ''}<fieldset style="border:0;margin:0;padding:0"><legend class="b" style="color:var(--petrolio);margin-bottom:10px">Modalità</legend>
               ${testoNonAmmesse(c) ? `<div class="avviso giallo" style="margin-bottom:10px">${I.info}<span>${testoNonAmmesse(c)}</span></div>` : ''}
               <div class="scelte">${['EL', 'VCS'].filter(m => c.mod.includes(m)).map(m => `
                 <label class="scelta"><input type="radio" name="mod" value="${m}" ${m === primo ? 'checked' : ''}>
@@ -467,14 +476,14 @@
                 <label class="scelta"><input type="radio" name="mod" value="PC">
                   <span><span class="t">In aula presso la sede del cliente</span><span class="d">Previo accordo preventivo su date, sede e partecipanti</span></span></label>` : ''}
               </div></fieldset>
-            <div id="blocco-acq" style="display:flex;flex-direction:column;gap:16px">
+            ${!acquistabile(c.id) ? '' : `<div id="blocco-acq" style="display:flex;flex-direction:column;gap:16px">
             <div><span class="b" style="display:block;color:var(--petrolio);margin-bottom:10px" id="lbl-q">Numero di partecipanti</span>
               <div class="qta" role="group" aria-labelledby="lbl-q"><button type="button" data-d="-1" aria-label="Diminuisci">−</button><input name="qta" type="number" min="1" max="500" value="1" inputmode="numeric" aria-label="Partecipanti"><button type="button" data-d="1" aria-label="Aumenta">+</button></div></div>
             <div class="avviso blu">${I.info}<span id="nota-sconto">${testoSconti()}</span></div>
             ${c.nota ? `<div class="avviso giallo">${I.info}<span>${esc(c.nota)}</span></div>` : ''}
             <button class="btn btn-rosso" style="width:100%">${I.carrello} Aggiungi al carrello</button>
             </div>
-            ${c.mod.includes('P') ? boxRPF('nascosto') : ''}
+            ${c.mod.includes('P') ? boxRPF('nascosto') : ''}`}
 ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--linea, #D9E3E6);border-radius:14px;padding:16px 18px"><h3 class="tit-attiva" style="margin:0 0 6px">Prova gratuita in e-learning</h3><p style="margin:0 0 14px;font-size:13.5px;line-height:1.5">L'introduzione e il primo modulo del corso, con voce narrante, esercitazioni e verifiche identiche alla versione completa, senza registrazione.</p><a class="btn btn-bordo" style="width:100%" href="elearning/${c.id}/index.html" target="_blank" rel="noopener">Avvia la prova del corso</a></div>` : ''}
             <h3 class="tit-attiva">Condizioni di attivazione</h3>${attivazione(c, 'compatta')}
             <div class="avviso blu" style="margin-top:12px">${I.info}<span>${fasceAula(c)}</span></div>
@@ -484,8 +493,17 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
     </div>
     ${correlati.length ? `<section class="sez grigia" style="padding-top:64px"><div class="wrap"><div class="intest"><div><span class="k">Nella stessa area</span><h2>Corsi correlati</h2></div></div><div class="griglia">${correlati.map(cardCorso).join('')}</div></div></section>` : ''}`;
   };
+  /* scheda di un corso non acquistabile dal sito: restano l'indice, il prezzo per modalità e i contatti */
+  function montaSoloContatti(f) {
+    const c = corso(f.dataset.id), agg = () => { const m = (f.querySelector('input[name="mod"]:checked') || {}).value;
+      const pz = $('#prezzo-mod'); if (pz) pz.firstChild.textContent = euro(PM(c, m)); const da = $('#date-aula'); if (da) da.hidden = m !== 'P'; };
+    $$('.indice-scheda button').forEach(b => b.addEventListener('click', () => { const t = $('#s-' + b.dataset.sez); t && window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: 'smooth' }); }));
+    $$('input[name="mod"]', f).forEach(r => r.addEventListener('change', agg)); agg();
+    f.addEventListener('submit', e => e.preventDefault());
+  }
   function montaCorso() {
     const f = $('#acquisto'); if (!f) return;
+    if (!acquistabile(f.dataset.id)) return montaSoloContatti(f);
     const q = f.qta;
     const agg = () => { const n = Math.max(1, Math.min(500, parseInt(q.value) || 1)); q.value = n;
       const s = scontoPer(n), c = corso(f.dataset.id), m = (f.querySelector('input[name="mod"]:checked') || {}).value || 'VCS', u = PM(c, m);
@@ -518,7 +536,7 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
     return `<div class="edizione"><span class="data-box"><b>${d.g}</b><span>${d.m}</span></span>
       <div><h3>${esc(e.titolo || c.titolo)}</h3><div class="m"><span class="chip ${e.mod}">${e.mod}</span><span>${periodo(e)}</span><span>${esc(e.orario)}</span><span>${esc(e.sede)}</span><span>${c.ore} h</span></div></div>
       <span class="posti"><i style="background:${col}"></i>${lab}</span>
-      ${e.posti ? `<a class="btn btn-petrolio btn-s" href="#/corso/${c.id}?mod=${e.mod}&ed=${e.data}" data-mod="${e.mod}" data-data="${e.data}">Iscrizione</a>` : `<a class="btn btn-bordo btn-s" href="#/contatti?corso=${c.id}">Lista d'attesa</a>`}</div>`;
+      ${!acquistabile(c.id) ? `<a class="btn btn-petrolio btn-s" href="#/contatti?corso=${c.id}">Richiedi informazioni</a>` : e.posti ? `<a class="btn btn-petrolio btn-s" href="#/corso/${c.id}?mod=${e.mod}&ed=${e.data}" data-mod="${e.mod}" data-data="${e.data}">Iscrizione</a>` : `<a class="btn btn-bordo btn-s" href="#/contatti?corso=${c.id}">Lista d'attesa</a>`}</div>`;
   };
   P.calendario = () => {
     const per = {};
