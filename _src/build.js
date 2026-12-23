@@ -67,6 +67,14 @@ function copia(a, b) { for (const f of fs.readdirSync(a)) { if (['.git', '_src',
     fs.writeFileSync(path.join(OUT, pg.dir, 'index.html'), h);
   }
   await b.close();
+  /* indirizzi precedenti dei corsi rinominati: restano validi (codici QR gia' stampati) e portano alla pagina attuale */
+  const ALIAS = { 'addetti-al-montaggio-smontaggio-e-trasformazione-di-ponteggi': 'PONT' };
+  for (const [vecchio, id] of Object.entries(ALIAS)) {
+    const c = D.corsi.find(x => x.id === id); if (!c || slugs.has(vecchio)) continue;
+    const nuovo = SITE + 'corsi/' + slug(c) + '/';
+    fs.mkdirSync(path.join(OUT, 'corsi', vecchio), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'corsi', vecchio, 'index.html'), `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${esc(c.titolo)} – Formazione ASTRA Teramo</title><meta name="robots" content="noindex"><link rel="canonical" href="${nuovo}"><meta http-equiv="refresh" content="0; url=${nuovo}"><script>location.replace(${JSON.stringify(nuovo)});</script></head><body><a href="${nuovo}">${esc(c.titolo)}</a></body></html>`);
+  }
   const oggi = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + pagine.map(pg => `  <url><loc>${SITE}${pg.dir}</loc><lastmod>${oggi}</lastmod><priority>${pg.prio}</priority></url>`).join('\n') + `\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gestione/\n\nSitemap: ${SITE}sitemap.xml\n`);
