@@ -39,7 +39,7 @@ window.ASTRA = {
  "verificaApi": "",
  "rpf": {
   "nome": "dr. Jonathan D'Eugenio",
-  "qualifica": "Responsabile del progetto formativo · TPALL e HSE Manager",
+  "qualifica": "Responsabile del Progetto Formativo (RPF) · TPALL e HSE Manager",
   "ruolo": "RPF ASTRA",
   "tel": "+39 389 5644048"
  },
@@ -82,7 +82,7 @@ window.ASTRA = {
    "rif": "D.lgs. 81/2008 art. 37 · Accordo Stato-Regioni 17/04/2025",
    "pres": "L'art. 37 del D.lgs. 81/2008 dispone che il datore di lavoro assicuri a ciascun lavoratore una formazione sufficiente e adeguata in materia di salute e sicurezza. Il corso costituisce la formazione generale prevista dall'Accordo Stato-Regioni del 17 aprile 2025: ha durata di 4 ore, deve essere completato prima dell'adibizione alla mansione e costituisce credito formativo permanente.",
    "dest": "Tutti i lavoratori, come definiti dall'art. 2 del D.lgs. 81/2008, di qualsiasi settore ATECO, all'atto dell'assunzione o dell'inizio del rapporto di lavoro.",
-   "req": "Nessun requisito di accesso. Per i lavoratori stranieri è verificata preliminarmente la comprensione della lingua italiana.",
+   "req": "Nessun requisito di accesso. Per i lavoratori stranieri è accertata preliminarmente la comprensione della lingua italiana.",
    "obj": [
     "Fornire i concetti generali in tema di prevenzione e sicurezza sul lavoro",
     "Illustrare l'organizzazione della prevenzione aziendale e il ruolo dei soggetti coinvolti",
@@ -1108,7 +1108,7 @@ window.ASTRA = {
      "t": "Modulo 2 – Rischi chimici e fisici",
      "ore": 8,
      "c": [
-      "Agenti chimici: UNI EN 689:2018 e strategie di misura",
+      "Agenti chimici: UNI EN 689:2019 e strategie di misura",
       "Rumore e vibrazioni: aggiornamenti tecnici"
      ]
     },
@@ -1692,7 +1692,7 @@ window.ASTRA = {
      "ore": 10,
      "c": [
       "Tipologie di ponteggio e autorizzazione ministeriale",
-      "PiMUS (Allegato XXII)",
+      "PiMUS – Piano di Montaggio, Uso e Smontaggio dei ponteggi (Allegato XXII)",
       "Basi, impalcati, ancoraggi, mantovane e teli",
       "DPI anticaduta, ancoraggi e tirante d’aria",
       "Verifiche (Allegato XIX), sindrome da sospensione e piano di recupero",
@@ -2044,7 +2044,7 @@ window.ASTRA = {
    ],
    "prezzo": 160,
    "agg": "Secondo la valutazione dei rischi",
-   "rif": "D.lgs. 81/2008 Titolo IX · UNI EN 689:2018 · Reg. CE 1272/2008",
+   "rif": "D.lgs. 81/2008 Titolo IX · UNI EN 689:2019 · Reg. CE 1272/2008",
    "pres": "Il corso approfondisce la valutazione e la gestione del rischio da agenti chimici, cancerogeni e mutageni, con riferimento alle strategie di misura dell'esposizione professionale.",
    "dest": "Lavoratori esposti, preposti, RSPP e tecnici HSE.",
    "req": "Nessun requisito di accesso.",
@@ -2067,7 +2067,7 @@ window.ASTRA = {
      "ore": 3,
      "c": [
       "Titolo IX, Capi I e II, del D.lgs. 81/2008",
-      "Strategia di misura secondo UNI EN 689:2018"
+      "Strategia di misura secondo UNI EN 689:2019"
      ]
     },
     {
@@ -2095,7 +2095,7 @@ window.ASTRA = {
    "rif": "D.I. 6 marzo 2013",
    "pres": "Il corso è rivolto a chi intende qualificarsi come docente per la salute e sicurezza sul lavoro secondo i criteri del Decreto Interministeriale 6 marzo 2013, sviluppando competenze di progettazione ed erogazione della formazione per adulti.",
    "dest": "Docenti e aspiranti docenti dei corsi di salute e sicurezza.",
-   "req": "Possesso dei prerequisiti e di uno dei criteri del D.I. 6 marzo 2013, da verificare individualmente.",
+   "req": "Possesso dei prerequisiti e di uno dei criteri del D.I. 6 marzo 2013, da accertare individualmente.",
    "obj": [
     "Progettare interventi formativi efficaci",
     "Applicare metodologie didattiche attive",
@@ -2637,8 +2637,8 @@ window.ASTRA = {
    ],
    "prezzo": 290,
    "agg": "—",
-   "rif": "UNI EN ISO 19011:2018 · UNI EN ISO 14001",
-   "pres": "Il corso forma gli auditor interni dei sistemi di gestione ambientale secondo le linee guida UNI EN ISO 19011, con simulazioni di audit.",
+   "rif": "UNI CEI EN ISO 19011:2026 · UNI EN ISO 14001",
+   "pres": "Il corso forma gli auditor interni dei sistemi di gestione ambientale secondo le linee guida UNI CEI EN ISO 19011, con simulazioni di audit.",
    "dest": "Personale incaricato degli audit interni, responsabili di sistema, consulenti.",
    "req": "Conoscenza dei requisiti della UNI EN ISO 14001.",
    "obj": [
@@ -2650,7 +2650,7 @@ window.ASTRA = {
      "t": "Principi e pianificazione dell'audit",
      "ore": 8,
      "c": [
-      "Principi dell'attività di audit (UNI EN ISO 19011)",
+      "Principi dell'attività di audit (UNI CEI EN ISO 19011)",
       "Programma e piano di audit",
       "Liste di riscontro"
      ]
@@ -2835,7 +2835,7 @@ window.ASTRA = {
    "rif": "UNI CEI 11339:2023 · D.lgs. 102/2014",
    "pres": "Il percorso prepara alla certificazione delle competenze di esperto in gestione dell'energia secondo la UNI CEI 11339, approfondendo aspetti tecnici, economici, normativi e gestionali.",
    "dest": "Tecnici ed energy manager che intendono certificarsi EGE.",
-   "req": "Titolo di studio ed esperienza professionale secondo la UNI CEI 11339, da verificare individualmente.",
+   "req": "Titolo di studio ed esperienza professionale secondo la UNI CEI 11339, da accertare individualmente.",
    "obj": [
     "Acquisire le competenze richieste dalla UNI CEI 11339",
     "Prepararsi all'esame di certificazione"

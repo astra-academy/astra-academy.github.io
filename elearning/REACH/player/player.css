@@ -350,7 +350,6 @@ button:disabled{cursor:not-allowed}
 .fine h2{font-family:var(--ft);font-weight:400;font-size:calc(6.4*var(--u));color:var(--petrolio);margin:0 0 calc(2*var(--u));line-height:1.05}
 .fine p{font-size:calc(2.3*var(--u));line-height:1.5;color:var(--testo-2);margin:0 0 calc(1.6*var(--u))}
 .fine .att{border:1.5px solid var(--linea);border-radius:calc(1.1*var(--u));padding:calc(3*var(--u));background:#fff;display:flex;flex-direction:column;gap:calc(1.4*var(--u))}
-.fine .att img.timbro{width:calc(22*var(--u));align-self:flex-end;margin-top:-2cqh}
 
 /* mobile: stessa struttura dell'app, palco a scorrimento verticale */
 @media (max-width:820px),(max-aspect-ratio:1/1){
@@ -622,3 +621,7 @@ button:disabled{cursor:not-allowed}
   .schermata.con-risorse .piede-sl span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:calc(2*var(--u))}
   .schermata.con-risorse .piede-sl span:nth-child(2){white-space:nowrap}
 }
+/* titolarità e licenza delle immagini */
+.full .cred{position:absolute;right:calc(1.2*var(--u));bottom:calc(1*var(--u));z-index:2;max-width:60%;padding:2px 8px;border-radius:4px;background:rgba(7,29,36,.72);color:#fff;font:500 max(10px,calc(1.25*var(--u)))/1.35 var(--fm);text-align:right}
+.foto-sl figcaption.cred{z-index:1;font-size:max(9.5px,calc(1.15*var(--u)))}
+@media (max-width:760px){.full .cred{max-width:calc(100% - 20px);right:10px;bottom:8px}}
