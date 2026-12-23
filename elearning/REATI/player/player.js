@@ -3,6 +3,7 @@
    verifiche intermedie e test finale. Tracciamento su LMS (SCORM 1.2) o in locale. */
 (function () {
   'use strict';
+  function lettore() {
   const C = window.CORSO, ICO = window.ICONE || {}, ISO = window.ISO7010 || {};
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -19,12 +20,14 @@
     for (let w = window, n = 0; w && n < 12; n++) { try { if (w.API) { api = w.API; break; } } catch (e) {} if (w === w.parent) break; w = w.parent; }
     if (!api) try { if (window.opener && window.opener.API) api = window.opener.API; } catch (e) {}
     const ok = !!api && api.LMSInitialize('') + '' === 'true';
+    let chiusa = false, guasto = false; // chiusa: sessione terminata; guasto: ultimo salvataggio respinto dalla piattaforma
     return {
       lms: ok,
-      get: k => ok ? api.LMSGetValue(k) : null,
-      set: (k, v) => ok && api.LMSSetValue(k, String(v)),
-      commit: () => ok && api.LMSCommit(''),
-      fine: () => ok && api.LMSFinish('')
+      get guasto() { return guasto; },
+      get: k => ok && !chiusa ? api.LMSGetValue(k) : null,
+      set: (k, v) => ok && !chiusa && api.LMSSetValue(k, String(v)),
+      commit: () => { if (!ok || chiusa) return false; guasto = String(api.LMSCommit('')) === 'false'; return !guasto; },
+      fine: () => { if (!ok || chiusa) return false; chiusa = true; return api.LMSFinish(''); }
     };
   })();
   const qs = new URLSearchParams(location.search);
@@ -324,6 +327,7 @@
       else if (rest > 0) r = 'Tempo minimo di permanenza in corso';
       else if (!narFine && audio) r = 'Attendi la fine della narrazione';
     }
+    if (SC.guasto) r = 'Salvataggio non riuscito: controllare la connessione a Internet';
     req.textContent = r;
     const fatti = S.slice(0, -1).reduce((a, x, k) => a + (completo(k) ? x.sec : Math.min(st.t[k], x.sec)), 0);
     $('#avz').style.width = (100 * fatti / TOT_SEC).toFixed(2) + '%';
@@ -596,7 +600,9 @@
   /* ───────── rendering ───────── */
   const testa = (s, extra = '') => `<div class="sch-testa an" data-subito><div><div class="mod">${esc(s.mod.id === 'M0' ? 'Introduzione' : s.mod.id === 'TF' ? (PROVA ? 'Prova gratuita' : 'Verifica finale') : (/^(Modulo|Unità|UD)/.test(s.mod.titolo) ? s.mod.titolo : 'Modulo ' + s.mod.id.slice(1) + ' · ' + s.mod.titolo))}</div><h2>${esc(s.tit)}</h2>${s.sott ? `<div class="sott">${esc(s.sott)}</div>` : ''}</div>${s.rif ? `<div class="rif">${esc(s.rif)}</div>` : ''}${extra}</div>`;
   const foto = n => `img/${n}.jpg`;
-  const fondo = n => (!n || n === '-') ? '<div class="foto nofoto"></div>' : `<div class="foto${/^inf_/.test(n) ? ' inf' : ''}" style="background-image:url(${foto(n)})"></div>`;
+  const CREDITI = window.FOTO_CREDITI || {}; // nome dell'immagine → [titolarità e licenza, testo alternativo, inquadratura orizzontale %]
+  const credito = (n, tag) => CREDITI[n] ? `<${tag} class="cred">${esc(CREDITI[n][0])}</${tag}>` : '';
+  const fondo = n => (!n || n === '-') ? '<div class="foto nofoto"></div>' : `<div class="foto${/^inf_/.test(n) ? ' inf' : ''}" style="background-image:url(${foto(n)})${(CREDITI[n] || [])[2] >= 0 ? `;background-position:${CREDITI[n][2]}% 50%` : ''}"></div>${credito(n, 'span')}`;
   const FOTO = (window.FOTO_CORSO && window.FOTO_CORSO.length) ? window.FOTO_CORSO : ['sicurezza', 'sicurezza2', 'sicurezza3', 'hero1', 'chi', 'aziende'];
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const svgISO = c => ISO[c] || '';
@@ -664,7 +670,7 @@
   };
 
   const obiettivoMod = s => { const t = String(s.nar || '').replace(/^(Modulo|Unità|Parte)[^.]*\.\s*/, '').trim(); const f = (t.match(/^[^.]+\./) || [''])[0]; return f.length > 30 && !f.toLowerCase().includes(String(s.sott || '').toLowerCase()) ? f : ''; };
-  const rifMod = s => { const c = {}; s.mod.schermate.forEach(x => String(x.rif || '').split('·').map(r => r.trim().replace(/,\s*(artt?\.|Allegat|Titolo|Capo|Parte|c\.).*$/, '')).filter(r => r.length > 4 && r.length < 60).forEach(r => c[r] = (c[r] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' · '); };
+  const rifMod = s => { const c = {}; s.mod.schermate.forEach(x => String(x.rif || '').split('·').map(r => r.trim().replace(/,\s*(artt?\.|Allegat|Titolo|Capo|Parte|c\.).*$/, '')).filter(r => r.length > 4 && r.length < 60).forEach(r => c[r] = (c[r] || 0) + 1)); return Object.entries(c).filter(([k]) => !Object.keys(c).some(x => x !== k && x.startsWith(k + ':'))).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' · '); };
   const R = {
     grafico: s => `<div class="schermata">${testa(s)}<div class="corpo gr">${s.lead ? `<p class="lead an" data-subito>${esc(s.lead)}</p>` : ''}${GR[s.grafico.tipo](s)}</div></div>`,
     copertina: s => `<div class="schermata full">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
@@ -676,7 +682,7 @@
     guida: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="guida">${s.voci.map(v => `<div class="g an"><div class="cerchio">${ico(v[0])}</div><b>${esc(v[1])}</b><p>${esc(v[2])}</p></div>`).join('')}</div></div></div>`,
     obiettivi: s => `<div class="schermata">${testa(s)}<div class="corpo"><ul class="check">${s.voci.map(v => `<li class="an">${ico('FaCircleCheck')}<span>${esc(v)}</span></li>`).join('')}</ul></div></div>`,
     sintesi: s => `<div class="schermata">${testa(s)}<div class="corpo sintesi-wrap"><ul class="check">${s.voci.map(v => `<li class="an">${ico('FaCircleCheck')}<span>${esc(v)}</span></li>`).join('')}</ul><div class="badge an-s"><div><div><b>${esc(s.mod.id.slice(1))}</b><span>modulo<br>completato</span></div></div></div></div></div>`,
-    testo: s => { const nf = (window.FOTO_SCH && window.FOTO_SCH[`${s.mod.id}-${s.si}`]) || FOTO[(s.mi * 7 + s.si) % FOTO.length]; return `<div class="schermata">${testa(s)}<div class="corpo ${nf === '-' ? 'testo-solo' : 'testo-foto'}">${nf === '-' ? '' : `<figure class="foto-sl an${/^inf_/.test(nf) ? ' inf' : ''}" data-subito><img src="img/${nf}.jpg" alt=""></figure>`}<div class="scroll">${s.lead ? `<p class="lead an">${esc(s.lead)}</p>` : ''}<ul class="punti">${s.punti.map((p, i) => `<li class="an"><span class="n">${i + 1}</span><span>${esc(p)}</span></li>`).join('')}</ul></div></div></div>`; },
+    testo: s => { const nf = (window.FOTO_SCH && window.FOTO_SCH[`${s.mod.id}-${s.si}`]) || FOTO[(s.mi * 7 + s.si) % FOTO.length]; return `<div class="schermata">${testa(s)}<div class="corpo ${nf === '-' ? 'testo-solo' : 'testo-foto'}">${nf === '-' ? '' : `<figure class="foto-sl an${/^inf_/.test(nf) ? ' inf' : ''}" data-subito><img src="img/${nf}.jpg" alt="${esc((CREDITI[nf] || [])[1] || '')}"${(CREDITI[nf] || [])[2] >= 0 ? ` style="object-position:${CREDITI[nf][2]}% 50%"` : ''}>${credito(nf, 'figcaption')}</figure>`}<div class="scroll">${s.lead ? `<p class="lead an">${esc(s.lead)}</p>` : ''}<ul class="punti">${s.punti.map((p, i) => `<li class="an"><span class="n">${i + 1}</span><span>${esc(p)}</span></li>`).join('')}</ul></div></div></div>`; },
     definizioni: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="def-griglia" style="grid-template-columns:repeat(${s.voci.length > 4 ? 3 : 2},1fr)">${s.voci.map((v, i) => `<div class="def an-s" data-i="${i}" role="button" tabindex="0" aria-label="${esc(v[1])}"><div class="in"><div class="fr"><span class="lett">${/^[a-z]{1,2}$/.test(v[0]) ? 'Art. 2 · lett. ' + esc(v[0]) + ')' : esc(v[0])}</span><span class="ter">${esc(v[1])}</span><span class="clic">${ico('FaHandPointer')} Consulta</span></div><div class="re"><div class="ter">${esc(v[1])}</div><p>${esc(v[2])}</p></div></div></div>`).join('')}</div></div></div>`,
     articolo: s => `<div class="schermata">${testa(Object.assign({}, s, { rif: '' }))}<div class="corpo art"><div class="targa an" data-subito><div><div class="num">${esc(s.art)}</div>${s.sott ? `<div class="sott">${esc(s.sott)}</div>` : ''}</div>${s.nota ? `<div class="nota">${esc(s.nota)}</div>` : ''}</div><div class="scroll"><ul class="commi">${s.commi.map(c => `<li class="an"><span class="l">${esc(c[0])}${/^[a-z]/.test(c[0]) && c[0].length < 7 && !/^c\./.test(c[0]) ? ')' : ''}</span><span>${esc(c[1])}</span></li>`).join('')}</ul></div></div></div>`,
     figure: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="fig-griglia ${s.voci.length % 3 === 0 && s.voci.length < 8 ? 'tre' : ''}">${s.voci.map((v, i) => `<button class="fig an-s" data-i="${i}"><span class="cerchio">${ico(v[0])}</span><b>${esc(v[1])}</b></button>`).join('')}</div><div class="dettaglio an" id="det">${ico('FaHandPointer')}<div><b>Selezionare una scheda</b>Per proseguire è necessario consultare tutte le schede.</div></div></div></div>`,
@@ -914,7 +920,8 @@
       const mostraQ = () => {
         const d = dom[i];
         box.innerHTML = pannelloInfo(`<p style="margin-top:auto">Domanda <b style="color:#fff">${i + 1}</b> di ${dom.length}</p>`) + `<div class="dom"><div class="prog"><i style="width:${100 * i / dom.length}%"></i></div><p class="q">${i + 1}. ${esc(d.q)}</p><div class="opz">${d.o.map((o, j) => `<button data-j="${j}"><span class="lt">${L(j).toUpperCase()}</span><span>${esc(o[0])}</span></button>`).join('')}</div></div>`;
-        $$('.opz button', box).forEach(b => b.onclick = () => { risp[i] = +b.dataset.j; i++; i < dom.length ? mostraQ() : esito(); });
+        const vista = Date.now(); // un clic nei primi 400 ms appartiene alla domanda precedente
+        $$('.opz button', box).forEach(b => b.onclick = () => { if (Date.now() - vista < 400) return; risp[i] = +b.dataset.j; i++; i < dom.length ? mostraQ() : esito(); });
       };
       const esito = () => {
         const g = dom.reduce((a, d, k) => a + (risp[k] === d.k), 0), perc = Math.round(100 * g / dom.length), ok = perc >= T.soglia;
@@ -926,7 +933,7 @@
         }
         salva(true); indice(); aggiorna();
         if (ok) return fine(box, perc);
-        box.innerHTML = pannelloInfo() + `<div class="dom"><div class="esito-box ko"><b>${g}/${dom.length} · ${perc}%</b> Test non superato.</div><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">${st.tf.n < T.tentativi ? 'Occorre ripassare i contenuti mediante l\'indice e ripetere il test.' : 'I tentativi disponibili sono stati esauriti: è necessario rivolgersi al responsabile del progetto formativo.'}</p>${st.tf.n < T.tentativi ? '<div><button class="btn prim" id="tf-rip">Ripeti il test</button></div>' : ''}</div>`;
+        box.innerHTML = pannelloInfo() + `<div class="dom"><div class="esito-box ko"><b>${g}/${dom.length} · ${perc}%</b> Test non superato.</div><p style="font-size:calc(2.2*var(--u));color:var(--testo-2)">${st.tf.n < T.tentativi ? 'Occorre ripassare i contenuti mediante l\'indice e ripetere il test.' : 'I tentativi disponibili sono stati esauriti: è necessario rivolgersi al Responsabile del Progetto Formativo (RPF).'}</p>${st.tf.n < T.tentativi ? '<div><button class="btn prim" id="tf-rip">Ripeti il test</button></div>' : ''}</div>`;
         const r = $('#tf-rip', box); if (r) r.onclick = () => testFinale(el);
       };
       mostraQ();
@@ -936,8 +943,8 @@
   const fine = (box, perc) => {
     box.parentNode.classList.remove('tf');
     box.className = 'corpo fine';
-    box.innerHTML = `<div><h2 class="an vis">Corso completato</h2><p class="an vis">Il test finale è stato superato${perc ? ` con il <b>${perc}%</b> di risposte corrette` : ''}. L'esito è registrato dalla piattaforma. L'attestato è rilasciato dal soggetto formatore a conclusione dei controlli su frequenza e verifica finale.</p>${CHIUSURA ? `<p class="an vis">${esc(CHIUSURA)}</p>` : ''}</div>
-      <div class="att an-s vis"><b style="color:var(--petrolio);font-size:calc(2.4*var(--u))">${esc(C.titolo)}</b><span style="color:var(--testo-3);font-size:calc(1.9*var(--u))">${C.ore} ore · ${esc(C.rif)}</span><span style="font-size:calc(1.9*var(--u));color:var(--testo-2)">Responsabile del progetto formativo<br><b>dr. Jonathan D'Eugenio</b></span><img class="timbro" onerror="this.remove()" src="img/timbro.png" alt="Timbro e firma del responsabile del progetto formativo"></div>`;
+    box.innerHTML = `<div><h2 class="an vis">Corso completato</h2><p class="an vis">Il test finale è stato superato${perc ? ` con il <b>${perc}%</b> di risposte corrette` : ''}. ${SC.lms ? "L'esito è registrato dalla piattaforma. L'attestato è rilasciato dal soggetto formatore a conclusione dei controlli su frequenza e verifica finale." : 'Il corso è stato svolto fuori dalla piattaforma: frequenza ed esito non sono registrati.'}</p>${CHIUSURA ? `<p class="an vis">${esc(CHIUSURA)}</p>` : ''}</div>
+      <div class="att an-s vis"><b style="color:var(--petrolio);font-size:calc(2.4*var(--u))">${esc(C.titolo)}</b><span style="color:var(--testo-3);font-size:calc(1.9*var(--u))">${C.ore} ore · ${esc(C.rif)}</span><span style="font-size:calc(1.9*var(--u));color:var(--testo-2)">Responsabile del Progetto Formativo (RPF)<br><b>dr. Jonathan D'Eugenio</b></span></div>`;
     if (SC.lms) { SC.set('cmi.core.lesson_status', 'passed'); SC.commit(); }
   };
 
@@ -952,7 +959,7 @@
   };
   const disegna = () => {
     timersSch.forEach(clearTimeout); timersSch = []; zitto(); obbligo = null; narFine = !audio; narPausa = false; chiudiMicro(); if (VD.aperto) chiudiVideo();
-    const s = S[st.c], vecchia = $('.schermata', palco);
+    const s = S[st.c], vecchia = $('.schermata:not(.esce)', palco);
     const html = (R[s.t] || R.testo)(s);
     const tmp = document.createElement('div'); tmp.innerHTML = html; const nuova = tmp.firstElementChild;
     nuova.classList.add('entra'); if (dir < 0) nuova.classList.add('indietro');
@@ -980,7 +987,7 @@
 
   /* avvio: la narrazione richiede un gesto dell'utente */
   const avvio = document.createElement('div'); avvio.className = 'ov on';
-  avvio.innerHTML = `<div class="box"><h3>${st.c > 0 ? 'Bentornati' : 'Benvenuti'}</h3><p>${st.c > 0 ? 'Il corso riprende dal punto in cui è stato interrotto.' : 'Il corso è accompagnato da una voce narrante, disattivabile in qualsiasi momento mediante il pulsante audio.'}</p><button class="btn prim" id="go">${st.c > 0 ? 'Riprendi il corso' : 'Inizia il corso'}</button></div>`;
+  avvio.innerHTML = `<div class="box"><h3>${st.c > 0 ? 'Bentornati' : 'Benvenuti'}</h3><p>${st.c > 0 ? 'Il corso riprende dal punto in cui è stato interrotto.' : 'Il corso è accompagnato da una voce narrante, disattivabile in qualsiasi momento mediante il pulsante audio.'}</p>${SC.lms || ANTEPRIMA ? '' : '<p><b>Corso aperto fuori dalla piattaforma di apprendimento:</b> accessi, tempi ed esito del test non vengono registrati. Per ottenere l’attestato il corso va seguito dalla piattaforma.</p>'}<button class="btn prim" id="go">${st.c > 0 ? 'Riprendi il corso' : 'Inizia il corso'}</button></div>`;
   document.body.appendChild(avvio);
   $('#go').onclick = () => { avvio.remove(); ultimoInput = Date.now(); disegna(); };
 
@@ -991,5 +998,21 @@
     if (SC.lms) { const s = Math.round((Date.now() - t0) / 1000); SC.set('cmi.core.session_time', `${String(Math.floor(s / 3600)).padStart(4, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`); SC.set('cmi.core.exit', st.tf.ok ? '' : 'suspend'); SC.commit(); SC.fine(); }
   };
   addEventListener('pagehide', chiudi); addEventListener('beforeunload', chiudi);
-  window.ASTRA_EL = ANTEPRIMA ? { S, st, TOT_SEC, vai, anteprima: true } : { anteprima: false, versione: 'rev. 17/12/2026-b' };
+  window.ASTRA_EL = ANTEPRIMA ? { S, st, TOT_SEC, vai, anteprima: true } : { anteprima: false, versione: 'rev. 22/12/2026' };
+  }
+
+  /* un corso può essere seguito in una sola finestra per volta: due finestre aperte insieme registrerebbero
+     due accessi contemporanei e la seconda sovrascriverebbe l'avanzamento della prima */
+  let partito = false;
+  const parti = () => { if (partito) return; partito = true; lettore(); };
+  const giaAperto = () => {
+    document.body.insertAdjacentHTML('beforeend', '<div class="ov on" role="alertdialog" aria-labelledby="doppio-t"><div class="box"><h3 id="doppio-t">Corso già aperto in un’altra finestra</h3><p>Per l’esattezza dei tempi registrati il corso si segue in una sola finestra per volta. Chiudere l’altra finestra, poi premere Riprova.</p><button class="btn prim" id="doppio-r">Riprova</button></div></div>');
+    document.getElementById('doppio-r').onclick = () => location.reload();
+  };
+  if (!window.CORSO || window.CORSO.prova || !navigator.locks || /[?&]anteprima/.test(location.search)) return parti();
+  const chiedi = n => navigator.locks.request('astra-el-' + window.CORSO.id, { ifAvailable: true }, b => {
+    if (b) { try { parti(); } catch (e) { setTimeout(() => { throw e; }); } return new Promise(() => {}); } // il blocco resta attivo fino alla chiusura della pagina
+    if (n > 0) setTimeout(() => chiedi(n - 1), 250); else giaAperto();
+  }).catch(parti);
+  chiedi(6);
 })();
