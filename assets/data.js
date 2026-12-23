@@ -1661,7 +1661,7 @@ window.ASTRA = {
    "id": "PONT",
    "ambito": "sicurezza",
    "tipo": "Specialistico",
-   "titolo": "Addetti al montaggio, smontaggio e trasformazione di ponteggi",
+   "titolo": "Addetti al montaggio, utilizzo e smontaggio di ponteggi (Pi.M.U.S.)",
    "ore": 28,
    "mod": [
     "P"
@@ -2124,6 +2124,91 @@ window.ASTRA = {
      "c": [
       "Strumenti di verifica e valutazione",
       "Simulazione di docenza",
+      "Verifica finale dell'apprendimento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ISO45",
+   "ambito": "sicurezza",
+   "tipo": "Specialistico",
+   "titolo": "Sistema di gestione per la salute e sicurezza sul lavoro UNI EN ISO 45001",
+   "ore": 16,
+   "mod": [
+    "VCS",
+    "P"
+   ],
+   "prezzo": 310,
+   "agg": "—",
+   "rif": "UNI EN ISO 45001:2023 · D.lgs. 81/2008 art. 30",
+   "pres": "Il corso illustra i requisiti della norma UNI EN ISO 45001 e le modalità di implementazione di un sistema di gestione per la salute e sicurezza sul lavoro, con riferimento al modello di organizzazione e gestione dell'art. 30 del D.lgs. 81/2008 e al percorso di certificazione.",
+   "dest": "Responsabili dei sistemi di gestione, RSPP e ASPP, datori di lavoro, dirigenti, consulenti.",
+   "req": "Nessun requisito di accesso.",
+   "obj": [
+    "Interpretare i requisiti della norma",
+    "Collegare il sistema di gestione agli obblighi del D.lgs. 81/2008 e al modello dell'art. 30",
+    "Impostare pianificazione, controllo operativo, indicatori e riesame"
+   ],
+   "moduli": [
+    {
+     "t": "Requisiti della norma",
+     "ore": 8,
+     "c": [
+      "Struttura armonizzata e contesto dell'organizzazione",
+      "Leadership, consultazione e partecipazione dei lavoratori",
+      "Pericoli, rischi e opportunità, requisiti legali, obiettivi"
+     ]
+    },
+    {
+     "t": "Implementazione e miglioramento",
+     "ore": 8,
+     "c": [
+      "Controllo operativo, gestione del cambiamento, appalti ed emergenze",
+      "Valutazione delle prestazioni, audit interni e riesame",
+      "Modello dell'art. 30 e percorso di certificazione",
+      "Verifica finale dell'apprendimento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AUD45",
+   "ambito": "sicurezza",
+   "tipo": "Specialistico",
+   "titolo": "Auditor interno dei sistemi di gestione per la salute e sicurezza sul lavoro",
+   "ore": 16,
+   "mod": [
+    "VCS",
+    "P"
+   ],
+   "prezzo": 290,
+   "agg": "—",
+   "rif": "UNI CEI EN ISO 19011:2026 · UNI EN ISO 45001:2023",
+   "pres": "Il corso forma gli auditor interni dei sistemi di gestione per la salute e sicurezza sul lavoro secondo le linee guida UNI CEI EN ISO 19011, con simulazioni di audit.",
+   "dest": "Personale incaricato degli audit interni, responsabili di sistema, RSPP e ASPP, consulenti.",
+   "req": "Conoscenza dei requisiti della UNI EN ISO 45001.",
+   "obj": [
+    "Pianificare e condurre un audit interno",
+    "Redigere rilievi e rapporti di audit"
+   ],
+   "moduli": [
+    {
+     "t": "Principi e pianificazione dell'audit",
+     "ore": 8,
+     "c": [
+      "Principi dell'attività di audit (UNI CEI EN ISO 19011)",
+      "Programma e piano di audit",
+      "Liste di riscontro"
+     ]
+    },
+    {
+     "t": "Conduzione e rapporto",
+     "ore": 8,
+     "c": [
+      "Raccolta delle evidenze e interviste",
+      "Classificazione dei rilievi e rapporto",
+      "Simulazione di audit",
       "Verifica finale dell'apprendimento"
      ]
     }
