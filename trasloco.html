@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>ASTRA Formazione</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Passaggio dal vecchio indirizzo (dicembre 2026): riceve dal browser del visitatore avanzamenti dei corsi e carrello, poi apre la pagina richiesta.
+   Accetta dati solo se arrivano dal vecchio indirizzo e non sostituisce un avanzamento più lungo. © 2026 dr. Jonathan D'Eugenio */
+(function () {
+  var DA = 'https://jonathandeugenioastra-tech.github.io/', AMMESSE = /^astra-(el|lb|ap)-[\w-]{1,80}$|^astra-(carrello-v1|autore-bozza)$/, vai = '/';
+  var tempo = function (s) { try { return JSON.parse(s).t.reduce(function (a, v) { return a + (parseInt(v, 36) || 0); }, 0); } catch (e) { return -1; } };
+  try {
+    var p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    history.replaceState(null, '', location.pathname);
+    var u = new URL(String(p.v || ''), location.origin + '/');
+    if (u.origin === location.origin) vai = u.pathname + u.search + u.hash;
+    if (document.referrer.indexOf(DA) === 0 && localStorage.getItem('astra-trasloco') !== '1') {
+      Object.keys(p.d || {}).forEach(function (k) {
+        var v = p.d[k], gia = localStorage.getItem(k);
+        if (!AMMESSE.test(k) || typeof v !== 'string') return;
+        if (gia === null || (/^astra-el-/.test(k) && tempo(v) > tempo(gia))) localStorage.setItem(k, v);
+      });
+      localStorage.setItem('astra-trasloco', '1');
+    }
+  } catch (e) { }
+  location.replace(vai);
+})();
+</script></head><body><p><a href="/">ASTRA Formazione</a></p></body></html>

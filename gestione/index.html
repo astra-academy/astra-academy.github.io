@@ -112,7 +112,7 @@ label.ck{display:flex;gap:6px;align-items:center}
       <ol class="mut" style="line-height:1.7">
         <li>Accedi a GitHub con l'account del sito, poi apri <i>Settings → Developer settings → Personal access tokens → Fine-grained tokens</i> e premi <i>Generate new token</i>.</li>
         <li>Nome: «Gestione listino»; scadenza: a scelta (ad esempio 1 anno).</li>
-        <li><i>Repository access</i>: <b>Only select repositories</b> → <b>astra-formazione</b>.</li>
+        <li><i>Resource owner</i>: <b>astra-academy</b>; <i>Repository access</i>: <b>Only select repositories</b> → <b>astra-academy.github.io</b>.</li>
         <li><i>Permissions → Repository permissions → Contents</i>: <b>Read and write</b>. Nessun altro permesso.</li>
         <li>Premi <i>Generate token</i>, copia il codice e incollalo qui sopra. Non condividerlo con nessuno; se lo perdi, revocalo e creane un altro.</li>
       </ol>
@@ -127,7 +127,7 @@ label.ck{display:flex;gap:6px;align-items:center}
 <script>
 (function () {
   'use strict';
-  const REPO = 'jonathandeugenioastra-tech/astra-formazione', FILE = 'assets/listino.js', BR = 'sorgenti';
+  const REPO = 'astra-academy/astra-academy.github.io', FILE = 'assets/listino.js', BR = 'sorgenti';
   const D = window.ASTRA, CORSI = D._tutti || D.corsi, L0 = window.ASTRA_LISTINO || {};
   const AMB = { sicurezza: 'Salute e sicurezza sul lavoro', ambiente: 'Ambiente', energia: 'Energia', haccp: 'Igiene degli alimenti' };
   const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -291,7 +291,7 @@ D.avviso=L.avviso||'';})();
     try {
       const g = await fetch(U + '?ref=' + BR, { headers: H, cache: 'no-store' });
       if (g.status === 401) throw new Error('Token non valido o scaduto.');
-      if (g.status === 403 || g.status === 404) throw new Error('Il token non ha accesso in scrittura al repository astra-formazione (permesso Contents: Read and write).');
+      if (g.status === 403 || g.status === 404) throw new Error('Il token non ha accesso in scrittura al repository astra-academy.github.io (permesso Contents: Read and write).');
       const sha = g.ok ? (await g.json()).sha : undefined;
       const r = await fetch(U, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'Aggiornamento listino e calendario dalla pagina di gestione', content: b64(genera()), branch: BR, sha }) });
       if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error('GitHub ha risposto ' + r.status + (j.message ? ': ' + j.message : '')); }
