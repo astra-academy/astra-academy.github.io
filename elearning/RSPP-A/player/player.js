@@ -608,52 +608,127 @@
   const svgISO = c => ISO[c] || '';
   const coloriLiv = v => v <= 2 ? ['#00A050', 'Basso', 'Rischio accettabile: mantenere le misure e verificarle nel tempo.'] : v <= 4 ? ['#C9A100', 'Medio-basso', 'Interventi da programmare nel medio periodo, con verifiche periodiche.'] : v <= 8 ? ['#E07000', 'Medio-alto', 'Interventi da programmare con urgenza, nel breve periodo.'] : ['#C81F26', 'Alto', 'Interventi immediati: il rischio non è accettabile.'];
 
-/* ───────── grafici dinamici esplorabili (soglie, calcolo, flusso, intervalli) ───────── */
+/* ───────── grafici dinamici esplorabili (soglie, calcolo, flusso, intervalli) ─────────
+     tracciati sottili su immagine attinente all'argomento, etichette dirette, dimensioni calcolate sullo spazio reale (rev. 24/12/2026) */
   const GR = {};
-  const fmtN = (v, d = 1) => Number(v).toLocaleString('it-IT', { maximumFractionDigits: d });
+  const fmtN = (v, d = 1) => Number(v).toLocaleString('it-IT', { maximumFractionDigits: d, useGrouping: 'always' });
+  const cifre = p => (String(p || 1).split('.')[1] || '').length; // decimali richiesti dal passo del cursore
+  const conUnita = u => u ? (u === '%' ? '%' : ' ' + u) : '';
+  const unitaDi = i => { const p = String(i.unita || '').split(' ')[0]; return p.length > 3 && i.nome.includes(p) ? '' : i.unita || ''; }; // l'unità già scritta nel nome della grandezza non si ripete
+  const LUCE = { '#00b050': '#86F2BE', '#00a050': '#86F2BE', '#c9a100': '#FFC861', '#e07000': '#FFB070', '#c81f26': '#FFA596', '#c00000': '#FFA596', '#0f5c6b': '#86F2BE', '#2b7a8a': '#5FE3E8', '#5a9aa6': '#8CCBFF' };
+  const luce = c => LUCE[String(c || '').toLowerCase()] || '#5FE3E8';
+  const pannello = (s, dentro, cl = '') => {
+    const n = (window.FOTO_GRAF || {})[`${s.mod.id}-${s.si}`];
+    return `<div class="gr-pan ${cl}">${n ? `<div class="gr-foto" style="background-image:url(${foto(n)})"></div>` : ''}<div class="gr-in">${dentro}</div>${n ? credito(n, 'span') : ''}</div>`;
+  };
+  const titG = t => `<div class="gr-tit">${esc(t).replace('LEX,8h', 'L<sub>EX,8h</sub>').replace(/CO2/g, 'CO₂')}</div>`;
   /* soglie: cursore lungo una scala con zone normative (es. livelli d'azione) */
   GR.soglie = s => {
-    const g = s.grafico, W = 1000, H = 150, x = v => 40 + (v - g.min) / (g.max - g.min) * (W - 80);
-    const lim = [g.min, ...g.zone.map(z => z.fino), g.max];
-    const fasce = g.zone.map((z, k) => `<rect x="${x(lim[k])}" y="40" width="${Math.max(0, x(Math.min(z.fino, g.max)) - x(lim[k]))}" height="34" rx="6" fill="${z.colore}"/>${(x(Math.min(z.fino, g.max)) - x(lim[k])) >= z.nome.length * 8.5 + 16 ? `<text x="${(x(lim[k]) + x(Math.min(z.fino, g.max))) / 2}" y="62" text-anchor="middle" class="gz">${esc(z.nome)}</text>` : ''}`).join('');
-    const tacche = g.zone.filter(z => z.fino < g.max).map(z => `<line x1="${x(z.fino)}" x2="${x(z.fino)}" y1="30" y2="86" class="gt"/><text x="${x(z.fino)}" y="104" text-anchor="middle" class="gv">${fmtN(z.fino)} ${esc(g.unita)}</text>`).join('');
-    return `<div class="gr-box"><svg viewBox="0 0 ${W} ${H}" class="gr-svg" role="img" aria-label="${esc(g.titolo || s.tit)}">${fasce}${tacche}<g id="gr-cur"><line x1="0" x2="0" y1="22" y2="92" class="gc"/><circle cx="0" cy="22" r="9" class="gcc"/></g></svg>
-      <label class="gr-sl"><span>${esc(g.variabile)}</span><input type="range" id="gr-in" min="${g.min}" max="${g.max}" step="${g.passo || 1}" value="${g.iniziale ?? g.min}"><b id="gr-val"></b></label>
-      <div class="gr-esito" id="gr-esito"></div><div class="gr-avanz" id="gr-avanz"></div></div>`;
+    const g = s.grafico, n = g.zone.length, p = v => 100 * (v - g.min) / (g.max - g.min), lim = [g.min, ...g.zone.map(z => Math.min(z.fino, g.max))], D = cifre(g.passo), u = conUnita(g.unita);
+    let prec = -100;
+    const tratti = g.zone.map((z, k) => `<i class="gs-tr${k === n - 1 ? ' fine' : ''}" style="left:${p(lim[k]).toFixed(2)}%;width:${(p(lim[k + 1]) - p(lim[k])).toFixed(2)}%;--c:${luce(z.colore)}"></i>`).join('');
+    const nodi = g.zone.slice(0, -1).map(z => { const x = p(z.fino), alto = x - prec < 22; prec = alto ? -100 : x; return `<b class="gs-no" style="left:${x.toFixed(2)}%"></b><span class="gs-vl${alto ? ' alto' : ''}" style="left:${x.toFixed(2)}%">${fmtN(z.fino, Math.max(D, 1))}${esc(u)}</span>`; }).join('');
+    const rami = g.zone.map((z, k) => { const a = (p(lim[k]) + p(lim[k + 1])) / 2, b = 100 * (k + .5) / n; return `<path data-k="${k}" d="M${a.toFixed(2)} 0V48C${a.toFixed(2)} 84 ${b.toFixed(2)} 62 ${b.toFixed(2)} 100" style="--c:${luce(z.colore)}"/>`; }).join('');
+    return pannello(s, `${titG(g.variabile)}
+      <div class="gs-asse" id="gs-asse">${tratti}${nodi}<input type="range" id="gr-in" min="${g.min}" max="${g.max}" step="${g.passo || 1}" value="${g.iniziale ?? g.min}" aria-label="${esc(g.variabile)}"><output class="gs-val" id="gr-val" for="gr-in"></output></div>
+      <svg class="gs-rami" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${rami}</svg>
+      <div class="gs-zone" style="--n:${n}">${g.zone.map((z, k) => `<div class="gs-z" data-k="${k}" style="--c:${luce(z.colore)}"><b>${esc(z.nome)}</b><p>${esc(z.testo)}</p></div>`).join('')}</div>
+      <div class="gr-avanz" id="gr-avanz"></div><div class="gr-voce" id="gr-esito" aria-live="polite"></div>`, 'g-soglie');
   };
+  /* calcolo: dati a sinistra, risultato disegnato a destra. La forma dipende dai dati del calcolo: contributi → punti su linea;
+     due grandezze omogenee → linea di confronto; percentuale → arco sottile; altri casi → andamento al variare dell'ultimo dato modificato */
+  const formaCalcolo = g => g.risultati ? (g.quote ? 'quote' : g.risultati.length === 2 && !g.risultati.some(r => r.unita) ? 'confronto' : 'arco') : g.unita === '%' ? 'arco' : 'andamento';
   GR.calcolo = s => {
-    const g = s.grafico;
-    return `<div class="gr-box"><div class="gr-formula">${esc(g.formula_testo)}</div>${g.ingressi.map(i => `<label class="gr-sl"><span>${esc(i.nome)}</span><input type="range" data-id="${i.id}" min="${i.min}" max="${i.max}" step="${i.passo || 1}" value="${i.val}"><b data-v="${i.id}"></b></label>`).join('')}
-      ${g.risultati ? `<div class="gr-multi">${g.risultati.map((r, k) => `<div class="gr-ris"><span>${esc(r.nome)}</span><b data-out="${k}"></b></div>`).join('')}</div><div class="gr-quote" id="gr-quote"></div>` : `<div class="gr-ris"><span>${esc(g.risultato)}</span><b id="gr-out"></b></div>`}<div class="gr-barra"><div id="gr-bar"></div>${g.limite ? `<i style="left:${100 * g.limite / g.scala}%"></i><em style="left:${100 * g.limite / g.scala}%">${esc(g.limite_testo || 'limite')} ${fmtN(g.limite)}</em>` : ''}</div><div class="gr-esito" id="gr-esito"></div><div class="gr-avanz" id="gr-avanz"></div></div>`;
+    const g = s.grafico, f = formaCalcolo(g), u = r => r.unita || g.unita || '', R = g.risultati || [], tu = (t, x) => t + (x ? ` (${x})` : '');
+    const numero = (r, k) => `<div class="gr-ris"><span>${esc(r.nome)}</span><b data-out="${k}"></b></div>`;
+    const visto = f === 'quote' ? `<div class="gr-multi">${R.map(numero).join('')}</div><div class="gr-tit" id="gr-parti"></div><div class="gr-quote" id="gr-quote">${g.quote.map(q => `<div class="gq"><span>${esc(q.nome)}</span><b></b><i><u></u></i></div>`).join('')}</div>`
+      : `${titG(f === 'andamento' ? tu(g.risultato, g.unita) : f === 'confronto' ? tu('Valori a confronto', g.unita) : R.length ? R[0].nome : g.risultato)}<div class="gr-dis" id="gr-dis"></div>${f === 'arco' && R.length > 1 ? `<div class="gr-multi uno">${numero(R[1], 1)}</div>` : ''}`;
+    return `<div class="gc${g.ingressi.length < 4 ? ' pochi' : ''}"><div class="gc-dati"><div class="gr-formula">${esc(g.formula_testo)}</div>${g.ingressi.map(i => `<label class="gr-sl"><span>${esc(i.nome)}</span><b data-v="${i.id}"></b><input type="range" data-id="${i.id}" min="${i.min}" max="${i.max}" step="${i.passo || 1}" value="${i.val}"></label>`).join('')}<div class="gr-esito" id="gr-esito"></div><div class="gr-avanz" id="gr-avanz"></div></div>
+      ${pannello(s, `${visto}<div class="gr-voce" id="gr-out" aria-live="polite"></div>`, 'g-calcolo g-' + f)}</div>`;
   };
-  GR.flusso = s => `<div class="gr-box"><ol class="gr-flusso">${s.grafico.passi.map((p, k) => `<li><button class="gr-nodo" data-k="${k}"><span class="n">${k + 1}</span><b>${esc(p.nome)}</b>${p.tempo ? `<em>${esc(p.tempo)}</em>` : ''}</button></li>`).join('')}</ol><div class="gr-dett" id="gr-dett">Selezionare ciascuna fase per visualizzarne il contenuto.</div><div class="gr-avanz" id="gr-avanz"></div></div>`;
+  GR.flusso = s => pannello(s, `<ol class="gr-flusso" style="--n:${s.grafico.passi.length}">${s.grafico.passi.map((p, k) => `<li><button class="gr-nodo" data-k="${k}"><span class="n">${k + 1}</span><b>${esc(p.nome)}</b>${p.tempo ? `<em>${esc(p.tempo)}</em>` : ''}</button></li>`).join('')}</ol><div class="gr-dett" id="gr-dett" aria-live="polite">Selezionare ciascuna fase per visualizzarne il contenuto.</div><div class="gr-avanz" id="gr-avanz"></div>`, 'g-flusso');
   GR.intervalli = s => {
-    const g = s.grafico, W = 1000, r = 32, H = 30 + g.voci.length * r, x0 = 330, x = v => x0 + v / g.max * (W - x0 - 40);
-    const ticks = [...Array(g.tacche + 1)].map((_, k) => g.max * k / g.tacche);
-    return `<div class="gr-box"><svg viewBox="0 0 ${W} ${H + 24}" class="gr-svg">${ticks.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="10" y2="${H}" class="gg"/><text x="${x(t)}" y="${H + 18}" text-anchor="middle" class="gv">${fmtN(t)}</text>`).join('')}
-      ${g.voci.map((v, k) => `<g class="gr-iv" data-k="${k}" tabindex="0" role="button"><text x="${x0 - 14}" y="${30 + k * r}" text-anchor="end" class="gl">${esc(v.nome)}</text><line x1="${x(v.da)}" x2="${x(v.a)}" y1="${26 + k * r}" y2="${26 + k * r}" class="gi" stroke="${v.colore || '#0f5c6b'}"/><circle cx="${x(v.da)}" cy="${26 + k * r}" r="7" fill="${v.colore || '#0f5c6b'}"/><circle cx="${x(v.a)}" cy="${26 + k * r}" r="7" fill="${v.colore || '#0f5c6b'}"/></g>`).join('')}</svg>
-      <div class="gr-asse">${esc(g.unita)}</div><div class="gr-dett" id="gr-dett">Selezionare ciascuna voce per visualizzarne il dettaglio.</div><div class="gr-avanz" id="gr-avanz"></div></div>`;
+    const g = s.grafico, p = v => (100 * v / g.max).toFixed(2), T = [...Array(g.tacche + 1)].map((_, k) => g.max * k / g.tacche);
+    return pannello(s, `${titG(g.unita)}<div class="gi" style="--n:${g.voci.length}">${g.voci.map((v, k) => `<div class="gr-iv" data-k="${k}" tabindex="0" role="button" style="--c:${luce(v.colore)};--da:${p(v.da)}%;--a:${p(v.a)}%"><span class="gi-n">${esc(v.nome)}</span><span class="gi-l">${T.map(t => `<u style="left:${p(t)}%"></u>`).join('')}<i></i><b class="da">${fmtN(v.da)}</b><b class="a">${fmtN(v.a)}</b></span></div>`).join('')}<div class="gi-asse" aria-hidden="true"><span></span><span class="gi-l">${T.map((t, k) => `<u class="${k % 2 ? 'disp' : ''}" style="left:${p(t)}%">${fmtN(t)}</u>`).join('')}</span></div></div>
+      <div class="gr-dett" id="gr-dett" aria-live="polite">Selezionare ciascuna voce per visualizzarne il dettaglio.</div><div class="gr-avanz" id="gr-avanz"></div>`, 'g-intervalli');
   };
+
+  /* disegno dei risultati: le misure sono quelle reali del riquadro, così i testi restano leggibili a ogni formato */
+  const DIS = (() => {
+    let nid = 0;
+    const MENTA = '#86F2BE', CORALLO = '#FFA596', AZZURRO = '#8CCBFF', AMBRA = '#FFC861';
+    const tx = (x, y, t, c, a = 'middle', col = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${c}"${col ? ` style="fill:${col}"` : ''}>${esc(t)}</text>`;
+    const nodo = (x, y, c, r = 7) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r * 2.5}" fill="${c}" opacity=".16"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r * 1.65}" fill="${c}" opacity=".26"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/>`;
+    const svg = (W, H, h) => `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${h}</svg>`;
+    const tra = (v, a, b) => Math.max(a, Math.min(b, v));
+    return {
+      /* andamento del risultato al variare di un dato, con gli altri fermi */
+      andamento(el, g, f, v, j) {
+        const W = el.clientWidth, H = el.clientHeight; if (W < 80 || H < 80) return;
+        const i = g.ingressi[j], r = f(...v), D = g.scala <= 10 ? 2 : 1, F = tra(W / 27, 13, 25), G = F * 1.35, id = 'gd' + (++nid), sup = !!g.limite && r > g.limite;
+        const curvaV = [...Array(121)].map((_, k) => { const w = v.slice(); w[j] = i.min + (i.max - i.min) * k / 120; return [w[j], f(...w)]; }).filter(p => isFinite(p[1]));
+        const m = { l: 10, r: 10, t: G * 1.5, b: F * 3.1 }, ym = Math.max(g.scala, r / .86, Math.min(g.scala * 2.5, Math.max(...curvaV.map(p => p[1])) * 1.04)), yb = H - m.b;
+        const X = a => m.l + (a - i.min) / (i.max - i.min) * (W - m.l - m.r), Y = b => yb - b / ym * (yb - m.t), P = curvaV.map(p => `${X(p[0]).toFixed(1)} ${tra(Y(p[1]), -900, yb).toFixed(1)}`);
+        const linea = 'M' + P.join('L'), area = `${linea}L${P[P.length - 1].split(' ')[0]} ${yb}L${P[0].split(' ')[0]} ${yb}Z`, yL = g.limite ? tra(Y(g.limite), m.t * .3, yb) : 0, x = X(v[j]), y = Y(r), c = sup ? CORALLO : MENTA;
+        const strato = (n, col, y0, y1) => `<clipPath id="${id}${n}"><rect x="0" y="${y0.toFixed(1)}" width="${W}" height="${Math.max(0, y1 - y0).toFixed(1)}"/></clipPath><linearGradient id="${id}g${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".42"/><stop offset="1" stop-color="${col}" stop-opacity=".04"/></linearGradient><g clip-path="url(#${id}${n})"><path d="${area}" fill="url(#${id}g${n})"/><path d="${linea}" class="dl" stroke="${col}"/></g>`;
+        const tv = fmtN(r, D), lv = tv.length * G * .6, tl = g.limite ? (/\d/.test(g.limite_testo || '') ? g.limite_testo : `${g.limite_testo || 'limite'} ${fmtN(g.limite)}`) : '', ll = tl.length * F * .6;
+        const punti = P.map(q => q.split(' ').map(Number)), tocca = (p, q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1], curva = q => punti.filter(p => p[0] > q[0] - 4 && p[0] < q[2] + 4 && p[1] > q[1] - 3 && p[1] < q[3] + 3).length, fuori = q => q[0] < 0 || q[2] > W || q[1] < 0 || q[3] > yb - 2;
+        const segno = [x - F * .9, y - F * .9, x + F * .9, y + F * .9], o = F * 1.5, vc = tra(x, lv / 2 + 4, W - lv / 2 - 4);
+        // etichette del limite e del valore: fra le posizioni possibili si sceglie la coppia che non tocca linee, segni e altre scritte
+        const PL = g.limite ? [[0, -1], [1, -1], [.5, -1], [.25, -1], [.75, -1], [0, 1], [1, 1], [.5, 1]].map(([h, w]) => { const x0 = m.l + h * (W - m.l - m.r - ll), y0 = yL + (w < 0 ? -F * .45 : F * 1.25); return { x: x0, y: y0, q: [x0, y0 - F * .95, x0 + ll, y0 + F * .25] }; }).map(c => ({ ...c, v: curva(c.q) + (fuori(c.q) ? 400 : 0) + (tocca(c.q, segno) ? 200 : 0) + (c.q[1] > yL ? 2 : 0) })) : [{ q: null, v: 0 }];
+        const PV = [[vc, y - F * 1.45], [vc, y + F * 1.45 + G * .72], [x + o + lv / 2, y + G * .36], [x - o - lv / 2, y + G * .36], [x + o + lv / 2, y - G * .7], [x - o - lv / 2, y - G * .7], [x + o + lv / 2, y + G * 1.3], [x - o - lv / 2, y + G * 1.3], [x - o * 1.2 - lv / 2, y - G * 1.8], [x + o * 1.2 + lv / 2, y - G * 1.8], [vc, y - F * 3.2]].map(([cx, by]) => ({ x: cx, y: by, q: [cx - lv / 2 - 4, by - G * .78, cx + lv / 2 + 4, by + G * .14] })).map(c => ({ ...c, v: curva(c.q) * 3 + (fuori(c.q) ? 900 : 0) + (g.limite && c.q[1] < yL + 3 && c.q[3] > yL - 3 ? 120 : 0) }));
+        let L = PL[0], V = PV[0], mn = Infinity; PL.forEach(a => PV.forEach((c, k) => { const t = a.v + c.v + k * .5 + (a.q && tocca(a.q, c.q) ? 5000 : 0); if (t < mn) { mn = t; L = a; V = c; } }));
+        const xa = fmtN(v[j], cifre(i.passo)), ea = fmtN(i.min, 2), eb = fmtN(i.max, 2), la = q => q.length * F * .58, vicino = x - m.l < la(ea) + la(xa) / 2 + 10 || W - m.r - x < la(eb) + la(xa) / 2 + 10;
+        el.innerHTML = svg(W, H, `${g.limite ? strato('a', MENTA, yL, H) + strato('b', CORALLO, -10, yL) + `<line x1="${m.l}" x2="${W - m.r}" y1="${yL.toFixed(1)}" y2="${yL.toFixed(1)}" class="dt"/>` + tx(L.x, L.y, tl, 'dr', 'start') : strato('a', MENTA, -10, H)}
+          <line x1="${m.l}" x2="${W - m.r}" y1="${yb}" y2="${yb}" class="da"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y.toFixed(1)}" y2="${yb}" class="dg"/>${nodo(x, y, c, F * .5)}${tx(V.x, V.y, tv, 'dv', 'middle', c)}
+          ${tx(m.l, yb + F * 1.25, ea, 'ds', 'start')}${tx(W - m.r, yb + F * 1.25, eb, 'ds', 'end')}${vicino ? '' : tx(x, yb + F * 1.25, xa, 'db')}${tx(W / 2, yb + F * 2.6, i.nome + (unitaDi(i) ? ', ' + unitaDi(i) : ''), 'ds')}`);
+        el.style.setProperty('--dF', F.toFixed(1) + 'px'); el.style.setProperty('--dG', G.toFixed(1) + 'px');
+      },
+      /* arco sottile per le percentuali */
+      arco(el, v, testo) {
+        const W = el.clientWidth, H = el.clientHeight; if (W < 80 || H < 80) return;
+        const F = tra(W / 27, 13, 25), R = Math.min(W * .4, H * .5) - F, cx = W / 2, cy = H * .54, a0 = 135, da = 270, q = tra(v / 100, 0, 1), pt = a => [cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)];
+        const tr = (a, b) => { const p = pt(a), z = pt(b); return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${R.toFixed(1)} ${R.toFixed(1)} 0 ${b - a > 180 ? 1 : 0} 1 ${z[0].toFixed(1)} ${z[1].toFixed(1)}`; }, fin = pt(a0 + da * q), id = 'gd' + (++nid);
+        el.innerHTML = svg(W, H, `<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#5FE3E8"/><stop offset="1" stop-color="${MENTA}"/></linearGradient><path d="${tr(a0, a0 + da)}" class="dk"/>${q > .004 ? `<path d="${tr(a0, a0 + da * q)}" class="dc" stroke="url(#${id})"/>` : ''}${nodo(fin[0], fin[1], MENTA, F * .56)}${tx(cx, cy + R * .16, testo, 'dn')}${tx(pt(a0)[0], pt(a0)[1] + F * 1.8, '0%', 'ds')}${tx(pt(a0 + da)[0], pt(a0 + da)[1] + F * 1.8, '100%', 'ds')}`);
+        el.style.setProperty('--dF', F.toFixed(1) + 'px'); el.style.setProperty('--dN', (R * .44).toFixed(1) + 'px');
+      },
+      /* due grandezze omogenee: linea di confronto */
+      confronto(el, R, V, unita) {
+        const W = el.clientWidth, H = el.clientHeight; if (W < 80 || H < 80) return;
+        const F = tra(W / 27, 13, 24), G = F * 1.35, x1 = W * .27, x2 = W * .73, t = G * 1.1, b = H - F * 3.4, mx = Math.max(...V, 1e-6) * 1.04, Y = v => b - v / mx * (b - t), y = V.map(Y), id = 'gd' + (++nid), C = [AZZURRO, AMBRA];
+        const righe = n => { const p = String(n).split(' '); if (p.length < 2) return [n]; const l = Math.ceil(p.length / 2); return [p.slice(0, l).join(' '), p.slice(l).join(' ')]; };
+        el.innerHTML = svg(W, H, `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" x2="${x2}" y1="0" y2="0"><stop offset="0" stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient>${[x1, x2].map(x => `<line x1="${x}" x2="${x}" y1="${t * .6}" y2="${b}" class="da"/>`).join('')}<line x1="${x1}" x2="${x2}" y1="${y[0].toFixed(1)}" y2="${y[1].toFixed(1)}" class="dl" stroke="url(#${id})"/>
+          ${[x1, x2].map((x, k) => nodo(x, y[k], C[k], F * .5) + tx(x + (k ? 1 : -1) * F * 1.6, y[k] + G * .35, fmtN(V[k], 1), 'dv', k ? 'start' : 'end', C[k]) + righe(R[k].nome).map((q, n) => tx(x, b + F * (1.4 + n * 1.25), q, 'ds')).join('')).join('')}`);
+        el.style.setProperty('--dF', F.toFixed(1) + 'px'); el.style.setProperty('--dG', G.toFixed(1) + 'px');
+      }
+    };
+  })();
   const BG = {
     soglie: (s, el) => {
-      const g = s.grafico, inp = $('#gr-in', el), W = 1000, x = v => 40 + (v - g.min) / (g.max - g.min) * (W - 80), viste = new Set();
-      const up = () => { const v = +inp.value, k = g.zone.findIndex(z => v <= z.fino), z = g.zone[k < 0 ? g.zone.length - 1 : k]; viste.add(z.nome);
-        $('#gr-cur', el).setAttribute('transform', `translate(${x(v)},0)`); $('#gr-val', el).textContent = fmtN(v) + ' ' + g.unita;
-        $('#gr-esito', el).innerHTML = `<b style="color:${z.colore}">${esc(z.nome)}</b> · ${esc(z.testo)}`;
+      const g = s.grafico, inp = $('#gr-in', el), val = $('#gr-val', el), asse = $('#gs-asse', el), D = cifre(g.passo), u = conUnita(g.unita), viste = new Set();
+      const up = () => { const v = +inp.value, t = g.zone.findIndex(z => v <= z.fino), k = t < 0 ? g.zone.length - 1 : t, z = g.zone[k], q = (v - g.min) / (g.max - g.min), nuova = asse.dataset.k !== String(k); viste.add(z.nome); asse.dataset.k = k;
+        asse.style.setProperty('--x', (100 * q).toFixed(2) + '%'); asse.style.setProperty('--q', q.toFixed(4)); asse.style.setProperty('--c', luce(z.colore)); val.textContent = fmtN(v, D) + u; inp.setAttribute('aria-valuetext', fmtN(v, D) + u + ', ' + z.nome);
+        $$('.gs-z', el).forEach((x, n) => { x.classList.toggle('att', n === k); if (n === k) x.classList.add('vista'); }); $$('.gs-rami path', el).forEach((x, n) => x.classList.toggle('att', n === k));
+        if (nuova) $('#gr-esito', el).textContent = z.nome + '. ' + z.testo;
         $('#gr-avanz', el).textContent = `Zone esplorate: ${viste.size} / ${g.zone.length}`; aggiorna(); };
       inp.oninput = up; up(); obbligo = { fatto: () => viste.size >= g.zone.length, testo: 'Spostare il cursore in tutte le zone del grafico' };
     },
     calcolo: (s, el) => {
-      const g = s.grafico, ids = g.ingressi.map(i => i.id), fn = x => new Function(...ids, 'return (' + x + ');'), f = fn(g.formula || (g.risultati ? g.risultati[0].formula : '0')); let mosse = 0;
-      const FR = (g.risultati || []).map(r => fn(r.formula)), QF = (g.quote || []).map(q => [q.nome, fn(q.formula)]);
-      const up = (conta) => { const v = g.ingressi.map(i => +$(`input[data-id="${i.id}"]`, el).value); g.ingressi.forEach((i, k) => $(`[data-v="${i.id}"]`, el).textContent = fmtN(v[k], 2) + ' ' + (i.unita || ''));
-        if (g.risultati) { g.risultati.forEach((rr, k) => { $(`[data-out="${k}"]`, el).textContent = Number(FR[k](...v)).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' ' + (rr.unita || g.unita || ''); });
-          if (g.quote) { const q = g.quote.map(x => [x.nome, QF.find(y => y[0] === x.nome)[1](...v)]), tot = q.reduce((a, b) => a + b[1], 0) || 1; $('#gr-quote', el).innerHTML = q.map(x => `<div><span>${esc(x[0])}</span><i style="width:${(100 * x[1] / tot).toFixed(1)}%"></i><b>${fmtN(x[1], 1)} ${esc(g.unita || '')}</b></div>`).join(''); } }
-        const r = f(...v); if (!g.risultati) $('#gr-out', el).textContent = fmtN(r, 1) + ' ' + (g.unita || ''); const pc = Math.min(100, 100 * r / g.scala), sup = g.limite && r > g.limite;
-        const bar = $('#gr-bar', el); bar.style.width = pc + '%'; bar.classList.toggle('sup', !!sup);
-        $('#gr-esito', el).textContent = g.limite ? (sup ? (g.testo_sup || 'Valore superiore al limite') : (g.testo_ok || 'Valore entro il limite')) : '';
-        if (conta) mosse++; $('#gr-avanz', el).textContent = `Simulazioni eseguite: ${Math.min(mosse, 3)} / 3`; aggiorna(); };
-      $$('input', el).forEach(i => { i.oninput = () => up(false); i.onchange = () => up(true); }); up(false);
+      const g = s.grafico, forma = formaCalcolo(g), ids = g.ingressi.map(i => i.id), fn = x => new Function(...ids, 'return (' + x + ');'), f = fn(g.formula || (g.risultati ? g.risultati[0].formula : '0')); let mosse = 0, asse = g.ingressi.length - 1;
+      const FR = (g.risultati || []).map(r => fn(r.formula)), QF = (g.quote || []).map(q => fn(q.formula)), dis = $('#gr-dis', el), un = r => conUnita(r.unita || g.unita), num = (x, u) => { const d = u === 'kWh' ? 0 : u === 'kg CO₂e' ? 3 : 1; return Number(x).toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }); };
+      const valori = () => g.ingressi.map(i => +$(`input[data-id="${i.id}"]`, el).value);
+      const traccia = v => { if (forma === 'andamento') DIS.andamento(dis, g, f, v, asse); else if (forma === 'confronto') DIS.confronto(dis, g.risultati, FR.map(x => x(...v)), g.unita); else if (forma === 'arco') { const r = g.risultati ? FR[0](...v) : f(...v); DIS.arco(dis, r, fmtN(r, 1) + '%'); } };
+      const up = conta => { const v = valori(); g.ingressi.forEach((i, k) => { $(`[data-v="${i.id}"]`, el).textContent = fmtN(v[k], 2) + conUnita(unitaDi(i)); $(`input[data-id="${i.id}"]`, el).style.setProperty('--q', ((v[k] - i.min) / (i.max - i.min)).toFixed(4)); });
+        (g.risultati || []).forEach((r, k) => { const o = $(`[data-out="${k}"]`, el); if (o) o.textContent = num(FR[k](...v), r.unita || g.unita) + un(r); });
+        if (forma === 'quote') { const q = QF.map(x => x(...v)), tot = q.reduce((a, b) => a + b, 0), parti = Math.abs(tot - FR[0](...v)) < 1e-6 * Math.max(1, tot), mx = parti ? tot || 1 : Math.max(...q, 1e-9); // contributi al totale oppure metodi alternativi
+          $('#gr-parti', el).textContent = `${parti ? 'Ripartizione del totale' : 'Valori a confronto'}${g.unita ? ` (${g.unita})` : ''}`;
+          $$('.gq', el).forEach((x, k) => { x.style.setProperty('--q', Math.max(0, Math.min(1, q[k] / mx)).toFixed(4)); $('b', x).innerHTML = `${esc(num(q[k], g.unita))}${parti && tot ? `<small>${fmtN(100 * q[k] / tot, 0)}%</small>` : ''}`; }); }
+        const r = f(...v), sup = !!g.limite && r > g.limite; traccia(v);
+        const es = $('#gr-esito', el); es.textContent = g.limite ? (sup ? (g.testo_sup || 'Valore superiore al limite') : (g.testo_ok || 'Valore entro il limite')) : ''; es.classList.toggle('sup', sup);
+        if (conta) { mosse++; $('#gr-out', el).textContent = g.risultati ? g.risultati.map((x, k) => `${x.nome}: ${num(FR[k](...v), x.unita || g.unita)}${un(x)}`).join('; ') : `${g.risultato}: ${fmtN(r, g.scala <= 10 ? 2 : 1)}${conUnita(g.unita)}`; }
+        $('#gr-avanz', el).textContent = `Simulazioni eseguite: ${Math.min(mosse, 3)} / 3`; aggiorna(); };
+      $$('input', el).forEach((i, k) => { i.oninput = () => { asse = k; up(false); }; i.onchange = () => { asse = k; up(true); }; }); up(false);
+      if (dis) { const rid = () => traccia(valori()); if (window.ResizeObserver) new ResizeObserver(rid).observe(dis); else addEventListener('resize', rid); }
       obbligo = { fatto: () => mosse >= 3, testo: 'Eseguire almeno tre simulazioni modificando i valori' };
     },
     flusso: (s, el) => { const viste = new Set(), p = s.grafico.passi;
@@ -662,11 +737,18 @@
       $('#gr-avanz', el).textContent = `Fasi consultate: 0 / ${p.length}`; obbligo = { fatto: () => viste.size >= p.length, testo: 'Consultare tutte le fasi del diagramma' };
     },
     intervalli: (s, el) => { const viste = new Set(), v = s.grafico.voci;
-      $$('.gr-iv', el).forEach(g => { const apri = () => { const k = +g.dataset.k; viste.add(k); $$('.gr-iv', el).forEach(x => x.classList.toggle('att', x === g));
+      $$('.gr-iv', el).forEach(g => { const apri = () => { const k = +g.dataset.k; viste.add(k); $$('.gr-iv', el).forEach(x => x.classList.toggle('att', x === g)); g.classList.add('vista');
         $('#gr-dett', el).innerHTML = `<b>${esc(v[k].nome)}</b>: ${fmtN(v[k].da)}–${fmtN(v[k].a)} ${esc(s.grafico.unita_breve || '')}<br>${esc(v[k].testo)}`; $('#gr-avanz', el).textContent = `Voci consultate: ${viste.size} / ${v.length}`; aggiorna(); };
         g.onclick = apri; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } }; });
       $('#gr-avanz', el).textContent = `Voci consultate: 0 / ${v.length}`; obbligo = { fatto: () => viste.size >= v.length, testo: 'Consultare tutte le voci del grafico' };
     }
+  };
+
+  /* piramide: la fascia più alta è l'evento più grave e più raro; etichette a lato, mai sopra il disegno */
+  const piramide = v => {
+    const n = v.length, W = 300, h = 100, q = 13, H = n * h + (n - 1) * q, C = [['#B51B22', '#E0555A'], ['#D24A1B', '#F08B45'], ['#CF8F0C', '#F0BE4A'], ['#1E7448', '#4FAF7C']], m = y => 6 + y / H * 136, X = x => x.toFixed(1);
+    const fette = v.map((_, k) => { const a = k * (h + q) + 6, b = k * (h + q) + h - 6; return `<g class="an"><path d="${k ? `M${X(150 - m(a))} ${a}H${X(150 + m(a))}` : `M150 ${a}`}L${X(150 + m(b))} ${b}H${X(150 - m(b))}Z" fill="url(#pi${k})" stroke="url(#pi${k})"/></g>`; }).join('');
+    return `<div class="pira"><div class="pi-d"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs>${C.map((c, k) => `<linearGradient id="pi${k}" gradientUnits="userSpaceOnUse" x1="20" x2="280" y1="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join('')}</defs>${fette}</svg></div><ol style="--n:${n}">${v.map((l, k) => `<li class="an" style="--f:${((150 - m(k * (h + q) + h / 2)) / W).toFixed(4)};--c:${C[k][0]}">${esc(l)}</li>`).join('')}</ol></div>`;
   };
 
   const obiettivoMod = s => { const t = String(s.nar || '').replace(/^(Modulo|Unità|Parte)[^.]*\.\s*/, '').trim(); const f = (t.match(/^[^.]+\./) || [''])[0]; return f.length > 30 && !f.toLowerCase().includes(String(s.sott || '').toLowerCase()) ? f : ''; };
@@ -686,12 +768,12 @@
     definizioni: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="def-griglia" style="grid-template-columns:repeat(${s.voci.length > 4 ? 3 : 2},1fr)">${s.voci.map((v, i) => `<div class="def an-s" data-i="${i}" role="button" tabindex="0" aria-label="${esc(v[1])}"><div class="in"><div class="fr"><span class="lett">${/^[a-z]{1,2}$/.test(v[0]) ? 'Art. 2 · lett. ' + esc(v[0]) + ')' : esc(v[0])}</span><span class="ter">${esc(v[1])}</span><span class="clic">${ico('FaHandPointer')} Consulta</span></div><div class="re"><div class="ter">${esc(v[1])}</div><p>${esc(v[2])}</p></div></div></div>`).join('')}</div></div></div>`,
     articolo: s => `<div class="schermata">${testa(Object.assign({}, s, { rif: '' }))}<div class="corpo art"><div class="targa an" data-subito><div><div class="num">${esc(s.art)}</div>${s.sott ? `<div class="sott">${esc(s.sott)}</div>` : ''}</div>${s.nota ? `<div class="nota">${esc(s.nota)}</div>` : ''}</div><div class="scroll"><ul class="commi">${s.commi.map(c => `<li class="an"><span class="l">${esc(c[0])}${/^[a-z]/.test(c[0]) && c[0].length < 7 && !/^c\./.test(c[0]) ? ')' : ''}</span><span>${esc(c[1])}</span></li>`).join('')}</ul></div></div></div>`,
     figure: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="fig-griglia ${s.voci.length % 3 === 0 && s.voci.length < 8 ? 'tre' : ''}">${s.voci.map((v, i) => `<button class="fig an-s" data-i="${i}"><span class="cerchio">${ico(v[0])}</span><b>${esc(v[1])}</b></button>`).join('')}</div><div class="dettaglio an" id="det">${ico('FaHandPointer')}<div><b>Selezionare una scheda</b>Per proseguire è necessario consultare tutte le schede.</div></div></div></div>`,
-    gerarchia: s => `<div class="schermata">${testa(s)}<div class="corpo ger-lato"><div class="ger">${s.voci.map((v, i) => { const w = 100 - i * 11, col = ['#00703b', '#2E8B57', '#1F5FA8', '#C77700', '#C81F26'][i]; return `<div class="liv an" style="width:${w}%;background:${col}"><span>${i + 1}. ${esc(v)}</span><span>${['massima efficacia', '', '', '', 'ultima barriera'][i]}</span></div>`; }).join('')}</div><div class="freccia-ger an"><span>Più efficace<br>indipendente dal comportamento</span><svg viewBox="0 0 40 300" style="height:calc(30*var(--u));width:auto;flex:none"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00703b"/><stop offset="1" stop-color="#C81F26"/></linearGradient></defs><path d="M20 0 L36 26 H26 V300 H14 V26 H4 Z" fill="url(#gg)"/></svg><span>Meno efficace<br>dipende dalla persona</span>${s.nota ? `<p style="margin:2cqh 0 0;font-family:var(--f);color:var(--testo-2);font-size:calc(1.9*var(--u));line-height:1.4">${esc(s.nota)}</p>` : ''}</div></div></div>`,
+    gerarchia: s => `<div class="schermata">${testa(s)}<div class="corpo ger-lato"><ol class="ger">${s.voci.map((v, i) => `<li class="an" style="--k:${i};--c:${['#2E7D4F', '#1D5566', '#2A7A8C', '#4A8797', '#5D6E76'][i]}"><span class="n">${i + 1}</span><b>${esc(v)}${[0, 4].includes(i) ? `<em>${i ? 'ultima barriera' : 'massima efficacia'}</em>` : ''}</b></li>`).join('')}</ol><div class="freccia-ger an"><span>Più efficace<br>indipendente dal comportamento</span><svg viewBox="0 0 40 300" style="height:calc(30*var(--u));width:auto;flex:none"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7D4F"/><stop offset="1" stop-color="#5D6E76"/></linearGradient></defs><path d="M20 4 L34 26 M20 4 L6 26 M20 4 V296" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Meno efficace<br>dipende dalla persona</span>${s.nota ? `<p style="margin:2cqh 0 0;font-family:var(--f);color:var(--testo-2);font-size:calc(2.3*var(--u));line-height:1.4">${esc(s.nota)}</p>` : ''}</div></div></div>`,
     matrice: s => `<div class="schermata">${testa(s)}<div class="corpo mat"><div class="asse">PROBABILITÀ (P)</div><div class="grid">${[3, 2, 1, 0].map(p => `<div class="et">${p + 1} · ${esc(s.P[p])}</div>` + [0, 1, 2, 3].map(d => { const v = (p + 1) * (d + 1); return `<button class="cella an-s" data-v="${v}" data-p="${p}" data-d="${d}" style="background:${coloriLiv(v)[0]}">${v}</button>`; }).join('')).join('')}<div></div>${s.D.map((d, i) => `<div class="et">${i + 1} · ${esc(d)}</div>`).join('')}</div>
       <div class="esito an" id="esito"><div class="val">R = P × D</div><p>Selezionare una casella: P indica la probabilità, D la gravità del danno (magnitudo).</p><p style="margin-top:2cqh;font-family:var(--fb);color:var(--petrolio)">DANNO (D) sull'asse orizzontale</p></div></div></div>`,
     processo: s => `<div class="schermata">${testa(s)}<div class="corpo proc" style="grid-template-columns:repeat(${s.passi.length},1fr)">${s.passi.map((p, i) => `<div class="passo an"><span class="n">${i + 1}</span><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('')}</div></div>`,
     confronto: s => `<div class="schermata">${testa(s)}<div class="corpo conf"><div class="lato a an"><div class="t">${ico(s.sx.ico)}${esc(s.sx.tit)}</div><ul>${s.sx.voci.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div><div class="vs an-s">VS</div><div class="lato b an"><div class="t">${ico(s.dx.ico)}${esc(s.dx.tit)}</div><ul>${s.dx.voci.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div></div></div>`,
-    iceberg: s => `<div class="schermata">${testa(s)}<div class="corpo ice"><div class="pir">${s.livelli.map((l, i) => `<div class="an" style="width:${40 + i * 20}%;background:${['#C81F26', '#E07000', '#C9A100', '#2E8B57'][i]}">${esc(l)}</div>`).join('')}</div><div><p class="lead an">${esc(s.testo)}</p><ul class="punti"><li class="an"><span class="n">!</span><span>Ogni mancato infortunio va segnalato al preposto o secondo la procedura aziendale.</span></li><li class="an"><span class="n">?</span><span>Ogni segnalazione è un'occasione per individuare e rimuovere le cause.</span></li></ul></div></div></div>`,
+    iceberg: s => `<div class="schermata">${testa(s)}<div class="corpo ice">${piramide(s.livelli)}<div><p class="lead an">${esc(s.testo)}</p><ul class="punti"><li class="an"><span class="n">!</span><span>Ogni mancato infortunio va segnalato al preposto o secondo la procedura aziendale.</span></li><li class="an"><span class="n">?</span><span>Ogni segnalazione è un'occasione per individuare e rimuovere le cause.</span></li></ul></div></div></div>`,
     diritto: s => `<div class="schermata">${testa(Object.assign({}, s, { rif: '' }))}<div class="corpo dir"><div class="icona an-s">${ico('FaPersonRunning')}</div><blockquote class="an">${esc(s.testo)}<cite>${esc(s.rif)}</cite></blockquote></div></div>`,
     pittogrammi: s => `<div class="schermata">${testa(s)}<div class="corpo pit"><div class="tab">${s.gruppi.map((g, i) => `<button class="an" data-i="${i}"><i class="forma" style="background:${['#F9A800', '#C81F26', '#1F5FA8', '#00A050', '#C81F26'][i]};${i === 0 ? 'clip-path:polygon(50% 0,100% 100%,0 100%)' : i < 3 ? 'border-radius:50%' : 'border-radius:3px'}"></i>${esc(g.nome)}</button>`).join('')}</div><div class="pann an" id="pann"><div class="vuoto">Selezionare a sinistra una famiglia di segnali.<br>Per proseguire è necessario consultarle tutte.</div></div></div></div>`,
     vf: s => `<div class="schermata">${testa(s)}<div class="corpo"><div class="scroll"><div class="vf">${s.voci.map((v, i) => `<div class="r an" data-i="${i}"><p>${esc(v[0])}</p><div class="bt"><button data-v="1">Vero</button><button data-v="0">Falso</button></div><div class="spieg">${esc(v[2])}</div></div>`).join('')}</div></div></div></div>`,
