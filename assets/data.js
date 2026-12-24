@@ -519,7 +519,7 @@ window.ASTRA = {
    "prezzo": 160,
    "agg": "6 ore ogni 5 anni",
    "rif": "D.lgs. 81/2008 art. 37 · Accordo Stato-Regioni 17/04/2025",
-   "pres": "Il dirigente attua le direttive del datore di lavoro organizzando l'attività lavorativa e vigilando su di essa. L'Accordo Stato-Regioni del 17 aprile 2025 fissa la durata del corso in 12 ore, articolate in quattro moduli; per i dirigenti delle imprese affidatarie operanti nei cantieri temporanei o mobili è previsto un modulo aggiuntivo di 6 ore. Per i dirigenti dell'impresa affidataria è previsto il modulo aggiuntivo «Cantieri» di 6 ore (art. 97, c. 3-ter).",
+   "pres": "Il dirigente attua le direttive del datore di lavoro organizzando l'attività lavorativa e vigilando su di essa. L'Accordo Stato-Regioni del 17 aprile 2025 fissa la durata del corso in 12 ore, articolate in quattro moduli; per i dirigenti delle imprese affidatarie operanti nei cantieri temporanei o mobili è previsto il modulo aggiuntivo «Cantieri» di 6 ore (art. 97, c. 3-ter).",
    "dest": "Dirigenti ai sensi dell'art. 2, comma 1, lettera d) del D.lgs. 81/2008.",
    "req": "Nessun requisito di accesso.",
    "obj": [
@@ -731,7 +731,7 @@ window.ASTRA = {
    "prezzo": 590,
    "agg": "40 ore (RSPP) o 20 ore (ASPP) ogni 5 anni",
    "rif": "D.lgs. 81/2008 art. 32 · Accordo Stato-Regioni 17/04/2025",
-   "pres": "Il Modulo B comune, di 48 ore, fornisce le conoscenze tecniche per l'individuazione dei pericoli e la valutazione dei rischi in tutti i settori. Per i settori agricoltura, pesca, costruzioni, sanità residenziale e chimico-petrolchimico sono previsti moduli di specializzazione (B-SP1 – B-SP5). Il ciclo di aggiornamento decorre dal completamento del Modulo B comune. L'Accordo fissa la durata complessiva di 48 ore, escluse le verifiche; la ripartizione oraria tra le dodici unità didattiche indicata di seguito è definita nel progetto formativo ASTRA. Sono previsti moduli di specializzazione per agricoltura (16 ore), pesca (12 ore), costruzioni (16 ore), sanità residenziale (12 ore) e chimico-petrolchimico (16 ore).",
+   "pres": "Il Modulo B comune fornisce le conoscenze tecniche per l'individuazione dei pericoli e la valutazione dei rischi in tutti i settori. Sono previsti moduli di specializzazione (B-SP1 – B-SP5) per agricoltura (16 ore), pesca (12 ore), costruzioni (16 ore), sanità residenziale (12 ore) e chimico-petrolchimico (16 ore). Il ciclo di aggiornamento decorre dal completamento del Modulo B comune. L'Accordo fissa la durata complessiva di 48 ore, escluse le verifiche; la ripartizione oraria tra le dodici unità didattiche indicata di seguito è definita nel progetto formativo ASTRA.",
    "dest": "RSPP e ASPP che hanno completato il Modulo A.",
    "req": "Modulo A completato.",
    "obj": [
