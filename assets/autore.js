@@ -4,7 +4,7 @@
    sul sito tramite l'API di GitHub con il token personale dell'autore. */
 window.ASTRA_AUTORE = function (root) {
   'use strict';
-  const REPO = 'jonathandeugenioastra-tech/astra-formazione', RAMI = ['main', 'sorgenti'], PERCORSO = 'assets/data.js';
+  const REPO = 'astra-academy/astra-academy.github.io', RAMI = ['main', 'sorgenti'], PERCORSO = 'assets/data.js';
   const KB = 'astra-autore-bozza', KT = 'astra-autore-token';
   const $ = (s, el = root) => el.querySelector(s), $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

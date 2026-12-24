@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const SRC = process.env.SRC || require('path').resolve(__dirname, '..'), OUT = process.argv[2] || '/home/claude/astra-formazione';
-const SITE = process.env.SITE || 'https://jonathandeugenioastra-tech.github.io/astra-formazione/';
+const SITE = process.env.SITE || 'https://astra-academy.github.io/';
 const LOCAL = 'http://localhost:8765/index.html';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const taglia = (s, n = 158) => s.length > n ? s.slice(0, s.lastIndexOf(' ', n - 1)) + '…' : s;
