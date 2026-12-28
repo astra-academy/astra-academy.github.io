@@ -735,9 +735,9 @@ ${c.mod.includes('EL') ? `<div class="box-prova" style="border:1px solid var(--l
     </div></section>
     <section class="sez grigia"><div class="wrap">
       <div class="intest rivela"><div><span class="k">Struttura</span><h2>Responsabile della formazione</h2></div></div>
-      <div class="rivela" style="display:flex;gap:24px;align-items:center;background:var(--petrolio);color:#fff;border-radius:22px;padding:28px;max-width:760px;flex-wrap:wrap">
-        <img src="loghi/jd_logo_bianco.svg" alt="Logo JD – Jonathan D'Eugenio" style="width:120px;height:120px">
-        <div><b style="font-size:22px;display:block">${esc(D.rpf.nome)}</b><span class="b" style="color:var(--chiaro);font-size:15.5px;display:block">${esc(D.rpf.qualifica)}</span><a class="b" style="color:#fff;display:inline-flex;gap:8px;align-items:center;margin-top:8px" href="tel:${telRPF}"><span style="width:18px;height:18px;display:inline-flex">${I.tel}</span>${RPF.tel}</a></div>
+      <div class="rivela" style="display:flex;gap:24px;align-items:center;background:#fff;color:var(--testo);border:1px solid var(--linea);border-radius:22px;padding:28px;max-width:760px;flex-wrap:wrap">
+        <img src="loghi/jd_logo_petrolio.svg" alt="Logo JD – Jonathan D'Eugenio" style="width:140px;height:140px">
+        <div><b style="font-size:22px;display:block;color:var(--petrolio)">${esc(D.rpf.nome)}</b><span class="b" style="color:var(--testo-2);font-size:15.5px;display:block">${esc(D.rpf.qualifica)}</span><a class="b" style="color:var(--petrolio);display:inline-flex;gap:8px;align-items:center;margin-top:8px" href="tel:${telRPF}"><span style="width:18px;height:18px;display:inline-flex">${I.tel}</span>${RPF.tel}</a></div>
       </div>
     </div></section>
     <section class="sez"><div class="wrap">

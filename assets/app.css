@@ -395,7 +395,7 @@ footer.piede a{color:var(--chiaro)} footer.piede a:hover{color:#fff}
 .piede address{line-height:1.75}
 .piede .legale{margin-top:56px;border-top:1px solid rgba(255,255,255,.12);padding:24px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
 .firma{display:flex;align-items:center;gap:14px}
-.firma img{width:58px;height:58px}
+.firma img{width:72px;height:72px;box-sizing:border-box;padding:6px;border-radius:10px;background:#fff}
 .firma b{color:#fff;font-size:14px;display:block}
 .firma>div>span{display:block;font-size:12.5px;color:#9FC3CC}
 .piede .dati{color:#9FC3CC;font-size:13px;line-height:1.7}
@@ -686,7 +686,7 @@ nav.menu a{font-family:var(--fb);font-size:15px}
 @media (max-width:768px){
   .piede .legale{flex-direction:column;align-items:center;gap:8px;text-align:center}
   .firma{gap:10px}
-  .firma img{width:40px;height:40px}
+  .firma img{width:40px;height:40px;padding:3px;border-radius:7px}
   .firma>div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
   .firma b{display:inline;font-size:12px}
   .firma>div>.sotto-firma{display:inline;font-size:12px}
