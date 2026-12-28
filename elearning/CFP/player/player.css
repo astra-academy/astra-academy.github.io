@@ -71,9 +71,9 @@ button:disabled{cursor:not-allowed}
 .full h1{font-family:var(--ft);font-weight:400;font-size:calc(8.2*var(--u));line-height:1.02;letter-spacing:-.02em;margin:calc(2*var(--u)) 0}
 .full p{font-size:calc(2.6*var(--u));line-height:1.45;color:#D7E8EC;margin:0;max-width:calc(60*var(--v))}
 .full .loghi{position:absolute;top:calc(5*var(--u));left:calc(6*var(--v));display:flex;gap:calc(2*var(--v));align-items:center}
-.full .loghi .bianco{background:#fff;border-radius:calc(1.1*var(--u));padding:calc(1.2*var(--u)) calc(1.8*var(--u))}
+.full .loghi .bianco{background:#fff;border-radius:calc(1.1*var(--u));padding:calc(1.4*var(--u)) calc(2.2*var(--u));display:flex;align-items:center;gap:calc(3.4*var(--u))}
 .full .loghi img{height:calc(5*var(--u));display:block}
-.full .loghi .jd{height:calc(8*var(--u))}
+.full .loghi .jd{height:calc(15*var(--u))}
 .full .num{position:absolute;right:calc(5*var(--v));bottom:calc(6*var(--u));font-family:var(--ft);font-size:calc(34*var(--u));line-height:.8;color:rgba(255,255,255,.08)}
 
 /* elenchi animati */
@@ -295,7 +295,7 @@ button:disabled{cursor:not-allowed}
 .comandi{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 20px;color:var(--chiaro)}
 .comandi .sx{display:flex;align-items:center;gap:12px;min-width:0}
 .firma{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#9FC0C8;white-space:nowrap}
-.firma img{height:30px}
+.firma img{height:48px;box-sizing:border-box;padding:4px;border-radius:8px;background:#fff}
 .centro{display:flex;align-items:center;gap:12px}
 .nav-btn{height:48px;border-radius:14px;padding:0 20px;display:flex;align-items:center;gap:10px;font-family:var(--fb);font-size:15px;background:rgba(255,255,255,.08);color:#fff;transition:all .25s}
 .nav-btn svg{width:18px;height:18px;fill:currentColor}
@@ -376,7 +376,7 @@ button:disabled{cursor:not-allowed}
   .schermata.esce{position:absolute;inset:0}
   .schermata.full{min-height:100%;padding:0}
   .full .contenuto{left:18px;right:18px;bottom:36px}
-  .full .loghi{left:18px;top:18px}
+  .full .loghi{left:18px;top:18px}.full .loghi .bianco{padding:8px 12px;gap:14px}.full .loghi .jd{height:calc(9*var(--u))}
   .full h1{font-size:32px}.full p{max-width:none;font-size:15px}
   .full .num{font-size:140px}
   .sch-testa{flex-direction:column;align-items:flex-start;gap:8px}

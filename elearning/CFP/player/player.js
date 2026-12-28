@@ -138,7 +138,7 @@
     <div class="avanz"><i id="avz"></i></div>
     <main class="palco-wrap"><div class="palco-col"><div class="palco" id="palco"></div><div class="sottotit vuoto" id="sott" aria-live="polite"></div><div class="micro" id="micro" aria-live="polite"></div></div></main>
     <footer class="comandi">
-      <div class="sx"><div class="firma"><img src="loghi/jd.svg" alt="J.D'"><span>© 2026 dr. Jonathan D'Eugenio · ASTRA S.r.l.</span></div></div>
+      <div class="sx"><div class="firma"><img src="loghi/jd.svg" alt="Logo dr. Jonathan D'Eugenio"><span>© 2026 dr. Jonathan D'Eugenio · ASTRA S.r.l.</span></div></div>
       <div class="centro">
         <button class="nav-btn" id="b-ind2" aria-label="Indietro">${ico('FaArrowLeft')}<span class="tx">Indietro</span></button>
         <div class="timer" id="timer" title="Tempo minimo di permanenza"><svg viewBox="0 0 52 52"><circle class="bg" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span>0:00</span></div>
@@ -756,7 +756,7 @@
   const R = {
     grafico: s => `<div class="schermata">${testa(s)}<div class="corpo gr">${s.lead ? `<p class="lead an" data-subito>${esc(s.lead)}</p>` : ''}${GR[s.grafico.tipo](s)}</div></div>`,
     copertina: s => `<div class="schermata full">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
-      <div class="loghi an" data-subito><span class="bianco"><img src="loghi/astra.svg" alt="ASTRA"></span><img class="jd" src="loghi/jd.svg" alt="J.D'"></div>
+      <div class="loghi an" data-subito><span class="bianco"><img src="loghi/astra.svg" alt="ASTRA"><img class="jd" src="loghi/jd.svg" alt="Logo dr. Jonathan D'Eugenio"></span></div>
       <div class="contenuto"><div class="kicker an">${esc(C.rif)}</div><h1 class="an">${esc(s.tit)}</h1><p class="an">${esc(C.sottotitolo)}</p></div></div>`,
     sezione: s => `<div class="schermata full">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
       <div class="num">${esc(((s.tit || "").match(/^(?:Modulo|Unità [A-Z]?|UD) ?(\d+)/) || [])[1] || s.mod.id.slice(1))}</div>
