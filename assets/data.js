@@ -57,7 +57,7 @@ window.ASTRA = {
   "energia": {
    "nome": "Energia",
    "colore": "#9A6400",
-   "rif": "D.lgs. 102/2014 · UNI CEI 11339 · ISO 50001"
+   "rif": "D.lgs. 102/2014 · UNI CEI 11339:2023 · UNI CEI EN ISO 50001:2018+A1:2024"
   },
   "haccp": {
    "nome": "Igiene degli alimenti",
@@ -2002,7 +2002,7 @@ window.ASTRA = {
    ],
    "prezzo": 180,
    "agg": "Secondo la valutazione dei rischi",
-   "rif": "D.lgs. 81/2008 Titolo XI · Direttiva 2014/34/UE · CEI EN IEC 60079-10-1",
+   "rif": "D.lgs. 81/2008 Titolo XI · Direttiva 2014/34/UE · CEI EN IEC 60079-10-1:2021",
    "pres": "Il corso illustra gli obblighi del Titolo XI del D.lgs. 81/2008, i criteri di classificazione delle aree con pericolo di esplosione e le misure di prevenzione e protezione.",
    "dest": "Lavoratori, preposti e tecnici di aree con pericolo di esplosione.",
    "req": "Nessun requisito di accesso.",
@@ -2023,7 +2023,7 @@ window.ASTRA = {
      "t": "Classificazione e misure",
      "ore": 4,
      "c": [
-      "Classificazione delle zone (CEI EN IEC 60079-10-1 e 60079-10-2)",
+      "Classificazione delle zone (CEI EN IEC 60079-10-1 e CEI EN 60079-10-2)",
       "Apparecchiature e marcatura ATEX",
       "Documento sulla protezione contro le esplosioni",
       "Verifica finale dell'apprendimento"
@@ -2270,7 +2270,7 @@ window.ASTRA = {
    ],
    "prezzo": 390,
    "agg": "—",
-   "rif": "D.lgs. 152/2006 · UNI EN ISO 14001",
+   "rif": "D.lgs. 152/2006 · UNI EN ISO 14001:2026",
    "pres": "Percorso completo per la figura che, in azienda, presidia gli aspetti ambientali: conformità legislativa, gestione operativa dei comparti, rapporti con gli enti di controllo e sistema di gestione ambientale.",
    "dest": "Responsabili ambientali in carica o designati, HSE manager, tecnici di stabilimento.",
    "req": "Nessun requisito di accesso.",
@@ -2444,7 +2444,7 @@ window.ASTRA = {
    ],
    "prezzo": 200,
    "agg": "—",
-   "rif": "UNI 10802:2023 · UNI EN 14899:2006 · UNI CEN/TR 15310",
+   "rif": "UNI 10802:2023 · UNI EN 14899:2006 · CEN/TR 15310, parti 1-5:2006",
    "pres": "Il corso fornisce le competenze per pianificare ed eseguire il campionamento manuale dei rifiuti e la preparazione del campione secondo la UNI 10802:2023, dalla redazione del piano di campionamento alla stima dell'incertezza. Le esercitazioni si svolgono con il supporto del laboratorio accreditato ASTRA Studio Chimico Associato.",
    "dest": "Tecnici campionatori, personale di laboratorio, produttori e gestori di rifiuti, consulenti ambientali.",
    "req": "Conoscenze di base di chimica e di gestione dei rifiuti.",
@@ -2462,7 +2462,7 @@ window.ASTRA = {
      "c": [
       "Obiettivi del campionamento e caratterizzazione di base",
       "Piano di campionamento secondo UNI EN 14899",
-      "Rapporti tecnici UNI CEN/TR 15310"
+      "Rapporti tecnici CEN/TR 15310"
      ]
     },
     {
@@ -2722,7 +2722,7 @@ window.ASTRA = {
    ],
    "prezzo": 290,
    "agg": "—",
-   "rif": "UNI CEI EN ISO 19011:2026 · UNI EN ISO 14001",
+   "rif": "UNI CEI EN ISO 19011:2026 · UNI EN ISO 14001:2026",
    "pres": "Il corso forma gli auditor interni dei sistemi di gestione ambientale secondo le linee guida UNI CEI EN ISO 19011, con simulazioni di audit.",
    "dest": "Personale incaricato degli audit interni, responsabili di sistema, consulenti.",
    "req": "Conoscenza dei requisiti della UNI EN ISO 14001.",
@@ -2972,7 +2972,7 @@ window.ASTRA = {
    ],
    "prezzo": 280,
    "agg": "—",
-   "rif": "UNI CEI EN ISO 50001:2018 e Amd 1:2024",
+   "rif": "UNI CEI EN ISO 50001:2018+A1:2024",
    "pres": "Il corso illustra i requisiti della UNI CEI EN ISO 50001 e il percorso di implementazione del sistema di gestione dell'energia.",
    "dest": "Energy manager, responsabili tecnici, responsabili dei sistemi di gestione.",
    "req": "Nessun requisito di accesso.",
@@ -3012,7 +3012,7 @@ window.ASTRA = {
    ],
    "prezzo": 160,
    "agg": "—",
-   "rif": "D.lgs. 102/2014 art. 8 · Direttiva (UE) 2023/1791 · UNI CEI EN 16247",
+   "rif": "D.lgs. 102/2014 art. 8 · Direttiva (UE) 2023/1791 · UNI CEI EN 16247, parti 1-4:2022 e 5:2015",
    "pres": "Il corso illustra gli obblighi di diagnosi energetica e la metodologia di esecuzione secondo le norme UNI CEI EN 16247.",
    "dest": "Imprese obbligate alla diagnosi, tecnici di stabilimento, energy manager.",
    "req": "Nessun requisito di accesso.",
@@ -3144,7 +3144,7 @@ window.ASTRA = {
    ],
    "prezzo": 240,
    "agg": "—",
-   "rif": "Reg. CE 852/2004 · Reg. UE 2021/382 · Codex Alimentarius CXC 1-1969 (rev. 2020)",
+   "rif": "Reg. CE 852/2004 · Reg. UE 2021/382 · Codex Alimentarius CXC 1-1969 (rev. 2022)",
    "pres": "Il corso forma i responsabili dell'elaborazione e dell'applicazione del piano di autocontrollo basato sui principi HACCP, inclusa la cultura della sicurezza alimentare introdotta dal Reg. UE 2021/382.",
    "dest": "Titolari e responsabili dell'autocontrollo di imprese alimentari.",
    "req": "Nessun requisito di accesso.",
@@ -3220,8 +3220,8 @@ window.ASTRA = {
    ],
    "prezzo": 280,
    "agg": "—",
-   "rif": "UNI EN ISO 22000:2018",
-   "pres": "Il corso illustra i requisiti della UNI EN ISO 22000:2018 e la sua integrazione con il piano HACCP e con gli altri sistemi di gestione.",
+   "rif": "UNI EN ISO 22000:2018+A1:2024",
+   "pres": "Il corso illustra i requisiti della UNI EN ISO 22000:2018+A1:2024 e la sua integrazione con il piano HACCP e con gli altri sistemi di gestione.",
    "dest": "Responsabili qualità e sicurezza alimentare, consulenti.",
    "req": "Conoscenza dei principi HACCP.",
    "obj": [

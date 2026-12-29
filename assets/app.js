@@ -9,6 +9,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const app = $('#app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const intere = t => t.replace(/(?:parti )?\S*\d-\d\S*/g, '<span style="white-space:nowrap">$&</span>');  // numeri di norma con il trattino su una sola riga
   const euro = n => { const v = Math.round(Number(n) * 100) / 100, [i, d] = v.toFixed(2).split('.');
     return '€ ' + i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d !== '00' ? ',' + d : ''); };
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
@@ -430,7 +431,7 @@
         <section class="box rivela" id="s-obj"><h2>Obiettivi del corso</h2><p>Il corso si pone l'obiettivo di:</p><ul class="elenco">${c.obj.map(o => `<li>${esc(o.charAt(0).toLowerCase() + o.slice(1))};</li>`).join('').replace(/;<\/li>$/, '.</li>')}</ul></section>
         <section class="box rivela" id="s-prog"><h2>Programma e articolazione oraria</h2>
           <div class="tab-wrap"><table class="t prog"><thead><tr><th>Modulo</th><th>Contenuti</th><th>Ore</th></tr></thead><tbody>
-            ${c.moduli.map(m => `<tr><td><b>${esc(m.t)}</b></td><td><ul class="elenco stretto">${m.c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></td><td class="c"><b>${String(m.ore).replace(".", ",")}</b></td></tr>`).join('')}
+            ${c.moduli.map(m => `<tr><td><b>${esc(m.t)}</b></td><td><ul class="elenco stretto">${m.c.map(x => `<li>${intere(esc(x))}</li>`).join('')}</ul></td><td class="c"><b>${String(m.ore).replace(".", ",")}</b></td></tr>`).join('')}
             <tr class="totale"><td colspan="2"><b>Durata complessiva</b></td><td class="c"><b>${c.ore}</b></td></tr></tbody></table></div>
           <p class="nota-tab">${NOTA_ORE(c)}</p></section>
         <section class="box rivela" id="s-dati"><h2>Dati del corso</h2>
@@ -443,7 +444,7 @@
             ${nonAmmesse(c).length ? `<tr><th scope="row">${perNorma(c) ? 'Modalità non ammesse' : 'Modalità non previste'}</th><td>${nonAmmesse(c).map(m => MOD[m].nome).join(' e ')}</td></tr>` : ''}
             ${c.mod.includes('P') ? `<tr><th scope="row">Sede dell'aula</th><td>Sede ASTRA di Teramo nelle date a calendario, oppure presso la sede del cliente previo accordo preventivo (${esc(RPF.nome)}, ${esc(RPF.ruolo)}, tel. ${RPF.tel})</td></tr>` : ''}
             <tr><th scope="row">Aggiornamento</th><td>${c.agg === '—' ? 'Non previsto dalla normativa' : esc(c.agg)}</td></tr>
-            <tr><th scope="row">Riferimenti normativi</th><td>${esc(c.rif)}</td></tr>
+            <tr><th scope="row">Riferimenti normativi</th><td>${intere(esc(c.rif))}</td></tr>
           </tbody></table></div>${legendaMod}</section>
         <section class="box rivela" id="s-met"><h2>Metodologia didattica</h2><p>${METODO(c)}</p></section>
         <section class="box rivela" id="s-doc"><h2>Documentazione</h2><p>Ai partecipanti è fornito il materiale didattico in formato digitale. Per ogni edizione il soggetto formatore conserva il documento progettuale, il registro delle presenze, il verbale della verifica finale e copia degli attestati, per un periodo non inferiore a dieci anni.</p></section>
