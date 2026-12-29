@@ -10,7 +10,7 @@
   const ico = (n, cl = '') => (ICO[n] || '').replace('<svg', `<svg aria-hidden="true" class="${cl}"`);
   const L = i => String.fromCharCode(97 + i);
   const SVG = d => `<svg aria-hidden="true" viewBox="0 0 24 24">${d}</svg>`;
-  const ICO_PAUSA = SVG('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'), ICO_PLAY = SVG('<path d="M7 4l13 8-13 8z"/>'),
+  const ICO_PAUSA = SVG('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'), ICO_RIASCOLTA = SVG('<path d="M12 5V1.6L6.6 6.1 12 10.6V7.2a5.4 5.4 0 1 1-5.4 5.4H4.4A7.6 7.6 0 1 0 12 5z"/>'), ICO_PLAY = SVG('<path d="M7 4l13 8-13 8z"/>'),
     ICO_VIDEO = SVG('<path d="M3 5h13a2 2 0 0 1 2 2v2.6l4-2.6v10l-4-2.6V17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm5 4v6l5-3z"/>');
   const hms = s => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -124,7 +124,7 @@
   document.body.innerHTML = `
   <div id="app">
     <header class="testata">
-      <div class="logo"><img src="loghi/astra.svg" alt="ASTRA"></div>
+      <div class="logo"><img src="loghi/astra_bianco.svg" alt="ASTRA"></div>
       <div class="tit"><small>${esc(C.rif)}</small><span id="h-tit">${esc(C.titolo)}</span></div>
       <div class="azioni">
         <button class="ico-btn" id="b-ind" title="Indice del corso" aria-label="Indice del corso">${ico('FaListUl')}</button>
@@ -132,13 +132,13 @@
         <button class="ico-btn" id="b-tr" title="Trascrizione del commento" aria-label="Trascrizione">${ico('FaAlignLeft')}</button>
         <button class="ico-btn on" id="b-aud" title="Narrazione attiva" aria-label="Narrazione">${ico('FaVolumeHigh')}</button>
         <button class="ico-btn" id="b-pausa" title="Pausa della narrazione" aria-label="Pausa della narrazione">${ICO_PAUSA}</button>
-        <button class="ico-btn" id="b-riasc" title="Riascolta la narrazione dall'inizio" aria-label="Riascolta la narrazione dall'inizio">${ico('FaRotate')}</button>
+        <button class="ico-btn" id="b-riasc" title="Riascolta la narrazione dall'inizio" aria-label="Riascolta la narrazione dall'inizio">${ICO_RIASCOLTA}</button>
       </div>
     </header>
     <div class="avanz"><i id="avz"></i></div>
     <main class="palco-wrap"><div class="palco-col"><div class="palco" id="palco"></div><div class="sottotit vuoto" id="sott" aria-live="polite"></div><div class="micro" id="micro" aria-live="polite"></div></div></main>
     <footer class="comandi">
-      <div class="sx"><div class="firma"><img src="loghi/jd.svg" alt="Logo dr. Jonathan D'Eugenio"><span>© 2026 dr. Jonathan D'Eugenio · ASTRA S.r.l.</span></div></div>
+      <div class="sx"><div class="firma"><img src="loghi/jd.svg?v=202612291530" alt="Logo dr. Jonathan D'Eugenio"><span>© 2026 dr. Jonathan D'Eugenio · ASTRA S.r.l.</span></div></div>
       <div class="centro">
         <button class="nav-btn" id="b-ind2" aria-label="Indietro">${ico('FaArrowLeft')}<span class="tx">Indietro</span></button>
         <div class="timer" id="timer" title="Tempo minimo di permanenza"><svg viewBox="0 0 52 52"><circle class="bg" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span>0:00</span></div>
@@ -755,8 +755,8 @@
   const rifMod = s => { const c = {}; s.mod.schermate.forEach(x => String(x.rif || '').split('·').map(r => r.trim().replace(/,\s*(artt?\.|Allegat|Titolo|Capo|Parte|c\.).*$/, '')).filter(r => r.length > 4 && r.length < 60).forEach(r => c[r] = (c[r] || 0) + 1)); return Object.entries(c).filter(([k]) => !Object.keys(c).some(x => x !== k && x.startsWith(k + ':'))).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' · '); };
   const R = {
     grafico: s => `<div class="schermata">${testa(s)}<div class="corpo gr">${s.lead ? `<p class="lead an" data-subito>${esc(s.lead)}</p>` : ''}${GR[s.grafico.tipo](s)}</div></div>`,
-    copertina: s => `<div class="schermata full">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
-      <div class="loghi an" data-subito><span class="bianco"><img src="loghi/astra.svg" alt="ASTRA"><img class="jd" src="loghi/jd.svg" alt="Logo dr. Jonathan D'Eugenio"></span></div>
+    copertina: s => `<div class="schermata full cop">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
+      <div class="ombra"></div><div class="loghi an" data-subito><img class="astra" src="loghi/astra_bianco.svg" alt="ASTRA"><img class="jd" src="loghi/jd.svg?v=202612291530" alt="Logo dr. Jonathan D'Eugenio"></div>
       <div class="contenuto"><div class="kicker an">${esc(C.rif)}</div><h1 class="an">${esc(s.tit)}</h1><p class="an">${esc(C.sottotitolo)}</p></div></div>`,
     sezione: s => `<div class="schermata full">${fondo((window.FOTO_MOD && window.FOTO_MOD[s.mod.id]) || s.mod.foto)}<div class="velo"></div>
       <div class="num">${esc(((s.tit || "").match(/^(?:Modulo|Unità [A-Z]?|UD) ?(\d+)/) || [])[1] || s.mod.id.slice(1))}</div>
